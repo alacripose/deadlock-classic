@@ -1,0 +1,62 @@
+# Four-lane payload
+
+The payload carries the owner map content for the four-lane layout.
+It is a folder with `manifest.json` at its root.
+Every listed file sits beside the manifest or below it.
+
+## Manifest
+
+```json
+{
+  "schema": "deadlock-classic.payload/1",
+  "addon": "deadlock_classic",
+  "version": "0.1.0",
+  "notes": "Four-lane map content",
+  "files": [
+    {
+      "path": "maps/citadel_classic.vmap",
+      "bytes": 1234,
+      "sha256": "0000000000000000000000000000000000000000000000000000000000000000",
+      "redistributable": true
+    }
+  ]
+}
+```
+
+Paths are POSIX relative paths.
+Absolute paths, drive letters, `..` segments, backslashes, symlinks, VPK files and `game/` paths are refused.
+
+`redistributable` must be true for a file to enter an addon package.
+Set it only for work the owner may publish.
+
+## Checks
+
+```sh
+python -m classic.cli payload check payload
+```
+
+The check compares byte size and SHA-256 for every file.
+It names the first fault and refuses the payload.
+
+## Stage and build
+
+```sh
+python -m classic.cli stage --payload payload --catalog catalog/catalog.json --csdk CSDK_ROOT
+python -m classic.cli compile --csdk CSDK_ROOT
+python -m classic.cli install --strip CLIENT_ROOT --csdk CSDK_ROOT
+```
+
+Staging writes to `content/citadel_addons/deadlock_classic`.
+Compile reads map and model sources there and writes compiled files to `game/citadel_addons/deadlock_classic`.
+Install copies both trees into the stripped client.
+
+## What the payload must contain
+
+The map source, its entities and the lane data for the May 2024 layout.
+The exact file set is owned by the map author.
+This repository does not invent it and does not ship a substitute.
+
+## Missing piece
+
+No four-lane payload is present.
+The stage, compile and install paths are unexercised against real content.

@@ -1,0 +1,12 @@
+{
+  "schema": "deadlock-classic.catalog/1",
+  "source": {
+    "build": "may-2024",
+    "captured": "2026-11-28",
+    "provenance": "Owner extraction pending"
+  },
+  "lanes": 4,
+  "heroes": [],
+  "items": [],
+  "balance": {}
+}

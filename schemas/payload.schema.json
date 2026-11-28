@@ -1,0 +1,28 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://github.com/alacripose/deadlock-classic/schemas/payload.schema.json",
+  "title": "Deadlock Classic four-lane payload",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["schema", "addon", "version", "files"],
+  "properties": {
+    "schema": {"const": "deadlock-classic.payload/1"},
+    "addon": {"type": "string", "pattern": "^[a-z0-9][a-z0-9_]{1,40}$"},
+    "version": {"type": "string", "pattern": "^[0-9]+\\.[0-9]+\\.[0-9]+$"},
+    "notes": {"type": "string", "maxLength": 400},
+    "files": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": ["path", "bytes", "sha256", "redistributable"],
+        "properties": {
+          "path": {"type": "string", "minLength": 1, "maxLength": 240},
+          "bytes": {"type": "integer", "minimum": 0},
+          "sha256": {"type": "string", "pattern": "^[0-9a-f]{64}$"},
+          "redistributable": {"type": "boolean"}
+        }
+      }
+    }
+  }
+}

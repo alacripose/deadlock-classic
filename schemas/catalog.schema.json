@@ -1,0 +1,79 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://github.com/alacripose/deadlock-classic/schemas/catalog.schema.json",
+  "title": "Deadlock Classic catalog",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["schema", "source", "lanes", "heroes", "items", "balance"],
+  "properties": {
+    "schema": {"const": "deadlock-classic.catalog/1"},
+    "source": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["build", "provenance"],
+      "properties": {
+        "build": {"const": "may-2024"},
+        "captured": {"type": "string", "pattern": "^[0-9]{4}-[0-9]{2}-[0-9]{2}$"},
+        "provenance": {"type": "string", "minLength": 3, "maxLength": 240},
+        "digest": {"type": "string", "pattern": "^[0-9a-f]{64}$"}
+      }
+    },
+    "lanes": {"const": 4},
+    "heroes": {
+      "type": "array",
+      "items": {"$ref": "#/$defs/hero"}
+    },
+    "items": {
+      "type": "array",
+      "items": {"$ref": "#/$defs/item"}
+    },
+    "balance": {
+      "type": "object",
+      "additionalProperties": {"type": "number"}
+    }
+  },
+  "$defs": {
+    "hero": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["id", "name", "stats"],
+      "properties": {
+        "id": {"type": "string", "pattern": "^[a-z0-9][a-z0-9_-]{1,40}$"},
+        "name": {"type": "string", "minLength": 1, "maxLength": 80},
+        "role": {"type": "string", "maxLength": 40},
+        "stats": {"$ref": "#/$defs/stats"},
+        "abilities": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "additionalProperties": false,
+            "required": ["id", "name"],
+            "properties": {
+              "id": {"type": "string", "pattern": "^[a-z0-9][a-z0-9_-]{1,40}$"},
+              "name": {"type": "string", "minLength": 1, "maxLength": 80},
+              "stats": {"$ref": "#/$defs/stats"}
+            }
+          }
+        }
+      }
+    },
+    "item": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["id", "name", "slot", "tier", "cost", "stats"],
+      "properties": {
+        "id": {"type": "string", "pattern": "^[a-z0-9][a-z0-9_-]{1,40}$"},
+        "name": {"type": "string", "minLength": 1, "maxLength": 80},
+        "slot": {"enum": ["weapon", "vitality", "spirit"]},
+        "tier": {"type": "integer", "minimum": 1, "maximum": 4},
+        "cost": {"type": "integer", "minimum": 0, "maximum": 100000},
+        "stats": {"$ref": "#/$defs/stats"}
+      }
+    },
+    "stats": {
+      "type": "object",
+      "minProperties": 1,
+      "additionalProperties": {"type": "number"}
+    }
+  }
+}

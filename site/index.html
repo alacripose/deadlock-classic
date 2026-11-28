@@ -1,0 +1,223 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Deadlock Classic · May 2024 sandbox for CSDK13</title>
+  <meta name="description" content="A community rebuild of the May 2024 Deadlock sandbox. Four lanes, old heroes, old items and old balance on CSDK13.">
+  <meta name="theme-color" content="#0b0f0d">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <a class="skip" href="#main">Skip to content</a>
+
+  <header class="nav">
+    <a class="brand" href="#top" aria-label="Deadlock Classic home">
+      <svg class="mark" viewBox="0 0 40 40" aria-hidden="true">
+        <path d="M20 3 37 20 20 37 3 20Z" fill="none" stroke="currentColor" stroke-width="2"/>
+        <path d="M20 10v20M10 20h20" stroke="currentColor" stroke-width="2"/>
+        <circle cx="20" cy="20" r="3.4" fill="currentColor"/>
+      </svg>
+      <span>Deadlock <b>Classic</b></span>
+    </a>
+    <nav class="nav-links" aria-label="Sections">
+      <a href="#sandbox">Sandbox</a>
+      <a href="#build">Build</a>
+      <a href="#status">Status</a>
+      <a href="#faq">FAQ</a>
+    </nav>
+    <a class="button small" href="https://github.com/alacripose/deadlock-classic/releases/latest">Releases</a>
+  </header>
+
+  <main id="main">
+    <section class="hero" id="top">
+      <div class="hero-copy reveal">
+        <p class="eyebrow">CSDK13 · May 2024 · Four lanes</p>
+        <h1>Deadlock<br><em>Classic</em></h1>
+        <p class="lede">A community rebuild of the May 2024 sandbox. Four lanes, the old hero roster and the old numbers, running on the current CSDK13 tools.</p>
+        <div class="actions">
+          <a class="button" href="#download">Get the tool</a>
+          <a class="button ghost" href="#status">Read the status</a>
+        </div>
+        <p class="fine">No game files are bundled. A local build uses a Steam copy and an owner extraction.</p>
+      </div>
+
+      <div class="hero-art reveal" aria-hidden="true">
+        <svg viewBox="0 0 560 560" class="lanes">
+          <defs>
+            <linearGradient id="fade" x1="0" y1="0" x2="0" y2="1">
+              <stop offset="0" stop-color="#c9ef63" stop-opacity=".9"/>
+              <stop offset="1" stop-color="#c9ef63" stop-opacity=".1"/>
+            </linearGradient>
+          </defs>
+          <circle cx="280" cy="280" r="210" fill="none" stroke="#26332b" stroke-width="1"/>
+          <circle cx="280" cy="280" r="150" fill="none" stroke="#26332b" stroke-width="1" stroke-dasharray="3 9"/>
+          <path class="lane l1" d="M280 40 C360 140 360 200 280 280"/>
+          <path class="lane l2" d="M280 40 C200 140 200 200 280 280"/>
+          <path class="lane l3" d="M60 430 C170 380 220 340 280 280"/>
+          <path class="lane l4" d="M500 430 C390 380 340 340 280 280"/>
+          <path class="lane l5" d="M60 130 C170 180 220 220 280 280"/>
+          <path class="lane l6" d="M500 130 C390 180 340 220 280 280"/>
+          <circle class="node n1" cx="280" cy="40" r="6"/>
+          <circle class="node n2" cx="60" cy="430" r="6"/>
+          <circle class="node n3" cx="500" cy="430" r="6"/>
+          <circle class="node n4" cx="60" cy="130" r="6"/>
+          <circle class="node n5" cx="500" cy="130" r="6"/>
+          <circle class="core" cx="280" cy="280" r="13" fill="#0b0f0d" stroke="#ece7d8" stroke-width="2"/>
+          <circle class="core-pulse" cx="280" cy="280" r="13" fill="none" stroke="#c9ef63" stroke-width="1.5"/>
+        </svg>
+        <div class="hero-tag">
+          <span>04</span>
+          <p>lanes restored</p>
+        </div>
+      </div>
+    </section>
+
+    <section class="band" id="sandbox">
+      <div class="section-head reveal">
+        <p class="eyebrow">The sandbox</p>
+        <h2>Four lanes, one old patch</h2>
+        <p class="section-lede">The target is the May 2024 build. Later heroes, items and balance changes sit outside it.</p>
+      </div>
+      <div class="grid">
+        <article class="card reveal">
+          <span class="card-index">01</span>
+          <h3>Four lanes</h3>
+          <p>The original lane layout returns as a CSDK13 map addon. The owner supplies the map content.</p>
+        </article>
+        <article class="card reveal">
+          <span class="card-index">02</span>
+          <h3>May 2024 roster</h3>
+          <p>Heroes and items from the old build, recorded as a catalog of facts.</p>
+        </article>
+        <article class="card reveal">
+          <span class="card-index">03</span>
+          <h3>May 2024 numbers</h3>
+          <p>Balance values are data. A diff can name every hero, item and stat that moved.</p>
+        </article>
+        <article class="card reveal">
+          <span class="card-index">04</span>
+          <h3>Thin client</h3>
+          <p>Built for the stripped client that mounts CSDK13 addons. A retail install stays untouched.</p>
+        </article>
+      </div>
+    </section>
+
+    <section class="band split" id="build">
+      <div class="reveal">
+        <p class="eyebrow">The build</p>
+        <h2>Family tools, no fork</h2>
+        <p>The tool follows the family client and forge evidence. It stages content into the CSDK13 tree and calls the real resource compiler.</p>
+        <ul class="checklist">
+          <li>Steam lookup for app <code>1422450</code></li>
+          <li>A schema for heroes, items and balance</li>
+          <li>Hash checked payloads with named refusals</li>
+          <li>CSDK13 staging and compile paths</li>
+          <li>No Primelock dependency</li>
+          <li>No bundled game files</li>
+        </ul>
+      </div>
+      <div class="terminal reveal">
+        <div class="terminal-bar">
+          <span class="dot"></span><span class="dot"></span><span class="dot"></span>
+          <span class="terminal-title">deadlock-classic</span>
+          <button class="copy" data-copy="python -m classic.cli doctor&#10;python -m classic.cli catalog check catalog/catalog.json&#10;python -m classic.cli payload check payload&#10;python -m classic.cli stage --payload payload --catalog catalog/catalog.json&#10;python -m classic.cli compile&#10;python -m classic.cli install --strip CLIENT">Copy</button>
+        </div>
+        <pre><code><span class="c">$</span> python -m classic.cli doctor
+<span class="dim">steam roots, app state, CSDK13</span>
+<span class="c">$</span> python -m classic.cli catalog check catalog/catalog.json
+<span class="dim">heroes, items, balance, lanes</span>
+<span class="c">$</span> python -m classic.cli payload check payload
+<span class="dim">size and sha256 for every file</span>
+<span class="c">$</span> python -m classic.cli stage --payload payload
+<span class="dim">content/citadel_addons/deadlock_classic</span>
+<span class="c">$</span> python -m classic.cli compile
+<span class="dim">resourcecompiler, then game/citadel_addons</span>
+<span class="c">$</span> python -m classic.cli install --strip CLIENT</code></pre>
+      </div>
+    </section>
+
+    <section class="band" id="status">
+      <div class="section-head reveal">
+        <p class="eyebrow">Status</p>
+        <h2>What exists today</h2>
+        <p class="section-lede">The repository is honest about the gap. The tool is built. The May 2024 data and the map payload are not.</p>
+      </div>
+      <div class="table-wrap reveal">
+        <table>
+          <thead><tr><th>Part</th><th>State</th><th>Evidence</th></tr></thead>
+          <tbody>
+            <tr><td>Tool and UI</td><td><span class="pill ok">built</span></td><td>unit tests</td></tr>
+            <tr><td>Steam lookup</td><td><span class="pill ok">built</span></td><td>unit tests, no real library</td></tr>
+            <tr><td>Catalog checks</td><td><span class="pill ok">built</span></td><td>no May 2024 data</td></tr>
+            <tr><td>Payload checks</td><td><span class="pill ok">built</span></td><td>no four-lane payload</td></tr>
+            <tr><td>CSDK13 compile</td><td><span class="pill warn">not run</span></td><td>no tree present</td></tr>
+            <tr><td>Addon runtime</td><td><span class="pill bad">blocked</span></td><td>needs data and loader</td></tr>
+            <tr><td>Release workflow</td><td><span class="pill ok">built</span></td><td>no tag pushed</td></tr>
+          </tbody>
+        </table>
+      </div>
+    </section>
+
+    <section class="band callout" id="download">
+      <div class="reveal">
+        <p class="eyebrow">Download</p>
+        <h2>Tool first. Content when it is ready.</h2>
+        <p>The first release carries the tool and the original catalog facts. The addon stays local because it contains owner content and compiled game data.</p>
+        <div class="actions">
+          <a class="button" href="https://github.com/alacripose/deadlock-classic/releases/latest">Latest release</a>
+          <a class="button ghost" href="https://github.com/alacripose/deadlock-classic">Source</a>
+        </div>
+        <p class="fine">No playable four-lane build is offered today. The status table names the missing inputs.</p>
+      </div>
+    </section>
+
+    <section class="band" id="faq">
+      <div class="section-head reveal">
+        <p class="eyebrow">FAQ</p>
+        <h2>Questions</h2>
+      </div>
+      <div class="faq reveal">
+        <details>
+          <summary>Does Deadlock Classic ship game files?</summary>
+          <p>No. The tool reads a local Steam install, a local reference extraction and the CSDK13 tree. Releases carry the tool and original catalog facts.</p>
+        </details>
+        <details>
+          <summary>Is Primelock required?</summary>
+          <p>No. The tool has no third-party pack dependency and reads no Primelock files.</p>
+        </details>
+        <details>
+          <summary>Which client does it target?</summary>
+          <p>The CSDK13 stripped client used by the family. The addon installs into its <code>game/citadel_addons</code> tree.</p>
+        </details>
+        <details>
+          <summary>Can the four-lane build be played now?</summary>
+          <p>No. The map payload and the May 2024 catalog are not in the repository. The status table records the gap.</p>
+        </details>
+        <details>
+          <summary>Why May 2024?</summary>
+          <p>The owner chose that build as the reference. Later balance and roster changes are outside the target.</p>
+        </details>
+        <details>
+          <summary>Is this affiliated with Valve?</summary>
+          <p>No. Deadlock is a Valve trademark. This is an unofficial community project with no Valve endorsement.</p>
+        </details>
+      </div>
+    </section>
+  </main>
+
+  <footer class="foot">
+    <div>
+      <span class="brand-mark">DC</span>
+      <p>Unofficial fan project. No game files are bundled.</p>
+    </div>
+    <div class="foot-links">
+      <a href="https://github.com/alacripose/deadlock-classic">GitHub</a>
+      <a href="https://github.com/alacripose/deadlock-classic/blob/main/LICENSE">MIT licence</a>
+      <span id="year"></span>
+    </div>
+  </footer>
+
+  <script src="app.js"></script>
+</body>
+</html>
