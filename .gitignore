@@ -1,10 +1,10 @@
 __pycache__/
 *.pyc
-classic.json
-artifacts/
-dist/
-reference/
-payload/
-catalog/catalog.json
+/classic.json
+/artifacts/
+/dist/
+/reference/
+/payload/
+/catalog/catalog.json
 .venv/
 .pytest_cache/

@@ -1,0 +1,7 @@
+{
+  "schema": "deadlock-classic.payload/1",
+  "addon": "deadlock_classic",
+  "version": "0.1.0",
+  "notes": "Replace with owner four-lane content",
+  "files": []
+}
