@@ -4,7 +4,10 @@ A community rebuild of the May 2024 Deadlock sandbox for the CSDK13 thin client.
 
 The target is four lanes, the May 2024 hero roster, the May 2024 item shop and the balance values of that build.
 
-**Status: tooling and site built. Content not imported. No playable build is claimed.**
+**Status: tooling, site and v0.1.0 tool release. Content not imported. No playable build is claimed.**
+
+Site: https://alacripose.github.io/deadlock-classic/
+Release: https://github.com/alacripose/deadlock-classic/releases/tag/v0.1.0
 
 ## What is here
 
@@ -18,7 +21,7 @@ The target is four lanes, the May 2024 hero roster, the May 2024 item shop and t
 | CSDK13 staging and compile | built, not yet run on a real tree |
 | Addon runtime | blocked on the May 2024 data and the map payload |
 | CI and release workflows | built |
-| Public release | not published |
+| Public tool release | v0.1.0 |
 
 ## The build target
 

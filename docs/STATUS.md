@@ -17,9 +17,9 @@ Written 2026-11-28. This file is the only status list for Deadlock Classic.
 | CSDK13 compile | built | `classic/csdk.py` | no compiler run |
 | Client install | built | `classic/csdk.py` | no stripped client was written |
 | Addon runtime | blocked | none | needs the data and a game-side loader |
-| CI | built | `.github/workflows/ci.yml` | no remote run |
-| Release | built | `.github/workflows/release.yml` | no tag was pushed |
-| Sites deployment | not started | none | owner action |
+| CI | passing | run 46154742136, four jobs | nothing beyond the test suite |
+| Release | published | v0.1.0, run 46154787243 | tool archive only |
+| Sites deployment | published | Pages run 46154742103 | site only |
 
 ## Host reading, 2026-11-28
 
@@ -40,5 +40,5 @@ They have not been exercised against a real CSDK13 tree, a real client or a real
 No playable four-lane build exists in this repository.
 No May 2024 hero, item or balance data has been imported.
 No addon has been compiled or mounted.
-No release has been published.
+No addon release has been published.
 No screenshot or client witness exists.
