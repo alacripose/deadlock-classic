@@ -1,0 +1,26 @@
+{
+  "ok": true,
+  "connect": {
+    "ok": true,
+    "session_id": "scratch-match-0005",
+    "origin": "https://budget-fancy-ringtones-win.trycloudflare.com",
+    "first_connection_line": "11/28 23:38:32 [SignonState] CL:  CNetworkGameClient::OnSwitchLoopModeFinished( remoteconnect : success )",
+    "client_pid": 10300,
+    "client_address": "127.0.0.1:27116",
+    "relay": {
+      "ok": true,
+      "schema": "deadlock-classic.udp-relay/1",
+      "url": "wss://raises-liz-donations-composite.trycloudflare.com",
+      "listen": "127.0.0.1:27116",
+      "log": "artifacts\\session-live-receipt\\relay-client.jsonl"
+    },
+    "game_tunnel": "https://raises-liz-donations-composite.trycloudflare.com",
+    "connection_log": "artifacts\\session-live-receipt\\connection-scratch-match-0005.jsonl",
+    "refusal": null
+  },
+  "hold": {
+    "mode": "until-interrupted",
+    "seconds": null,
+    "client_pid": 10300
+  }
+}

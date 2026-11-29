@@ -14,7 +14,7 @@ COMPILERS = (
 )
 GAMEINFO = "game/citadel/gameinfo.gi"
 CLIENT_BINARY = "game/bin/win64/deadlock.exe"
-COMPILE_SUFFIXES = (".vmap", ".vmdl")
+COMPILE_SUFFIXES = (".vmap", ".vmdl", ".vdata", ".xml", ".js", ".css")
 
 
 def find(explicit=None):

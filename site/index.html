@@ -77,7 +77,7 @@
       <div class="section-head reveal">
         <p class="eyebrow">The sandbox</p>
         <h2>Four lanes, one old patch</h2>
-        <p class="section-lede">The target is the May 2024 build. Later heroes, items and balance changes sit outside it.</p>
+        <p class="section-lede">The target is the May 2024 build. Its 24 available heroes stay enabled. Later heroes and balance changes sit outside it.</p>
       </div>
       <div class="grid">
         <article class="card reveal">
@@ -88,7 +88,7 @@
         <article class="card reveal">
           <span class="card-index">02</span>
           <h3>May 2024 roster</h3>
-          <p>Heroes and items from the old build, recorded as a catalog of facts.</p>
+          <p>Twenty-four available heroes stay enabled. Forty-three current entries are disabled, including every hero absent from the old build.</p>
         </article>
         <article class="card reveal">
           <span class="card-index">03</span>
@@ -141,18 +141,21 @@
       <div class="section-head reveal">
         <p class="eyebrow">Status</p>
         <h2>What exists today</h2>
-        <p class="section-lede">The repository is honest about the gap. The tool is built. The May 2024 data and the map payload are not.</p>
+        <p class="section-lede">The local data build and its English localization exist. The four-lane map, item costs and a public signed release do not.</p>
       </div>
       <div class="table-wrap reveal">
         <table>
           <thead><tr><th>Part</th><th>State</th><th>Evidence</th></tr></thead>
           <tbody>
-            <tr><td>Tool and UI</td><td><span class="pill ok">built</span></td><td>45 unit tests</td></tr>
+            <tr><td>Tool and UI</td><td><span class="pill ok">built</span></td><td>59 unit tests</td></tr>
             <tr><td>Steam lookup</td><td><span class="pill ok">built</span></td><td>real app manifest read</td></tr>
-            <tr><td>Catalog checks</td><td><span class="pill ok">built</span></td><td>no May 2024 data</td></tr>
+            <tr><td>Catalog checks</td><td><span class="pill ok">built</span></td><td>no May 2024 catalog</td></tr>
             <tr><td>Payload checks</td><td><span class="pill ok">built</span></td><td>no four-lane payload</td></tr>
-            <tr><td>CSDK13 compile</td><td><span class="pill warn">not run</span></td><td>no tree found</td></tr>
-            <tr><td>Addon runtime</td><td><span class="pill bad">blocked</span></td><td>needs data and loader</td></tr>
+            <tr><td>Local data VPK</td><td><span class="pill ok">built</span></td><td>24 heroes enabled, 43 disabled</td></tr>
+            <tr><td>Custom localization</td><td><span class="pill ok">built</span></td><td>215-byte English resource</td></tr>
+            <tr><td>CSDK13 compile</td><td><span class="pill ok">run</span></td><td>two VData sources compiled</td></tr>
+            <tr><td>Addon runtime</td><td><span class="pill warn">partial</span></td><td>responsive window. Fresh log pending</td></tr>
+            <tr><td>Public addon release</td><td><span class="pill bad">gated</span></td><td>signed delivery not verified</td></tr>
             <tr><td>Release workflow</td><td><span class="pill ok">published</span></td><td>v0.1.0 tool archive</td></tr>
           </tbody>
         </table>
@@ -163,12 +166,12 @@
       <div class="reveal">
         <p class="eyebrow">Download</p>
         <h2>Tool first. Content when it is ready.</h2>
-        <p>The first release carries the tool and the original catalog facts. The addon stays local because it contains owner content and compiled game data.</p>
+        <p>The first release carries the tool and the original catalog facts. The addon stays local because it contains owner content and compiled game data, and the signed package delivery is not verified.</p>
         <div class="actions">
           <a class="button" href="https://github.com/alacripose/deadlock-classic/releases/latest">Latest release</a>
           <a class="button ghost" href="https://github.com/alacripose/deadlock-classic">Source</a>
         </div>
-        <p class="fine">No playable four-lane build is offered today. The status table names the missing inputs.</p>
+        <p class="fine">The data VPK is installed locally. No public addon VPK is offered until the dual-signed package, tunnel and one-click launcher flow is verified.</p>
       </div>
     </section>
 
@@ -192,7 +195,7 @@
         </details>
         <details>
           <summary>Can the four-lane build be played now?</summary>
-          <p>No. The map payload and the May 2024 catalog are not in the repository. The status table records the gap.</p>
+          <p>No. The local data VPK is installed, but the map payload and item-cost data are not present, and no public addon release is offered.</p>
         </details>
         <details>
           <summary>Why May 2024?</summary>

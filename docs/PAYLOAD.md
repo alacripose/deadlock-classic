@@ -44,11 +44,14 @@ It names the first fault and refuses the payload.
 python -m classic.cli stage --payload payload --catalog catalog/catalog.json --csdk CSDK_ROOT
 python -m classic.cli compile --csdk CSDK_ROOT
 python -m classic.cli install --strip CLIENT_ROOT --csdk CSDK_ROOT
+python -m classic.cli package vpk --input CSDK_ROOT/game/citadel_addons/deadlock_classic --dest dist
+python -m classic.cli install-vpk --vpk dist/deadlock_classic_dir.vpk --game CLIENT_ROOT --name pak03
 ```
 
 Staging writes to `content/citadel_addons/deadlock_classic`.
-Compile reads map and model sources there and writes compiled files to `game/citadel_addons/deadlock_classic`.
+Compile reads supported sources there and writes compiled files to `game/citadel_addons/deadlock_classic`.
 Install copies both trees into the stripped client.
+The VPK command packs the compiled tree with Source2Viewer.
 
 ## What the payload must contain
 
@@ -56,7 +59,16 @@ The map source, its entities and the lane data for the May 2024 layout.
 The exact file set is owned by the map author.
 This repository does not invent it and does not ship a substitute.
 
+## Current preview
+
+The present payload holds three original Panorama sources and one original English localization file.
+The localization file uses the mod's own tokens. It does not copy Valve text.
+The map and item-cost content remain absent.
+Hero and ability VData are a separate local data build.
+The local data VPK carries the compiled scripts and the 215-byte custom localization resource.
+It is installed as a local test, not a release.
+
 ## Missing piece
 
 No four-lane payload is present.
-The stage, compile and install paths are unexercised against real content.
+The stage and compile paths have run on the preview only.
