@@ -8,7 +8,7 @@ the machine reading over the kit's signed driver. The family prose registers run
 
 | Fact | Value |
 |---|---|
-| Build digest | `fe7748d38d58db7df8b466a6b4281f0368efec3eadd460e48fb539e82b6159b9` |
+| Build digest | `b7323381701dce781a0029ed974d7bf4c631a505730a5ecfd1491d1d93af539e` |
 | Prose seal | `41f37c4745ad5bdb384c35df0396b9fb378b5c7d0c80e5fe4ae00c3feecb720b` |
 | Devkit prose seal | `41f37c4745ad5bdb384c35df0396b9fb378b5c7d0c80e5fe4ae00c3feecb720b` |
 | Prose findings | 0 |
@@ -18,7 +18,7 @@ the machine reading over the kit's signed driver. The family prose registers run
 | Axis HTTP | `200` |
 | Display | `:0 1024x768` |
 | Driver TLS | `True` |
-| Driver task | `task-0641` |
+| Driver task | `task-0645` |
 | Family audit | `held` `blake3:a5bfccd60184bd12bfe4a6bd0804bc73c35a27e0ede53a265f702bca4e37ba1a` |
 | Audit Debian stale | [] |
 | Devkit drift | [] |
@@ -38,6 +38,8 @@ the machine reading over the kit's signed driver. The family prose registers run
 | `landing-check-refused` | 2026-12-01T06:24:58+00:00 |  | `blake3:138287cd8e50573a15402b36946dca4f7a9d54b8155f3acf4eb469da83a58ce7` |
 | `debian-probe` | 2026-12-01T06:25:19+00:00 | held | `blake3:e09776a4af43a13cf06a271287d05ce08e9e0ecb5a96e9cdee402f2768426897` |
 | `site-page-built` | 2026-12-01T06:25:20+00:00 | held | `blake3:43374359056f4265e5df00e3185e523ef0c56a7d8d35b1dd14bcaecbff3d74b4` |
+| `debian-probe` | 2026-12-01T06:32:39+00:00 | held | `blake3:1847bae5017cb44c7fb2e4a47958bc6f4d7ab333792a9ae707ecbb7e95af8de5` |
+| `site-page-built` | 2026-12-01T06:32:39+00:00 | held | `blake3:78d0677d74e6bf53a1c9f48c90ba77e9a014d7a6f9059deaad7d3970b188da0e` |
 
 ### Axis ticket
 

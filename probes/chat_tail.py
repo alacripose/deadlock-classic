@@ -30,7 +30,7 @@ def main():
     parser.add_argument("--match")
     parser.add_argument("--poll", type=float, default=1.0)
     parser.add_argument("--reply-port", type=int, default=0,
-                        help="server netcon port; when set the civilian answers in match chat")
+                        help="server netcon port for civilian match replies")
     parser.add_argument("--from-end", action="store_true", help="skip chat already in the log")
     args = parser.parse_args()
 

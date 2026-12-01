@@ -24,7 +24,7 @@ def main():
     parser.add_argument("--out", default="artifacts/session-live-join")
     parser.add_argument("--timeout", type=int, default=180)
     parser.add_argument("--hold", type=int, default=0,
-                        help="keep the relay and client alive this many seconds; -1 holds until interrupted")
+                        help="seconds to hold the relay, -1 until interrupted")
     args = parser.parse_args()
     result = session.connect(
         args.origin,
