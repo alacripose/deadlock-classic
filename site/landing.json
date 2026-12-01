@@ -1,0 +1,49 @@
+{
+  "schema": "deadlock-classic.landing/1",
+  "name": "Deadlock Classic",
+  "repo": "https://github.com/alacripose/deadlock-classic",
+  "release": "https://github.com/alacripose/deadlock-classic/releases/latest",
+  "license": "https://github.com/alacripose/deadlock-classic/blob/main/LICENSE",
+  "steam_app": "1422450",
+  "sweep": {
+    "digest": "blake3:2f3787be2015",
+    "row": "deadlock-classic",
+    "stages": ["a-engine-tunnel-session", "b-civ01-store", "c-popit-package-and-desk"]
+  },
+  "nav": [
+    ["#sandbox", "Sandbox"],
+    ["#build", "Build"],
+    ["#status", "Status"],
+    ["#faq", "FAQ"]
+  ],
+  "checklist": [
+    "Steam lookup for app 1422450",
+    "A schema for heroes, items and balance",
+    "Hash checked payloads with named refusals",
+    "CSDK13 staging and compile paths",
+    "No Primelock dependency",
+    "No bundled game files"
+  ],
+  "rows": [
+    ["Tool and UI", "built", "classic", "classic, {tests} unit tests"],
+    ["Steam lookup", "built", "classic/steam.py", "real app manifest read"],
+    ["Catalog checks", "built", "classic/catalog.py", "no May 2024 data"],
+    ["Payload checks", "built", "classic/payload.py", "no four-lane payload"],
+    ["CSDK13 compile", "run", "docs/STATUS.md", "two VData sources compiled"],
+    ["Addon VPK", "built", "docs/STATUS.md", "4,956,335 bytes"],
+    ["Client install", "run", "docs/STATUS.md", "engine managed file name"],
+    ["Addon runtime", "partial", "docs/STATUS.md", "responsive window, no gameplay witness"],
+    ["Release workflow", "published", "README.md", "v0.1.0 tool archive"],
+    ["Civilian bots", "built", "classic/civilian.py", "Debian host not run yet"],
+    ["Comeback removal", "applied", "classic/comeback.py", "no played match"],
+    ["Landing page", "built", "tools/landing.py", "generated from these records"]
+  ],
+  "faq": [
+    ["Does Deadlock Classic ship game files?", "The tool ships no game files and reads a local Steam install"],
+    ["Is Primelock required?", "The tool has no third-party pack dependency"],
+    ["Which client does it target?", "The CSDK13 stripped client installs the addon under game/citadel_addons"],
+    ["Can the four-lane build be played now?", "The map payload and the May 2024 catalog are not present"],
+    ["Why May 2024?", "The owner chose that build and later changes are outside the target"],
+    ["Is this affiliated with Valve?", "Deadlock is a Valve trademark and this is unofficial"]
+  ]
+}

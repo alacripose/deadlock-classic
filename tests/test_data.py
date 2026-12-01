@@ -149,6 +149,60 @@ class DataTests(unittest.TestCase):
             self.assertEqual(result["counts"]["added"], 2)
             self.assertEqual(result["counts"]["current_only"], 1)
 
+    def test_zipline_abilities_keep_current_values(self):
+        with tempfile.TemporaryDirectory() as folder:
+            current = self.write(folder, "current.vdata", {
+                "generic_data_type": "CitadelAbilityVData",
+                "citadel_ability_zip_line": {
+                    "_class": "citadel_ability_zip_line",
+                    "m_mapAbilityProperties": {"AbilityCooldown": {"m_strValue": 1}},
+                },
+                "citadel_ability_trooper_zip_line": {
+                    "_class": "citadel_ability_trooper_zip_line",
+                    "m_mapAbilityProperties": {"AbilityCooldown": {"m_strValue": 1}},
+                },
+                "citadel_ability_zipline_boost": {
+                    "_class": "citadel_ability_zipline_boost",
+                    "m_mapAbilityProperties": {"AbilityCooldown": {"m_strValue": 360}},
+                },
+                "citadel_ability_shieldedsentry": {
+                    "_class": "citadel_ability_shieldedsentry",
+                    "m_mapAbilityProperties": {"AbilityCooldown": {"m_strValue": 35}},
+                },
+            })
+            old = self.write(folder, "old.vdata", {
+                "citadel_ability_zip_line": {
+                    "_class": "citadel_ability_zip_line",
+                    "m_mapAbilityProperties": {"AbilityCooldown": {"m_strValue": "1"}},
+                },
+                "citadel_ability_trooper_zip_line": {
+                    "_class": "citadel_ability_trooper_zip_line",
+                    "m_mapAbilityProperties": {"AbilityCooldown": {"m_strValue": "1"}},
+                },
+                "citadel_ability_zipline_boost": {
+                    "_class": "citadel_ability_zipline_boost",
+                    "m_mapAbilityProperties": {"AbilityCooldown": {"m_strValue": "380"}},
+                },
+                "citadel_ability_shieldedsentry": {
+                    "_class": "citadel_ability_shieldedsentry",
+                    "m_mapAbilityProperties": {"AbilityCooldown": {"m_strValue": "45"}},
+                },
+            })
+            target = Path(folder) / "out.vdata"
+            result = data.migrate("abilities", current, old, target)
+            document = keyvalues3.read(str(target)).value
+            for key in ("citadel_ability_zip_line", "citadel_ability_trooper_zip_line"):
+                self.assertEqual(document[key]["m_mapAbilityProperties"]["AbilityCooldown"]["m_strValue"], 1)
+            boost = document["citadel_ability_zipline_boost"]
+            self.assertEqual(boost["m_mapAbilityProperties"]["AbilityCooldown"]["m_strValue"], 360)
+            sentry = document["citadel_ability_shieldedsentry"]
+            self.assertEqual(sentry["m_mapAbilityProperties"]["AbilityCooldown"]["m_strValue"], "45")
+            self.assertEqual(result["counts"]["live_only"], [
+                "citadel_ability_trooper_zip_line",
+                "citadel_ability_zip_line",
+                "citadel_ability_zipline_boost",
+            ])
+
     def test_haze_duration_uses_reference_channel_length(self):
         with tempfile.TemporaryDirectory() as folder:
             current = self.write(folder, "current.vdata", {

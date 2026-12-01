@@ -19,6 +19,8 @@ def main():
     parser.add_argument("--game", required=True)
     parser.add_argument("--name", default="alacriprime")
     parser.add_argument("--relay-port", type=int, default=27116)
+    parser.add_argument("--client-netcon", type=int,
+                        help="expose the live client console on this TCP port")
     parser.add_argument("--out", default="artifacts/session-live-join")
     parser.add_argument("--timeout", type=int, default=180)
     parser.add_argument("--hold", type=int, default=0,
@@ -32,6 +34,7 @@ def main():
         name=args.name,
         out=args.out,
         connect_timeout=args.timeout,
+        client_netcon=args.client_netcon,
     )
     summary = {"ok": result.get("ok"), "connect": result}
     if args.hold and result.get("ok"):

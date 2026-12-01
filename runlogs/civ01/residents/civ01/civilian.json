@@ -1,0 +1,17 @@
+{
+  "body_id": "debian-wine",
+  "hero": "haze",
+  "hero_title": "Haze",
+  "knowledge": "knowledge.jsonl",
+  "localization": {
+    "digest": "blake3:0fa784172fe338842590c8ea4453426d3f02cefa6c4f96ec59a9525b2270b932",
+    "files": 9,
+    "hero_facts": 3436,
+    "source": "localization",
+    "tokens": 82097
+  },
+  "resident_id": "civ01",
+  "schema": "deadlock-classic.civilian/1",
+  "seeded_at": "2026-11-30T06:15:52Z",
+  "store": "runlogs\\civ01\\residents\\civ01\\knowledge.jsonl"
+}

@@ -112,12 +112,15 @@ def server_arguments(game_root, map_name, port, cfg="citadel_botmatch_practice_6
     ]
 
 
-def client_arguments(address, name="player"):
-    return [
+def client_arguments(address, name="player", netcon_port=None):
+    arguments = [
         "-game", "citadel", "-insecure", "-allow-no-lobby-connect", "-allowmultiple",
         "-novid", "-nosound", "-nojoy", "-console", "-condebug", "-windowed", "-noborder",
-        "-w", "640", "-h", "360", "+name", name, "+connect", address,
+        "-w", "640", "-h", "360",
     ]
+    if netcon_port:
+        arguments += ["-netconport", str(int(netcon_port))]
+    return arguments + ["+name", name, "+connect", address]
 
 
 def _udp_open(port):
@@ -154,6 +157,16 @@ def _alive(pid):
     return str(int(pid)) in (completed.stdout or "")
 
 
+def _ge_protons(root=None):
+    base = Path(root or os.environ.get("DEADLOCK_CLASSIC_PROTON_ROOT") or "/opt/ge")
+    if not base.is_dir():
+        return []
+    found = [path for path in base.glob("*/proton") if path.is_file()]
+    def version(path):
+        return tuple(int(part) for part in re.findall(r"[0-9]+", path.parent.name))
+    return sorted(found, key=version, reverse=True)
+
+
 def _proton():
     if os.name == "nt":
         return None
@@ -165,25 +178,13 @@ def _proton():
     for path in (Path("/opt/proton/proton"), Path.home() / ".local" / "share" / "Steam" / "steam" / "ubuntu12_64" / "proton"):
         if path.is_file():
             return path
+    for path in _ge_protons():
+        return path
     found = shutil.which("proton")
     return Path(found) if found else None
 
 
-def _wine():
-    explicit = os.environ.get("DEADLOCK_CLASSIC_WINE")
-    if explicit:
-        path = Path(explicit)
-        if path.is_file():
-            return path
-    for path in (Path("/opt/GE-Proton11-14-x86_64/files/bin/wine"),
-                 Path("/opt/proton/files/bin/wine")):
-        if path.is_file():
-            return path
-    found = shutil.which("wine")
-    return Path(found) if found else None
-
-
-def _launch(executable, arguments, steam=True):
+def _launch(executable, arguments):
     proton = _proton()
     if os.name == "nt" or proton is None:
         return [str(executable), *arguments], dict(os.environ)
@@ -193,14 +194,9 @@ def _launch(executable, arguments, steam=True):
     environment.setdefault("STEAM_COMPAT_MOUNTS", "/mnt/d")
     environment.setdefault("DISPLAY", os.environ.get("DISPLAY", ":101"))
     environment.setdefault("PROTON_USE_XALIA", "0")
-    if not steam:
-        wine = _wine()
-        if wine is not None:
-            for key in ("SteamAppId", "SteamGameId", "SteamAppUser"):
-                environment.pop(key, None)
-            environment["WINEPREFIX"] = str(Path.home() / ".proton" / "deadlock-classic" / "pfx")
-            environment["PATH"] = str(wine.parent) + os.pathsep + environment.get("PATH", "")
-            return [str(wine), str(executable), *arguments], environment
+    dotnet = os.environ.get("DEADLOCK_CLASSIC_DOTNET_ROOT")
+    if dotnet:
+        environment.setdefault("DOTNET_ROOT", dotnet)
     environment.setdefault("SteamAppId", "1422450")
     environment.setdefault("SteamGameId", "1422450")
     environment.setdefault("SteamAppUser", "alacriprime")
@@ -209,9 +205,9 @@ def _launch(executable, arguments, steam=True):
 
 def launch_server(game_root, port, map_name, log_path, timeout_s=300):
     root = Path(game_root)
-    executable = root / "game" / "bin" / "win64" / "deadlock.exe"
+    executable = root / "game" / "bin" / "win64" / "deadworks.exe"
     if not executable.is_file():
-        raise Refusal("client-absent", f"no deadlock client at {executable}", path=str(executable))
+        raise Refusal("deadworks-absent", f"no Deadworks server at {executable}", path=str(executable))
     if not (root / "game" / "citadel" / "maps" / f"{map_name}.vpk").is_file():
         raise Refusal("map-absent", f"the client carries no {map_name} map", map=map_name)
     if _udp_open(port):
@@ -219,7 +215,7 @@ def launch_server(game_root, port, map_name, log_path, timeout_s=300):
     log_path = Path(log_path)
     log_path.parent.mkdir(parents=True, exist_ok=True)
     log = open(log_path, "w", encoding="utf-8", errors="replace")
-    command, environment = _launch(executable, server_arguments(root, map_name, port), steam=False)
+    command, environment = _launch(executable, server_arguments(root, map_name, port))
     process = subprocess.Popen(command, cwd=str(root), env=environment, stdin=subprocess.DEVNULL, stdout=log,
                                stderr=subprocess.STDOUT, start_new_session=os.name != "nt",
                                creationflags=getattr(subprocess, "CREATE_NEW_PROCESS_GROUP", 0))
@@ -264,13 +260,13 @@ def client_plan(game_root, address, name="player", platform="windows"):
             "command": command, "command_line": subprocess.list2cmdline(command)}
 
 
-def launch_client(game_root, address, log_path, name="player"):
+def launch_client(game_root, address, log_path, name="player", netcon_port=None):
     root = Path(game_root)
     executable = root / "game" / "bin" / "win64" / "deadlock.exe"
     log_path = Path(log_path)
     log_path.parent.mkdir(parents=True, exist_ok=True)
     log = open(log_path, "w", encoding="utf-8", errors="replace")
-    command, environment = _launch(executable, client_arguments(address, name))
+    command, environment = _launch(executable, client_arguments(address, name, netcon_port=netcon_port))
     process = subprocess.Popen(command, cwd=str(root), env=environment, stdin=subprocess.DEVNULL, stdout=log,
                                stderr=subprocess.STDOUT, start_new_session=os.name != "nt",
                                creationflags=getattr(subprocess, "CREATE_NEW_PROCESS_GROUP", 0))
@@ -758,7 +754,7 @@ def serve(game_root, port=DEFAULT_GAME_PORT, map_name="dl_midtown", out="artifac
 
 
 def connect(origin, session_id, game_root, relay_port=27116, name="player",
-            out="artifacts/session", connect_timeout=180, dry_run=False):
+            out="artifacts/session", connect_timeout=180, dry_run=False, client_netcon=None):
     out = Path(out)
     out.mkdir(parents=True, exist_ok=True)
     log_path = out / f"connection-{session_id}.jsonl"
@@ -799,9 +795,11 @@ def connect(origin, session_id, game_root, relay_port=27116, name="player",
     offset = 0
     launched_at = time.time()
     client = launch_client(game_root, f"127.0.0.1:{int(relay_port)}",
-                           out / f"client-{session_id}.log", name=name)
+                           out / f"client-{session_id}.log", name=name,
+                           netcon_port=client_netcon)
     record("engine.client", pid=client["pid"], command=client["command"], log=client["log"],
-           address=f"127.0.0.1:{int(relay_port)}", relay=relay_record)
+           address=f"127.0.0.1:{int(relay_port)}", relay=relay_record,
+           netcon_port=client_netcon)
     line, tail = wait_for_connection(game_root, offset, timeout_s=connect_timeout,
                                      since=launched_at)
     joined = None
@@ -824,6 +822,7 @@ def connect(origin, session_id, game_root, relay_port=27116, name="player",
                "origin": str(origin).rstrip("/"), "first_connection_line": line,
                "client_pid": client["pid"], "client_address": f"127.0.0.1:{int(relay_port)}",
                "relay": relay_record, "game_tunnel": game_tunnel,
+               "client_netcon": client_netcon,
                "connection_log": str(log_path), "refusal": failure}
     record("done", ok=summary["ok"], line=line, refusal=failure)
     return summary

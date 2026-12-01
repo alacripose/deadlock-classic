@@ -2,3 +2,4 @@
 set -e
 python -m unittest discover -q
 python tools/prose_check.py
+python tools/landing.py --check

@@ -53,6 +53,11 @@ It never adds a field that the current template does not contain.
 It raises current-only gold levels until every hero gold sequence is strictly increasing.
 It copies the 2024 `m_bDisabled` state for shared heroes and disables every current hero absent from 2024.
 It leaves `hero_base` unchanged because it is not a pickable hero.
+It leaves the three zipline abilities on the current template values: `citadel_ability_zip_line`,
+`citadel_ability_trooper_zip_line` and `citadel_ability_zipline_boost`. The owner requires the
+live game's zipline ability for NPCs and troopers, so the 2024 numbers are not merged into those
+keys. `classic/data.py` names them in `LIVE_ONLY_ABILITIES`, `tests/test_data.py` refuses a merge
+that changes them, and `docs/probes/2026-11-29-zipline-merge.md` carries the diff.
 The May 2024 VPK has 37 heroes: 24 available, 9 selectable but disabled, and 4 not selectable.
 The merged current tree keeps 24 enabled and disables 43.
 The 66 ability `_include` paths are source organization only.

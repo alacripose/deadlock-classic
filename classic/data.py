@@ -58,6 +58,11 @@ BEHAVIOR_FIELDS = (
 )
 HERO_STATE_ENABLED = "EHeroDevState_Release"
 HERO_STATE_DISABLED = "EHeroDevState_InDevelopment"
+LIVE_ONLY_ABILITIES = (
+    "citadel_ability_zip_line",
+    "citadel_ability_trooper_zip_line",
+    "citadel_ability_zipline_boost",
+)
 NPC_PREFIXES = (
     "npc_",
     "citadel_weapon_",
@@ -864,7 +869,9 @@ def merge_abilities(current, old, keys=None, port_donors=None):
     counts = {"definitions": 0, "added": 0, "replaced": 0, "skipped": 0, "current_only": 0, "selected": 0, "ported": 0, "class_fallback": 0}
     selected = dependency_keys(old, old.keys())
     selected = {key for key in selected if not key.startswith(NPC_PREFIXES)}
+    selected = selected.difference(LIVE_ONLY_ABILITIES)
     counts["selected"] = len(selected)
+    counts["live_only"] = sorted(key for key in LIVE_ONLY_ABILITIES if key in current)
     current_known = enum_values(current)
     current_tokens = token_values(current)
     known = {name: set(values) for name, values in current_known.items()}
@@ -876,7 +883,7 @@ def merge_abilities(current, old, keys=None, port_donors=None):
         if isinstance(value, dict) and isinstance(value.get("_class"), str)
     }
     port_donors = port_donors or {}
-    for key in selected:
+    for key in sorted(selected):
         source = old[key]
         target = current.get(key)
         if isinstance(target, dict) and item_definition(key, target) and item_definition(key, source):

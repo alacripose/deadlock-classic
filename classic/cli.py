@@ -4,7 +4,7 @@ import subprocess
 import sys
 from pathlib import Path
 
-from . import __version__, botfleet, bots, catalog, civilian, config, csdk, data, diff, localization, match, package, panorama, payload, session, signing, steam, vpk
+from . import __version__, botfleet, bots, catalog, civilian, comeback, config, csdk, data, devkit, diff, localization, match, package, panorama, payload, session, signing, steam, vpk
 from .errors import Refusal
 
 
@@ -123,6 +123,12 @@ def data_command(args):
     return 0
 
 
+def comeback_command(args):
+    result = comeback.check(args.source, args.dll)
+    emit({"ok": True, "comeback": result})
+    return 0
+
+
 def diff_command(args):
     result = diff.build(args.old, args.current, args.localization)
     target = Path(args.out)
@@ -222,6 +228,14 @@ def civilian_command(args):
     if args.civilian_command == "status":
         emit({"ok": True, "civilian": civilian.status(root, args.resident)})
         return 0
+    if args.civilian_command == "recall":
+        emit({"ok": True, "civilian": civilian.recall(root, args.resident, kind=args.kind,
+                                                       query=args.query, limit=args.limit)})
+        return 0
+    if args.civilian_command == "reconcile":
+        emit({"ok": True, "civilian": civilian.reconcile(root, args.resident,
+                                                           reference=args.localization, apply=args.apply)})
+        return 0
     return 1
 
 
@@ -318,7 +332,7 @@ def session_command(args):
     if args.session_command == "connect":
         result = session.connect(args.origin, args.session, args.game, relay_port=args.relay_port,
                                  name=args.name, out=args.out, connect_timeout=args.timeout,
-                                 dry_run=args.dry_run)
+                                 dry_run=args.dry_run, client_netcon=args.client_netcon)
         emit({"ok": result["ok"], "connect": result})
         return 0 if result["ok"] else 1
     if args.session_command == "status":
@@ -362,6 +376,19 @@ def match_command(args):
         return 0
     if args.match_command == "verify":
         emit({"ok": True, "verify": match.verify(match.load(args.manifest), args.trust)})
+        return 0
+    return 1
+
+
+def devkit_command(args):
+    if args.devkit_command == "status":
+        emit(devkit.status())
+        return 0
+    if args.devkit_command == "probe":
+        emit(devkit.probe())
+        return 0
+    if args.devkit_command == "page":
+        emit(devkit.page())
         return 0
     return 1
 
@@ -439,6 +466,13 @@ def build_parser():
     data_localization.add_argument("--stock")
     data_localization.add_argument("--target", default="citadel_heroes/citadel_heroes_english.txt")
     data_localization.set_defaults(func=localization_command)
+
+    comeback_parser = sub.add_parser("comeback")
+    comeback_sub = comeback_parser.add_subparsers(dest="comeback_command", required=True)
+    comeback_check = comeback_sub.add_parser("check")
+    comeback_check.add_argument("--source")
+    comeback_check.add_argument("--dll", required=True)
+    comeback_check.set_defaults(func=comeback_command)
 
     panorama_parser = sub.add_parser("panorama")
     panorama_sub = panorama_parser.add_subparsers(dest="panorama_command", required=True)
@@ -589,6 +623,20 @@ def build_parser():
     civilian_status.add_argument("--root")
     civilian_status.add_argument("--resident", required=True)
     civilian_status.set_defaults(func=civilian_command)
+    civilian_recall = civilian_sub.add_parser("recall")
+    civilian_recall.add_argument("--root")
+    civilian_recall.add_argument("--resident", required=True)
+    civilian_recall.add_argument("--kind", choices=("localization.fact", "chat", "civilian.self"))
+    civilian_recall.add_argument("--query")
+    civilian_recall.add_argument("--limit", type=int, default=20)
+    civilian_recall.set_defaults(func=civilian_command)
+    civilian_reconcile = civilian_sub.add_parser("reconcile")
+    civilian_reconcile.add_argument("--root")
+    civilian_reconcile.add_argument("--resident", required=True)
+    civilian_reconcile.add_argument("--localization",
+                                    help="drop facts these installed files do not define")
+    civilian_reconcile.add_argument("--apply", action="store_true")
+    civilian_reconcile.set_defaults(func=civilian_command)
 
     session_parser = sub.add_parser("session")
     session_sub = session_parser.add_subparsers(dest="session_command", required=True)
@@ -634,6 +682,8 @@ def build_parser():
     session_connect.add_argument("--name", default="player")
     session_connect.add_argument("--out", default="artifacts/session")
     session_connect.add_argument("--timeout", type=int, default=180)
+    session_connect.add_argument("--client-netcon", type=int,
+                                 help="expose the live client console on this TCP port")
     session_connect.add_argument("--dry-run", action="store_true")
     session_connect.set_defaults(func=session_command)
     session_status = session_sub.add_parser("status")
@@ -669,6 +719,12 @@ def build_parser():
     match_trust.add_argument("--out", required=True)
     match_trust.add_argument("--signer", action="append", required=True)
     match_trust.set_defaults(func=match_command)
+
+    devkit_parser = sub.add_parser("devkit")
+    devkit_sub = devkit_parser.add_subparsers(dest="devkit_command", required=True)
+    for name in ("status", "probe", "page"):
+        child = devkit_sub.add_parser(name)
+        child.set_defaults(func=devkit_command)
 
     ui_parser = sub.add_parser("ui")
     ui_parser.set_defaults(func=ui_command)

@@ -1,10 +1,11 @@
 # Status
 
-Written 2026-11-28, updated 2026-11-29. This file is the only status list for Deadlock Classic.
+Written 2026-11-28, updated 2026-11-30. This file is the only status list for Deadlock Classic.
 
 | Area | State | Evidence | Limit |
 |---|---|---|---|
-| Landing page | built | `site/index.html` | not served from GitHub Pages yet |
+| Landing page | built | `tools/landing.py`, `site/landing.json` | generated from the family look |
+| Family devkit | held | `classic/devkit.py`, `runlogs/cua-devkit/ledger.jsonl` | signed driver probe, no Axis ticket |
 | Tool modules | built | `classic/` | unit tests only |
 | Desktop UI | built | `classic/ui.py` | not opened on a Windows desktop |
 | Steam lookup | built | real app manifest read on this host | no SteamCMD on PATH |
@@ -29,6 +30,10 @@ Written 2026-11-28, updated 2026-11-29. This file is the only status list for De
 | Bot client on Debian | not run | none | no host run |
 | Tunnel matchmaking | not run | none | no tunnel opened |
 | Played civilian match | not run | none | no match played |
+| Comeback removal | applied | `native/DeadlockClassic.NoComeback`, eleven targets | no played match; the Debian run used the nine-target build |
+| Comeback coverage check | built | `classic/comeback.py`, `comeback check`, 26 names seen | fifteen names allow-listed |
+| Debian plugin write | blocked | `managed/plugins` owned by the copy's Windows uid, plugin `root:root` | needs root to replace the DLL |
+| Launch resolver | fixed | `classic/session.py` `_ge_protons`, `tests/test_proton.py` | the steam-library tree still exits 1 on the host |
 
 ## Host reading, 2026-11-28
 
