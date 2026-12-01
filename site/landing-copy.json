@@ -8,7 +8,7 @@
     "display": ":0",
     "resolution": "1024x768",
     "tls": "True",
-    "task": "task-0647"
+    "task": "task-0648"
   },
   "prose": "41f37c4745ad5bdb384c35df0396b9fb378b5c7d0c80e5fe4ae00c3feecb720b",
   "gate": {
@@ -23,7 +23,7 @@
     "contour.json": "57eac3ff2a27638d10c48f2bf6a1399ec71a2256964d415b130812a39ca05b07",
     "controls.css": "e8e947847c5355369b6040800ba82ab7d609c023ba4b4ddd29ae94571c145fa2"
   },
-  "build": "840238c7480682d95870e35e0fdea44a8c7334167f755197a9e7a9c82690640c",
+  "build": "4438a540916e392aab52398d0f502bbc57a68cbf52920910664159776559ae20",
   "copy": {
     "title": "Deadlock Classic on CSDK13",
     "description": "A community rebuild of the May 2024 Deadlock sandbox on CSDK13",
