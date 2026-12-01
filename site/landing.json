@@ -18,7 +18,7 @@
   ],
   "checklist": [
     "Steam lookup for app 1422450",
-    "A schema for heroes, items and balance",
+    "A schema for heroes and items",
     "Hash checked payloads with named refusals",
     "CSDK13 staging and compile paths",
     "No Primelock dependency",

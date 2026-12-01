@@ -91,8 +91,8 @@ def compose(pin: dict, reading: dict) -> dict[str, str]:
         "machine_title": "The machine reading",
         "machine_body": f"{host} answered as {virt} and the Axis returned {reading['axis']}",
         "machine_note": f"TLS {reading['tls']} and the driver task is in the ledger",
-        "sweep_line": f"Sweep {pin['sweep']['digest']} row {pin['sweep']['row']}",
-        "sweep_note": "Three family stages are held",
+        "sweep_line": f"Sweep {pin['sweep']['digest']} · {pin['sweep']['row']}",
+        "sweep_note": "stages held",
         "footer": "Unofficial fan project with no bundled game files",
         "license": "MIT licence",
         "nav_sandbox": "Sandbox",
@@ -175,7 +175,6 @@ def page(copy: dict[str, str], pin: dict, reading: dict, version: dict[str, str]
   }}
   main {{ max-width: 1060px; margin: 0 auto; padding: 34px 26px 90px; }}
   .surface {{ position: relative; background: none; }}
-  .popit-button.surface {{ border: 0; background: none; }}
   .surface::before {{
     content: "";
     position: absolute;
@@ -312,7 +311,7 @@ def page(copy: dict[str, str], pin: dict, reading: dict, version: dict[str, str]
       </table>
     </div>
     <p class="fine">{copy['rows_note']}</p>
-    <p class="fine">{copy['sweep_line']}. {copy['sweep_note']}</p>
+    <p class="fine">{copy['sweep_line']} · {copy['sweep_note']}</p>
   </section>
 
   <section id="download">

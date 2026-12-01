@@ -9,11 +9,9 @@
 
 **No descope:** the mission planner and the agent are not authorized to descope pushes to ci for releases, landing pages, tickets, pull requests or branch based development. Owner ruling recorded in `deadlock-model-forge/logs/authority/2026-11-23-git-descopped-repeat.jsonl`; a subset delivery is a collision, not a completed stage.
 
-**Owner work becomes a ticket:** when the owner names work, the devkit produces a GitHub ticket carrying its own evidence — the signed-driver reading, the Axis ticket and call digest, the prose gate and the audit — before the branch and pull request. Owner ruling recorded in `civilian-restore/logs/authority/2026-12-01-owner-work-becomes-a-github-ticket.jsonl`.
-
-**Devkits do not drift:** every family devkit checkout carries the same kit revision, and a kit file that differs between the desktop and the Debian machine is a collision, not a local variant. Owner ruling recorded in `civilian-restore/logs/authority/2026-12-01-family-devkits-do-not-drift.jsonl`.
-
-**Landing pages are devkit output:** a landing page is rendered by the devkit from its pins and the full family prose registers, never hand-authored HTML. Owner ruling recorded in `civilian-restore/logs/authority/2026-12-01-landing-pages-are-devkit-generated.jsonl`.
+**Family devkits do not drift:** all of the family devkits are not allowed to drift; a kit file that differs between the desktop and the Debian machine is a collision Owner ruling recorded in `logs/authority/2026-12-01-family-devkits-do-not-drift.jsonl`.
+**Landing pages are devkit generated:** landing pages are built by the devkit and cua system with the family look and the full family prose registers, not hand-authored html Owner ruling recorded in `logs/authority/2026-12-01-landing-pages-are-devkit-generated.jsonl`.
+**Owner work becomes a github ticket:** when the owner names work, a real exhaustive evidence backed cua devkit ticket must appear as a GitHub ticket, before the branch and pull request Owner ruling recorded in `logs/authority/2026-12-01-owner-work-becomes-a-github-ticket.jsonl`.
 
 **Sweep verifies prose:** the exhaustive sweep is the only instrument that verifies a family-state claim. A sentence about any family project's state, capability, absence, progress or stage that does not carry the `probes/sweep.json` digest it came from, with the row or stage id in that sweep that supports it, is `sweep-unverified-claim`, a collision. The sweep is re-run, never argued with; a claim that the sweep contradicts is withdrawn and recorded. Owner ruling recorded in `civilian-restore/logs/authority/2026-11-29-sweep-unverified-claim.jsonl`.
 
@@ -27,7 +25,7 @@
 **Security check:** `python probes/family_project_audit.py check` must be `held`; the heredoc audit and the full-history secret scan run before any publication.
 **Exhaustive sweep:** `probes/sweep.json` digest `blake3:2f3787be2015`, 55 projects, security checks 9/55; stage states: a-engine-tunnel-session=held, b-civ01-store=held, c-popit-package-and-desk=held.
 **Current work, current step:** a-engine-tunnel-session=held, b-civ01-store=held, c-popit-package-and-desk=held.
-**Header digest:** `blake3:bc3307eac983e501a9650b418ee7549ff4f157662fe0c009ea69a0b461634324`
+**Header digest:** `blake3:0361de73b49a3113f0ca9f0379411aa6c23322815d16fc16348591bad1f1b0c9`
 **family-permanent-fixture:end**
 
 # Deadlock Classic project rules
