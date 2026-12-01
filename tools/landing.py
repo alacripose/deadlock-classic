@@ -175,6 +175,7 @@ def page(copy: dict[str, str], pin: dict, reading: dict, version: dict[str, str]
   }}
   main {{ max-width: 1060px; margin: 0 auto; padding: 34px 26px 90px; }}
   .surface {{ position: relative; background: none; }}
+  .popit-button.surface {{ border: 0; background: none; }}
   .surface::before {{
     content: "";
     position: absolute;
