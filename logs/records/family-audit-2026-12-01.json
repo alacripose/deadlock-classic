@@ -1,0 +1,23 @@
+{
+  "digest": "blake3:a5bfccd60184bd12bfe4a6bd0804bc73c35a27e0ede53a265f702bca4e37ba1a",
+  "missing": [],
+  "stale": [],
+  "heredoc_files": [],
+  "star_census_absent": [],
+  "effort_caveats": [],
+  "liveness_misreports": [],
+  "fixture_missing": [],
+  "wsl_missing": [],
+  "work_surface_missing": [],
+  "registers_missing": [],
+  "fixture_header_missing": [],
+  "fixture_header_stale": [],
+  "fixture_header_digest": "blake3:bc3307eac983e501a9650b418ee7549ff4f157662fe0c009ea69a0b461634324",
+  "debian_route": "carried",
+  "debian_missing": [],
+  "debian_failed": [],
+  "debian_errors": {},
+  "debian_stale": [],
+  "debian_projects": 3,
+  "state": "held"
+}

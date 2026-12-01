@@ -1,0 +1,302 @@
+--- artifacts/reference/current/control.sorted.vdata	2026-11-29 11:45:09.040570200 -0700
++++ artifacts/reference/current/sorted0.vdata	2026-11-29 11:42:28.533992000 -0700
+@@ -507,7 +507,7 @@
+ 			AbilityCharges = 
+ 			{
+ 				m_strValue = "0"
+-				m_strDisableValue = "0"
++				m_strDisableValue = "-1"
+ 				m_strCSSClass = "cast"
+ 				m_bCanSetTokenOverride = true
+ 				m_subclassScaleFunction = subclass:{
+@@ -517,8 +517,8 @@
+ 			}
+ 			AbilityCooldownBetweenCharge = 
+ 			{
+-				m_strValue = "0"
+-				m_strDisableValue = "0"
++				m_strValue = "-1.0"
++				m_strDisableValue = "-2"
+ 				m_strCSSClass = "charge_cooldown"
+ 				m_bCanSetTokenOverride = true
+ 				m_subclassScaleFunction = subclass:{
+@@ -528,7 +528,7 @@
+ 			}
+ 			ChannelMoveSpeed = 
+ 			{
+-				m_strValue = "50"
++				m_strValue = "-1"
+ 				m_eDisplayUnits = "EDisplayUnit_MetersPerSecond"
+ 				m_strCSSClass = "move_speed"
+ 				m_bCanSetTokenOverride = true
+@@ -560,7 +560,7 @@
+ 			}
+ 			StunDuration = 
+ 			{
+-				m_strValue = "3"
++				m_strValue = "2.5"
+ 				m_strCSSClass = "duration"
+ 			}
+ 			SlowDuration = 
+@@ -579,13 +579,21 @@
+ 			{
+ 				m_strValue = "85"
+ 			}
++			RegenZoneDismountHorizontalMaxSpeed = 
++			{
++				m_strValue = "300"
++			}
++			PlayerSpeedCheckScale = 
++			{
++				m_strValue = "0.55"
++			}
+ 			DismountVerticalSpeed = 
+ 			{
+ 				m_strValue = "300"
+ 			}
+ 			DamageCooldown = 
+ 			{
+-				m_strValue = "3"
++				m_strValue = 3
+ 				m_strCSSClass = "cooldown"
+ 				m_subclassScaleFunction = subclass:{
+ 	_class = "scale_function_single_stat"
+@@ -593,35 +601,17 @@
+ 	m_eSpecificStatScaleType = "ETechCooldown"
+ }
+ 			}
+-			ZipSpeed = 
++			ZipSpeedInner = 
+ 			{
+-				m_strValue = "600"
++				m_strValue = "693"
+ 			}
+-			ZipAcc = 
++			ZipSpeedOuter = 
+ 			{
+-				m_strValue = "1000"
+-			}
+-			ZipMasteryAccelerationWaitTime = 
+-			{
+-				m_strValue = "2"
++				m_strValue = "810"
+ 			}
+-			ZipMasteryExtraAcc = 
+-			{
+-				m_strValue = "150"
+-			}
+-			ZipMasteryDamageCooldown = 
+-			{
+-				m_strValue = "3"
+-				m_strCSSClass = "cooldown"
+-				m_subclassScaleFunction = subclass:{
+-	_class = "scale_function_single_stat"
+-	_my_subclass_name = "ZipMasteryDamageCooldown_scale_function"
+-	m_eSpecificStatScaleType = "ETechCooldown"
+-}
+-			}
+-			ZipMasteryExtraSpeedBonus = 
++			ZipAcc = 
+ 			{
+-				m_strValue = "125"
++				m_strValue = "1000"
+ 			}
+ 			LatchSpeed = 
+ 			{
+@@ -633,11 +623,11 @@
+ 			}
+ 			LatchEndSpeed = 
+ 			{
+-				m_strValue = "500"
++				m_strValue = "750"
+ 			}
+-			LatchReelAcc = 
++			LatchMaxTime = 
+ 			{
+-				m_strValue = "4000"
++				m_strValue = "0.5"
+ 			}
+ 			LatchVisualSnapProgress = 
+ 			{
+@@ -821,7 +811,7 @@
+ 		{
+ 			AbilityCooldown = 
+ 			{
+-				m_strValue = "380"
++				m_strValue = 360
+ 				m_strDisableValue = "0"
+ 				m_strCSSClass = "cooldown"
+ 				m_bCanSetTokenOverride = true
+@@ -834,7 +824,7 @@
+ 			}
+ 			AbilityDuration = 
+ 			{
+-				m_strValue = "25"
++				m_strValue = "32"
+ 				m_strDisableValue = "0"
+ 				m_strCSSClass = "duration"
+ 				m_bCanSetTokenOverride = true
+@@ -892,7 +882,7 @@
+ 			AbilityCharges = 
+ 			{
+ 				m_strValue = "0"
+-				m_strDisableValue = "0"
++				m_strDisableValue = "-1"
+ 				m_strCSSClass = "cast"
+ 				m_bCanSetTokenOverride = true
+ 				m_subclassScaleFunction = subclass:{
+@@ -902,8 +892,8 @@
+ 			}
+ 			AbilityCooldownBetweenCharge = 
+ 			{
+-				m_strValue = "0"
+-				m_strDisableValue = "0"
++				m_strValue = "-1.0"
++				m_strDisableValue = "-2"
+ 				m_strCSSClass = "charge_cooldown"
+ 				m_bCanSetTokenOverride = true
+ 				m_subclassScaleFunction = subclass:{
+@@ -913,7 +903,7 @@
+ 			}
+ 			ChannelMoveSpeed = 
+ 			{
+-				m_strValue = "50"
++				m_strValue = "-1"
+ 				m_eDisplayUnits = "EDisplayUnit_MetersPerSecond"
+ 				m_strCSSClass = "move_speed"
+ 				m_bCanSetTokenOverride = true
+@@ -964,7 +954,7 @@
+ 		m_iMaxLevel = 1
+ 		m_eAbilityTargetingLocation = "CITADEL_ABILITY_TARGETING_LOCATION_SELF"
+ 		m_eAbilityActivation = "CITADEL_ABILITY_ACTIVATION_INSTANT_CAST"
+-		m_AbilityBehaviorsBits = "CITADEL_ABILITY_BEHAVIOR_SILENT_CAST_FAILURE_FEEDBACK | CITADEL_ABILITY_BEHAVIOR_NO_TARGET | CITADEL_ABILITY_BEHAVIOR_CAN_CAST_ON_ZIPLINE"
++		m_AbilityBehaviorsBits = "CITADEL_ABILITY_BEHAVIOR_SILENT_CAST_FAILURE_FEEDBACK | CITADEL_ABILITY_BEHAVIOR_NO_TARGET | CITADEL_ABILITY_BEHAVIOR_CAN_CAST_ON_ZIPLINE | CITADEL_ABILITY_BEHAVIOR_MOVEMENT | CITADEL_ABILITY_BEHAVIOR_STARTS_ON_COOLDOWN | CITADEL_ABILITY_BEHAVIOR_NON_COMBAT"
+ 		m_bitsInterruptingStates = "MODIFIER_STATE_IMMOBILIZED | MODIFIER_STATE_STUNNED | MODIFIER_STATE_IS_ASLEEP | MODIFIER_STATE_SILENCE_MOVEMENT_ABILITES"
+ 		m_strCSSClass = "ziplineMastery"
+ 		m_strAbilityImage = panorama:"file://{images}/upgrades/mods_utility/zipline_mastery.psd"
+@@ -24595,7 +24585,7 @@
+ 		{
+ 			AbilityCooldown = 
+ 			{
+-				m_strValue = "1"
++				m_strValue = 1
+ 				m_strDisableValue = "0"
+ 				m_strCSSClass = "cooldown"
+ 				m_bCanSetTokenOverride = true
+@@ -24666,7 +24656,7 @@
+ 			AbilityCharges = 
+ 			{
+ 				m_strValue = "0"
+-				m_strDisableValue = "0"
++				m_strDisableValue = "-1"
+ 				m_strCSSClass = "cast"
+ 				m_bCanSetTokenOverride = true
+ 				m_subclassScaleFunction = subclass:{
+@@ -24676,8 +24666,8 @@
+ 			}
+ 			AbilityCooldownBetweenCharge = 
+ 			{
+-				m_strValue = "0"
+-				m_strDisableValue = "0"
++				m_strValue = "-1.0"
++				m_strDisableValue = "-2"
+ 				m_strCSSClass = "charge_cooldown"
+ 				m_bCanSetTokenOverride = true
+ 				m_subclassScaleFunction = subclass:{
+@@ -24687,7 +24677,7 @@
+ 			}
+ 			ChannelMoveSpeed = 
+ 			{
+-				m_strValue = "50"
++				m_strValue = "-1"
+ 				m_eDisplayUnits = "EDisplayUnit_MetersPerSecond"
+ 				m_strCSSClass = "move_speed"
+ 				m_bCanSetTokenOverride = true
+@@ -24719,7 +24709,7 @@
+ 			}
+ 			StunDuration = 
+ 			{
+-				m_strValue = "3"
++				m_strValue = "2.5"
+ 				m_strCSSClass = "duration"
+ 			}
+ 			SlowDuration = 
+@@ -24738,13 +24728,21 @@
+ 			{
+ 				m_strValue = "85"
+ 			}
++			RegenZoneDismountHorizontalMaxSpeed = 
++			{
++				m_strValue = "300"
++			}
++			PlayerSpeedCheckScale = 
++			{
++				m_strValue = "0.55"
++			}
+ 			DismountVerticalSpeed = 
+ 			{
+ 				m_strValue = "300"
+ 			}
+ 			DamageCooldown = 
+ 			{
+-				m_strValue = "3"
++				m_strValue = 3
+ 				m_strCSSClass = "cooldown"
+ 				m_subclassScaleFunction = subclass:{
+ 	_class = "scale_function_single_stat"
+@@ -24752,35 +24750,17 @@
+ 	m_eSpecificStatScaleType = "ETechCooldown"
+ }
+ 			}
+-			ZipSpeed = 
++			ZipSpeedInner = 
+ 			{
+ 				m_strValue = "700"
+ 			}
+-			ZipAcc = 
+-			{
+-				m_strValue = "1000"
+-			}
+-			ZipMasteryAccelerationWaitTime = 
++			ZipSpeedOuter = 
+ 			{
+-				m_strValue = "2"
++				m_strValue = "830"
+ 			}
+-			ZipMasteryExtraAcc = 
+-			{
+-				m_strValue = "150"
+-			}
+-			ZipMasteryDamageCooldown = 
+-			{
+-				m_strValue = "3"
+-				m_strCSSClass = "cooldown"
+-				m_subclassScaleFunction = subclass:{
+-	_class = "scale_function_single_stat"
+-	_my_subclass_name = "ZipMasteryDamageCooldown_scale_function"
+-	m_eSpecificStatScaleType = "ETechCooldown"
+-}
+-			}
+-			ZipMasteryExtraSpeedBonus = 
++			ZipAcc = 
+ 			{
+-				m_strValue = "125"
++				m_strValue = "1000"
+ 			}
+ 			LatchSpeed = 
+ 			{
+@@ -24792,11 +24772,11 @@
+ 			}
+ 			LatchEndSpeed = 
+ 			{
+-				m_strValue = "500"
++				m_strValue = "750"
+ 			}
+-			LatchReelAcc = 
++			LatchMaxTime = 
+ 			{
+-				m_strValue = "4000"
++				m_strValue = "0.5"
+ 			}
+ 			LatchVisualSnapProgress = 
+ 			{

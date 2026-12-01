@@ -1,0 +1,129 @@
+{
+  "schema": "deadlock-classic.civilian-match/1",
+  "ok": true,
+  "resident": "civ01",
+  "status": {
+    "records": 3278,
+    "facts": 3271,
+    "chat": 4,
+    "speakers": [
+      "bot:alpha",
+      "player"
+    ],
+    "digest": "blake3:cef3fe25dc217c8963f85cead5ef4f069d1bf7275abb061cff82a72fcb3dbce6",
+    "state_dir": "/var/lib/deadlock-classic/residents/civ01"
+  },
+  "resident_session": {
+    "hero": "viscous",
+    "hero_title": "Viscous",
+    "identity_digest": "blake3:612347aba272dffe96dd9f94c1b8775eedfa53c36073ae51137dfa65f1efb2b6",
+    "knowledge": "/var/lib/deadlock-classic/residents/civ01/knowledge.jsonl",
+    "localization": {
+      "digest": "blake3:612347aba272dffe96dd9f94c1b8775eedfa53c36073ae51137dfa65f1efb2b6",
+      "files": 11,
+      "hero_facts": 3259,
+      "source": "localization",
+      "tokens": 91485
+    },
+    "resident_id": "civ01",
+    "seeded_facts": 3259,
+    "state_dir": "/var/lib/deadlock-classic/residents/civ01"
+  },
+  "checks": {
+    "identity_present": true,
+    "hero_present": true,
+    "localization_facts": 3271,
+    "localization_facts_present": true,
+    "player_chat": 3,
+    "player_chat_present": true,
+    "resident_in_session": true,
+    "match_id": "match-0005",
+    "status": "connected",
+    "store_present": true
+  },
+  "player_chat_rows": [
+    {
+      "at": "2026-11-29T05:35:25Z",
+      "claim": {
+        "predicate": "heard",
+        "value": "player:Hello civ01, I am alacriprime."
+      },
+      "digest": "blake3:965bbd25276d9caf276890f36f835b4ee3792aebcb5377176268bda5a13afa7e",
+      "hero": "viscous",
+      "kind": "chat",
+      "match_id": "scratch-match-0004",
+      "resident_id": "civ01",
+      "schema": "deadlock-classic.civilian-knowledge/1",
+      "speaker": "player",
+      "text": "player:Hello civ01, I am alacriprime."
+    },
+    {
+      "at": "2026-11-29T05:35:25Z",
+      "claim": {
+        "predicate": "heard",
+        "value": "bot:alpha:Welcome, civ01."
+      },
+      "digest": "blake3:40581a5a6cc99032f3d7a7d79e2b22a1b132274ac9ecd15d11b0e355e220af2e",
+      "hero": "viscous",
+      "kind": "chat",
+      "match_id": "scratch-match-0004",
+      "resident_id": "civ01",
+      "schema": "deadlock-classic.civilian-knowledge/1",
+      "speaker": "player",
+      "text": "bot:alpha:Welcome, civ01."
+    },
+    {
+      "at": "2026-11-29T05:38:32Z",
+      "claim": {
+        "predicate": "heard",
+        "value": "Hello civ01, I am alacriprime."
+      },
+      "digest": "blake3:6ebc07c651c21d7ef453488638b4cf759657a9dd8713043cb22b2b58111c8a14",
+      "hero": "viscous",
+      "kind": "chat",
+      "match_id": "scratch-match-0005",
+      "resident_id": "civ01",
+      "schema": "deadlock-classic.civilian-knowledge/1",
+      "speaker": "player",
+      "text": "Hello civ01, I am alacriprime."
+    }
+  ],
+  "fact_rows": [
+    {
+      "at": "2026-11-29T03:19:04Z",
+      "digest": "blake3:68e7e8395700ac7b64a0eb84c0c1baeb61735f3184181c82147e8d69b8a52097",
+      "hero": "viscous",
+      "kind": "localization.fact",
+      "match_id": "match-0002",
+      "resident_id": "civ01",
+      "schema": "deadlock-classic.civilian-knowledge/1",
+      "speaker": "localization",
+      "text": "Goo Cannon",
+      "token": "citadel_weapon_viscous_alt"
+    },
+    {
+      "at": "2026-11-29T03:19:04Z",
+      "digest": "blake3:35f6458b2ede8a2f729143e0e605fa41f072d30e47e776d42706f3613acb9fa0",
+      "hero": "viscous",
+      "kind": "localization.fact",
+      "match_id": "match-0002",
+      "resident_id": "civ01",
+      "schema": "deadlock-classic.civilian-knowledge/1",
+      "speaker": "localization",
+      "text": "An alternate weapon form.",
+      "token": "citadel_weapon_viscous_alt_desc"
+    },
+    {
+      "at": "2026-11-29T03:19:04Z",
+      "digest": "blake3:f10fe79b8bf1b95dfd7ae5a8d563374e35f13088b8c244e616e30efb095a951b",
+      "hero": "viscous",
+      "kind": "localization.fact",
+      "match_id": "match-0002",
+      "resident_id": "civ01",
+      "schema": "deadlock-classic.civilian-knowledge/1",
+      "speaker": "localization",
+      "text": "Goo Mastery",
+      "token": "viscous_goo_mastery"
+    }
+  ]
+}

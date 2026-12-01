@@ -1,0 +1,25 @@
+{
+  "schema": "deadlock-classic.server-console/1",
+  "ok": true,
+  "port": 27118,
+  "seconds": 240.2,
+  "bytes": 853490,
+  "lines": 14688,
+  "matches": [
+    "ClientPutInServer create new player controller [rat burger]",
+    "ClientPutInServer create new player controller [Bot0]",
+    "ClientPutInServer create new player controller [Bot1]",
+    "ClientPutInServer create new player controller [Bot2]",
+    "ClientPutInServer create new player controller [Bot3]",
+    "ClientPutInServer create new player controller [Bot4]",
+    "ClientPutInServer create new player controller [Bot5]",
+    "ClientPutInServer create new player controller [Bot6]",
+    "ClientPutInServer create new player controller [Bot7]",
+    "ClientPutInServer create new player controller [Bot8]",
+    "ClientPutInServer create new player controller [Bot9]",
+    "ClientPutInServer create new player controller [Bot10]",
+    "ClientPutInServer create new player controller [Bot11]"
+  ],
+  "out": "/mnt/f/Documents/deadlock-classic/artifacts/session-live-receipt/server-console.txt",
+  "error": null
+}

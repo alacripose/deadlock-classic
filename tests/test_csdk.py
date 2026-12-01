@@ -73,6 +73,20 @@ class CsdkTest(unittest.TestCase):
                 csdk.stage(found, "deadlock_classic", data, catalog_path=catalog)
             self.assertEqual(caught.exception.code, "addon-exists")
 
+    def test_sources_include_panorama(self):
+        with tempfile.TemporaryDirectory() as folder:
+            found = fake_csdk(folder)
+            data = fake_payload(folder)
+            csdk.stage(found, "deadlock_classic", data)
+            content = found["root"] / "content" / "citadel_addons" / "deadlock_classic" / "panorama"
+            content.mkdir()
+            for name in ("panel.xml", "panel.js", "panel.css"):
+                (content / name).write_text("x", encoding="utf-8")
+            names = sorted(path.name for path in csdk.sources(found, "deadlock_classic"))
+            self.assertIn("panel.xml", names)
+            self.assertIn("panel.js", names)
+            self.assertIn("panel.css", names)
+
     def test_compile_without_sources(self):
         with tempfile.TemporaryDirectory() as folder:
             found = fake_csdk(folder)

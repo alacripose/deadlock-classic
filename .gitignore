@@ -1,5 +1,7 @@
 __pycache__/
 *.pyc
+native/**/obj/
+native/**/bin/
 /classic.json
 /artifacts/
 /dist/
