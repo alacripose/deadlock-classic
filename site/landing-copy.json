@@ -8,22 +8,22 @@
     "display": ":0",
     "resolution": "1024x768",
     "tls": "True",
-    "task": "task-0648"
+    "task": "task-0650"
   },
-  "prose": "41f37c4745ad5bdb384c35df0396b9fb378b5c7d0c80e5fe4ae00c3feecb720b",
+  "prose": "34f96353c481a04c5d9c4e1a754a556a87f0efdff21467f68e27977f732aee1c",
   "gate": {
     "schema": "popit.cua-devkit-prose/1",
     "visible": 38,
     "problems": [],
-    "seal": "41f37c4745ad5bdb384c35df0396b9fb378b5c7d0c80e5fe4ae00c3feecb720b",
+    "seal": "34f96353c481a04c5d9c4e1a754a556a87f0efdff21467f68e27977f732aee1c",
     "state": "held"
   },
   "assets": {
     "contour.js": "3b495f8b5e9ea87d33579c3aacd244179a92c08c692736e998edb5538ce9b833",
     "contour.json": "57eac3ff2a27638d10c48f2bf6a1399ec71a2256964d415b130812a39ca05b07",
-    "controls.css": "e8e947847c5355369b6040800ba82ab7d609c023ba4b4ddd29ae94571c145fa2"
+    "controls.css": "36758df71fde7f3b719cffdfb3168a42f8840137ce55400a40ec6b52e7c543d0"
   },
-  "build": "4438a540916e392aab52398d0f502bbc57a68cbf52920910664159776559ae20",
+  "build": "2ef951aa7283600788f709ed56abfa6c48193ecaccdc6b95482c2dd6b1f3745f",
   "copy": {
     "title": "Deadlock Classic on CSDK13",
     "description": "A community rebuild of the May 2024 Deadlock sandbox on CSDK13",
@@ -54,8 +54,8 @@
     "machine_title": "The machine reading",
     "machine_body": "cua-driver answered as a physical host and the Axis returned 200",
     "machine_note": "TLS True and the driver task is in the ledger",
-    "sweep_line": "Sweep blake3:2f3787be2015 row deadlock-classic",
-    "sweep_note": "Three family stages are held",
+    "sweep_line": "Sweep blake3:2f3787be2015 · deadlock-classic",
+    "sweep_note": "stages held",
     "footer": "Unofficial fan project with no bundled game files",
     "license": "MIT licence",
     "nav_sandbox": "Sandbox",
