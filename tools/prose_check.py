@@ -32,11 +32,6 @@ BANNED_PHRASES = {
 
 VOICE = ("you can", "lets you", "use this to", "this will", "so you")
 
-GENERATED = re.compile(
-    r"(?s)\*\*family-(?:permanent-fixture|project-audit):begin\*\*.*?"
-    r"\*\*family-(?:permanent-fixture|project-audit):end\*\*"
-)
-
 
 def targets():
     return [
@@ -76,7 +71,7 @@ def plain_lines(text, html):
 
 
 def findings(path):
-    text = GENERATED.sub("", path.read_text(encoding="utf-8"))
+    text = path.read_text(encoding="utf-8")
     html = path.suffix.lower() in (".html", ".htm")
     found = []
     for number, line in plain_lines(text, html):

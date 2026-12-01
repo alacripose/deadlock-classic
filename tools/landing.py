@@ -44,14 +44,12 @@ def probe() -> dict:
 
 def copy_assets() -> None:
     shutil.copyfile(ENGINE, SITE / "contour.js")
-    shape = json.loads(CONTOUR.read_text(encoding="utf-8"))
-    source = str(shape.get("source", ""))
-    for prefix in ("F:/Documents/", "F:\\Documents\\", "C:/Users/", "C:\\Users\\"):
-        if prefix in source:
-            source = source.split(prefix, 1)[1]
-    shape["source"] = source
-    (SITE / "contour.json").write_text(json.dumps(shape, indent=2) + "\n", encoding="utf-8")
+    shutil.copyfile(CONTOUR, SITE / "contour.json")
     shutil.copyfile(CONTROLS, SITE / "controls.css")
+
+
+def digest(path: Path) -> str:
+    return hashlib.sha256(path.read_bytes().replace(b"\r\n", b"\n")).hexdigest()
 
 
 def resolution(text: str) -> str:
@@ -384,7 +382,7 @@ def write(machine: dict | None = None) -> dict:
     texts = visible(copy)
     gate = prose(texts, pin.get("sweep"))
     copy_assets()
-    version = {name: hashlib.sha256((SITE / name).read_bytes()).hexdigest()
+    version = {name: digest(SITE / name)
                for name in ("contour.js", "contour.json", "controls.css")}
     build = hashlib.sha256(page(copy, pin, values, version).encode("utf-8")).hexdigest()
     body = {"schema": SCHEMA, "reading": values, "prose": seal(texts), "gate": gate,
@@ -420,7 +418,7 @@ def check() -> int:
         published = SITE / name
         if not published.exists():
             problems.append(f"site/{name} is missing")
-        elif hashlib.sha256(published.read_bytes()).hexdigest() != (stored.get("assets") or {}).get(name):
+        elif digest(published) != (stored.get("assets") or {}).get(name):
             problems.append(f"site/{name} is not the recorded family asset")
     for problem in problems:
         print(f"[FAIL] {problem}")
