@@ -4,7 +4,7 @@
 // never answered with the page. The cache name carries the page build, so a device holding
 // the previous shell drops it instead of keeping a stale one beside the new one.
 // Archive: popit-shell ruling 2026-11-26, service-worker-never-serves-pages-as-scripts.
-const SHELL = 'deadlock-classic-landing-9afae91d';
+const SHELL = 'deadlock-classic-landing-5c7b30e6';
 const FILES = ['./', './app.js', './icon.svg', './manifest.webmanifest',
                './controls.css', './contour.js', './contour.json'];
 

@@ -18,7 +18,7 @@
     "seal": "86cf36c94e1ad41ff079d9c02200a28ec5c6f9fe9da604f0f85d062749eb75aa",
     "state": "held",
     "sweep": {
-      "digest": "blake3:2f3787be2015",
+      "digest": "blake3:f7d9536b42c4",
       "row": "deadlock-classic",
       "carried": "data-sweep-digest and data-sweep-row",
       "missing": [],
@@ -756,7 +756,7 @@
     ]
   },
   "sweep": {
-    "digest": "blake3:2f3787be2015",
+    "digest": "blake3:f7d9536b42c4",
     "row": "deadlock-classic",
     "carried": "data-sweep-digest and data-sweep-row",
     "missing": [],
@@ -1319,10 +1319,10 @@
     "contour.json": "57eac3ff2a27638d10c48f2bf6a1399ec71a2256964d415b130812a39ca05b07",
     "controls.css": "36758df71fde7f3b719cffdfb3168a42f8840137ce55400a40ec6b52e7c543d0"
   },
-  "build": "9afae91d38fa3a9ee8b0ec6e4a9e5416603996ae98987d4665c424500650c902",
+  "build": "5c7b30e6c9d2091103c31dd2999890531a4e15e88698f26315c5094c8db6fdb7",
   "generated": {
     "manifest.webmanifest": "f9854921ee7bcd7e6cea5018b0032df0c1ca6da394993654853e93ea9813b8a7",
-    "sw.js": "0ae6381af8af5904505421b401a9c91bfa21618c5c3b131a9afa1c5e76c29021",
+    "sw.js": "61d1610ba6433abbf01134737e690a47539b78d8eb43c73b6fffd4defa8eb808",
     "app.js": "dd6034d1991095a52c2ba6defb28a7c2c465c804b28e8f0bc51148bbf16b0348",
     "icon.svg": "0ee22f1fbf4f84b0e743f9d35636992cf8915b95d548690880355810c135c207"
   },

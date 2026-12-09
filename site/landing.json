@@ -6,7 +6,7 @@
   "license": "https://github.com/alacripose/deadlock-classic/blob/main/LICENSE",
   "steam_app": "1422450",
   "sweep": {
-    "digest": "blake3:2f3787be2015",
+    "digest": "blake3:f7d9536b42c4",
     "row": "deadlock-classic",
     "stages": ["a-engine-tunnel-session", "b-civ01-store", "c-popit-package-and-desk"]
   },
