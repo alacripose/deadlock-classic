@@ -6,8 +6,8 @@
 <meta name="theme-color" content="#0c0e11">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
-<title>Deadlock Classic on Cee Ess Dee Kay thirteen</title>
-<meta name="description" content="A community rebuild of the May 2024 Deadlock sandbox">
+<title>Deadlock Classic on csdk13</title>
+<meta name="description" content="A community rebuild of the May 2024 sandbox">
 <link rel="manifest" href="manifest.webmanifest">
 <link rel="icon" href="icon.svg" type="image/svg+xml">
 <link rel="apple-touch-icon" href="icon.svg">
@@ -103,10 +103,52 @@
   p { margin: 0 0 12px; }
   .lede { max-width: 60ch; color: #cbb894; }
   .fine { margin: 14px 0 0; font-family: var(--mono); font-size: 11px; color: var(--muted); }
-  /* The four lane elements: the old drawing, one element per lane. */
+  /* The four lane elements: one row per lane, and its name is the button that moves the
+     figure. The drawing below the list is the old page's own: six routes, five nodes and the
+     core, with the old dash flow and core pulse. */
   .lanes {
     list-style: none; margin: 0; padding: 0;
     display: flex; flex-direction: column; gap: 10px;
+  }
+  .lane-pick {
+    background: none; border: 0; padding: 0; margin: 0; cursor: pointer;
+    font: 600 15px var(--sans); color: var(--title); text-align: left;
+  }
+  .lane button:hover, .lane button:focus-visible { color: var(--gold); }
+  .map {
+    margin: 16px 0 0; padding: 12px;
+    --surface-fill: var(--panel); --surface-stroke: var(--hairline);
+  }
+  .map svg { width: 100%; height: auto; display: block; overflow: visible; }
+  .map figcaption { margin: 10px 0 0; font-family: var(--mono); font-size: 11px; color: var(--muted); }
+  .map .route { fill: none; stroke-width: 1.4; stroke-linecap: round; stroke-dasharray: 5 9; }
+  .map .r1, .map .r2 { stroke: var(--gold); }
+  .map .r3, .map .r4 { stroke: var(--emphasis); }
+  .map .r5, .map .r6 { stroke: #a8874a; }
+  .map .ring { fill: none; stroke: var(--hairline); stroke-width: 1; }
+  .map .node { fill: var(--ground); stroke: var(--ink); stroke-width: 1.2; }
+  .map .core { fill: var(--ground); stroke: var(--ink); stroke-width: 2; }
+  .map .core-pulse { fill: none; stroke: var(--gold); stroke-width: 2; transform-origin: 280px 280px; }
+  .lanes:has(button[data-lane="one"]:hover) ~ .map .r1,
+  .lanes:has(button[data-lane="one"]:focus-visible) ~ .map .r1,
+  .lanes:has(button[data-lane="two"]:hover) ~ .map .r2,
+  .lanes:has(button[data-lane="two"]:focus-visible) ~ .map .r2,
+  .lanes:has(button[data-lane="three"]:hover) ~ .map .r3,
+  .lanes:has(button[data-lane="three"]:focus-visible) ~ .map .r3,
+  .lanes:has(button[data-lane="four"]:hover) ~ .map .r4,
+  .lanes:has(button[data-lane="four"]:focus-visible) ~ .map .r4 {
+    animation: flow 14s linear infinite;
+  }
+  .lanes:has(button:hover) ~ .map .core-pulse,
+  .lanes:has(button:focus-visible) ~ .map .core-pulse { animation: pulse 3.4s ease-out infinite; }
+  @keyframes flow { to { stroke-dashoffset: -140; } }
+  @keyframes pulse {
+    0% { transform: scale(1); opacity: 0.8; }
+    70%, 100% { transform: scale(3.4); opacity: 0; }
+  }
+  @media (prefers-reduced-motion: reduce) {
+    .lanes:has(button:hover) ~ .map .route,
+    .lanes:has(button:hover) ~ .map .core-pulse { animation: none; }
   }
   .lane {
     display: grid; grid-template-columns: 56px minmax(0, 1fr); gap: 14px;
@@ -173,7 +215,7 @@
   <span class="mark" aria-hidden="true"><svg viewBox="0 0 40 40"><path d="M20 3 37 20 20 37 3 20Z"/><path d="M20 10v20M10 20h20"/><circle cx="20" cy="20" r="3.4"/></svg></span>
   <div class="title">
     <h1>Deadlock Classic</h1>
-    <p id="state" class="state">Four lanes drawn, tool published</p>
+    <p id="state" class="state">Tool released, addon installed, map absent</p>
   </div>
   <a class="ghost popit-button surface" data-contour="card" href="https://github.com/alacripose/deadlock-classic/releases/latest"><span>Latest release</span></a>
 </header>
@@ -188,51 +230,71 @@
 
   <main class="panels">
     <section class="panel" id="sandbox" data-panel="sandbox">
-      <h2>Four lanes, one old patch</h2>
-      <p class="lede">Community rebuild of May's sandbox on four old lanes</p>
+      <h2>The four-lane target</h2>
+      <p class="lede">Tool and data addon for the May 2024 sandbox on <code>csdk13</code></p>
       <ul class="lanes">
           <li class="lane surface" data-contour="card" data-lane="one">
             <svg class="lane-mark" viewBox="0 0 560 560" aria-hidden="true"><path d="M280 40 C360 140 360 200 280 280"/></svg>
             <div>
-              <h3>Upper left lane</h3>
-              <p>A route down from the top of the old map</p>
+              <button class="lane-pick" type="button" data-lane="one">Lane one</button>
+              <p>A target route, not built yet</p>
             </div>
           </li>
           <li class="lane surface" data-contour="card" data-lane="two">
             <svg class="lane-mark" viewBox="0 0 560 560" aria-hidden="true"><path d="M280 40 C200 140 200 200 280 280"/></svg>
             <div>
-              <h3>Upper right lane</h3>
-              <p>The second route down from the top</p>
+              <button class="lane-pick" type="button" data-lane="two">Lane two</button>
+              <p>A target route, not built yet</p>
             </div>
           </li>
           <li class="lane surface" data-contour="card" data-lane="three">
             <svg class="lane-mark" viewBox="0 0 560 560" aria-hidden="true"><path d="M60 430 C170 380 220 340 280 280"/></svg>
             <div>
-              <h3>Lower left lane</h3>
-              <p>A route from the lower corner into the centre</p>
+              <button class="lane-pick" type="button" data-lane="three">Lane three</button>
+              <p>A target route, not built yet</p>
             </div>
           </li>
           <li class="lane surface" data-contour="card" data-lane="four">
             <svg class="lane-mark" viewBox="0 0 560 560" aria-hidden="true"><path d="M500 430 C390 380 340 340 280 280"/></svg>
             <div>
-              <h3>Lower right lane</h3>
-              <p>The fourth route into the centre</p>
+              <button class="lane-pick" type="button" data-lane="four">Lane four</button>
+              <p>A target route, not built yet</p>
             </div>
           </li>
       </ul>
-      <p class="fine">Four lanes, drawn from the old map</p>
+      <p class="fine">The figure is the drawing the old page carried</p>
+      <figure class="map surface" data-contour="card">
+        <svg viewBox="0 0 560 560" aria-hidden="true">
+          <circle class="ring" cx="280" cy="280" r="210"/>
+          <circle class="ring" cx="280" cy="280" r="150" stroke-dasharray="3 9"/>
+          <path class="route r1" d="M280 40 C360 140 360 200 280 280"/>
+          <path class="route r2" d="M280 40 C200 140 200 200 280 280"/>
+          <path class="route r3" d="M60 430 C170 380 220 340 280 280"/>
+          <path class="route r4" d="M500 430 C390 380 340 340 280 280"/>
+          <path class="route r5" d="M60 130 C170 180 220 220 280 280"/>
+          <path class="route r6" d="M500 130 C390 180 340 220 280 280"/>
+          <circle class="node" cx="280" cy="40" r="6"/>
+          <circle class="node" cx="60" cy="430" r="6"/>
+          <circle class="node" cx="500" cy="430" r="6"/>
+          <circle class="node" cx="60" cy="130" r="6"/>
+          <circle class="node" cx="500" cy="130" r="6"/>
+          <circle class="core" cx="280" cy="280" r="13"/>
+          <circle class="core-pulse" cx="280" cy="280" r="13"/>
+        </svg>
+        <figcaption>Six routes and the core, as the old page drew them</figcaption>
+      </figure>
       <dl class="facts surface" data-contour="card">
           <div class="fact">
             <dt>May 2024 roster</dt>
-            <dd>Old heroes and items, recorded as catalog facts</dd>
+            <dd>36 shared heroes and 437 abilities came from 2024</dd>
           </div>
           <div class="fact">
             <dt>May 2024 numbers</dt>
-            <dd>Balance values are data, and a diff names each move</dd>
+            <dd>684 hero values and 1,872 level values were copied</dd>
           </div>
           <div class="fact">
             <dt>Thin client</dt>
-            <dd>Built for the stripped client that mounts addons</dd>
+            <dd>The addon installs into a stripped client</dd>
           </div>
       </dl>
     </section>
@@ -261,6 +323,17 @@
 <span class="c">$</span> python -m classic.cli compile
 <span class="dim">resourcecompiler, then game/citadel_addons</span></pre>
       </div>
+      <dl class="facts surface" data-contour="card">
+          <div class="fact">
+            <dt>Deadworks host</dt>
+            <dd>The managed host runs the dedicated server under Proton. <span class="mono">Eleven files: the host, four assemblies, a plugin</span></dd>
+          </div>
+          <div class="fact">
+            <dt>Zipline change, in the tree</dt>
+            <dd>Three live zipline abilities keep their current numbers. <span class="mono">Not installed: the file moved 10,096 lines</span></dd>
+          </div>
+      </dl>
+      <p class="fine">Sorted keys, so one input gives one file</p>
       <div class="links">
         <a class="popit-button surface" data-contour="card" href="https://github.com/alacripose/deadlock-classic/releases/latest"><span>Get the tool</span></a>
       </div>
@@ -268,7 +341,7 @@
 
     <section class="panel" id="status" data-panel="status" hidden>
       <h2>What exists today</h2>
-      <p>The tool is built and the content is not</p>
+      <p>The tool is released and the data addon is installed</p>
       <div class="table-wrap surface" data-contour="card">
         <table>
           <thead><tr><th>Part</th><th>State</th><th>Detail</th></tr></thead>
@@ -328,7 +401,7 @@
 </div>
 
 <footer class="foot">
-  <span class="mono">Unofficial fan project with no bundled game files</span>
+  <span class="mono">Unofficial fan project. The addon carries game data.</span>
   <a class="mono" href="https://github.com/alacripose/deadlock-classic">GitHub</a>
   <a class="mono" href="https://github.com/alacripose/deadlock-classic/blob/main/LICENSE">MIT licence</a>
 </footer>

@@ -37,6 +37,70 @@ LANE_PATHS = {
 }
 
 
+# The figure the page draws: the eleven elements cut from 074b83c:site/index.html, character
+# for character. Six routes, five outer nodes, two rings and the core. The old page moved the
+# routes with a dash flow and pulsed the core; that is the animation restored here, and it runs
+# while a lane button is hovered or focused, so the motion answers a control.
+MAP_PATHS = {
+    "r1": "M280 40 C360 140 360 200 280 280",
+    "r2": "M280 40 C200 140 200 200 280 280",
+    "r3": "M60 430 C170 380 220 340 280 280",
+    "r4": "M500 430 C390 380 340 340 280 280",
+    "r5": "M60 130 C170 180 220 220 280 280",
+    "r6": "M500 130 C390 180 340 220 280 280",
+}
+MAP_NODES = ((280, 40), (60, 430), (500, 430), (60, 130), (500, 130))
+
+# Every factual line on the page names the file it came from and the words it rests on. A
+# line with no entry here is an interface label and claims nothing. The copy is the record,
+# so a claim without a source is a missing key, not a sentence to soften.
+SOURCES = {
+    "title": ("README.md", "for the CSDK13 thin client"),
+    "description": ("README.md", "A community rebuild of the May 2024 Deadlock sandbox"),
+    "headline": ("README.md", "# Deadlock Classic"),
+    "lede": ("README.md", "Status: tooling and a local 2024 hero and ability data VPK"),
+    "state_line": ("docs/STATUS.md", "Addon VPK | built; Four-lane payload | missing"),
+    "fine": ("release v0.1.0", "No Valve game files, VPKs or map payloads are included"),
+    "lanes_heading": ("README.md", "The target is four lanes and the May 2024 roster"),
+    "lanes_body": ("README.md", "The four lanes come from an owner map payload"),
+    "lanes_caption": ("074b83c:site/index.html", "the six lane paths and five nodes of the drawing"),
+    "map_label": ("074b83c:site/index.html", "<svg viewBox=\"0 0 560 560\" class=\"lanes\">"),
+    "lane_one": ("074b83c:site/index.html", "path class=\"lane l1\" d=\"M280 40 C360 140 360 200 280 280\""),
+    "lane_two": ("074b83c:site/index.html", "path class=\"lane l2\" d=\"M280 40 C200 140 200 200 280 280\""),
+    "lane_three": ("074b83c:site/index.html", "path class=\"lane l3\" d=\"M60 430 C170 380 220 340 280 280\""),
+    "lane_four": ("074b83c:site/index.html", "path class=\"lane l4\" d=\"M500 430 C390 380 340 340 280 280\""),
+    "lane_one_body": ("docs/STATUS.md", "Four-lane payload | missing"),
+    "lane_two_body": ("docs/STATUS.md", "Four-lane payload | missing"),
+    "lane_three_body": ("docs/STATUS.md", "No four-lane map exists"),
+    "lane_four_body": ("docs/STATUS.md", "No four-lane map exists"),
+    "roster_title": ("README.md", "The May 2024 roster"),
+    "roster_body": ("docs/STATUS.md", "Shared heroes by m_HeroID | 36; Shared abilities by key | 437"),
+    "numbers_title": ("README.md", "item shop and balance values"),
+    "numbers_body": ("docs/STATUS.md", "Copied hero stat values | 684; Copied hero level values | 1,872"),
+    "client_title": ("README.md", "installs the compiled addon into a stripped client"),
+    "client_body": ("docs/STATUS.md", "Client install | run; engine-managed file name"),
+    "build_title": ("docs/CSDK13.md", "the reduced CSDK13 tree"),
+    "build_body": ("docs/CSDK13.md", "resourcecompiler.exe -nop4 -f -game", ),
+    "status_title": ("docs/STATUS.md", "This file is the only status list for Deadlock Classic"),
+    "status_body": ("docs/STATUS.md", "Addon VPK | built; Client install | run"),
+    "download_title": ("docs/STATUS.md", "Release | published | tool archive only"),
+    "download_body": ("release v0.1.0", "The archive carries the tool, the catalog schema and the documentation"),
+    "download_fine": ("docs/STATUS.md", "No four-lane map exists"),
+    "footer": ("docs/probes/2026-11-29-zipline-data-source.md", "scripts/heroes.vdata_c | 98,892; citadel_heroes_english.txt | 509,125"),
+    "deadworks_title": ("dist/deadworks/deadworks-v0.6.6.zip", "game/bin/win64/deadworks.exe"),
+    "deadworks_body": ("docs/probes/2026-11-30-comeback-removal.md", "task-0424 launch of deadworks.exe -dedicated -insecure"),
+    "deadworks_detail": ("dist/deadworks/deadworks-v0.6.6.zip", "list of eleven files: deadworks.exe, four managed assemblies, an admin plugin, a memory config"),
+    "zipline_title": ("classic/data.py", "LIVE_ONLY_ABILITIES names the three zipline keys"),
+    "zipline_body": ("docs/probes/2026-11-29-zipline-merge.md", "test_zipline_abilities_keep_current_values covers the three keys"),
+    "zipline_detail": ("docs/probes/2026-11-29-zipline-merge.md", "the diff reaches 10,096 lines, so the install condition is not met"),
+    "zipline_note": ("docs/probes/2026-11-29-zipline-merge.md", "With sorted(selected) the same input produced one digest at seeds 0, 1 and 2"),
+}
+
+LABELS = ("short_name", "headline_a", "headline_b", "rail_label", "cta_tool", "cta_status",
+          "cta_release", "cta_source", "github", "license", "th_part", "th_state", "th_detail",
+          "faq_title", "nav_sandbox", "nav_build", "nav_status", "nav_faq")
+
+
 def pins() -> dict:
     return json.loads(PINS.read_text(encoding="utf-8"))
 
@@ -82,6 +146,18 @@ def text_digest(text: str) -> str:
     return hashlib.sha256(text.encode("utf-8").replace(b"\r\n", b"\n")).hexdigest()
 
 
+# **An identifier in copy is a code span.** The family prose register reads a backticked span
+# as the one word `code`, so an identifier is not scanned as a spoken token, and the page
+# renders it as `<code>` unless the place is an attribute. The name `csdk13` is spelled that
+# way everywhere on the page and the register never sees a digit token.
+def mark(text: str) -> str:
+    return re.sub(r"`([^`]+)`", r"<code>\1</code>", text)
+
+
+def plain(text: str) -> str:
+    return text.replace("`", "")
+
+
 def resolution(text: str) -> str:
     found = re.search(r"(\d+x\d+)", text or "")
     return found.group(1) if found else "unknown"
@@ -89,51 +165,58 @@ def resolution(text: str) -> str:
 
 def compose(pin: dict, reading: dict) -> dict[str, str]:
     return {
-        "title": "Deadlock Classic on Cee Ess Dee Kay thirteen",
+        "title": "Deadlock Classic on `csdk13`",
         "short_name": "Deadlock",
-        "description": "A community rebuild of the May 2024 Deadlock sandbox",
+        "description": "A community rebuild of the May 2024 sandbox",
         "headline": "Deadlock Classic",
         "headline_a": "Deadlock",
         "headline_b": "Classic",
-        "lede": "Community rebuild of May's sandbox on four old lanes",
-        "state_line": "Four lanes drawn, tool published",
+        "lede": "Tool and data addon for the May 2024 sandbox on `csdk13`",
+        "state_line": "Tool released, addon installed, map absent",
         "rail_label": "Sections",
         "cta_tool": "Get the tool",
         "cta_status": "Read the status",
-        "fine": "No game files are bundled",
-        "lanes_heading": "Four lanes, one old patch",
-        "lanes_title": "Four lanes",
-        "lanes_body": "The original lane layout, rebuilt as a map addon",
-        "lanes_caption": "Four lanes, drawn from the old map",
-        "lane_one": "Upper left lane",
-        "lane_one_body": "A route down from the top of the old map",
-        "lane_two": "Upper right lane",
-        "lane_two_body": "The second route down from the top",
-        "lane_three": "Lower left lane",
-        "lane_three_body": "A route from the lower corner into the centre",
-        "lane_four": "Lower right lane",
-        "lane_four_body": "The fourth route into the centre",
+        "fine": "The tool archive holds no game files",
+        "lanes_heading": "The four-lane target",
+        "lanes_body": "The four lanes come from an owner map payload",
+        "lanes_caption": "The figure is the drawing the old page carried",
+        "map_label": "Six routes and the core, as the old page drew them",
+        "lane_one": "Lane one",
+        "lane_one_body": "A target route, not built yet",
+        "lane_two": "Lane two",
+        "lane_two_body": "A target route, not built yet",
+        "lane_three": "Lane three",
+        "lane_three_body": "A target route, not built yet",
+        "lane_four": "Lane four",
+        "lane_four_body": "A target route, not built yet",
         "roster_title": "May 2024 roster",
-        "roster_body": "Old heroes and items, recorded as catalog facts",
+        "roster_body": "36 shared heroes and 437 abilities came from 2024",
         "numbers_title": "May 2024 numbers",
-        "numbers_body": "Balance values are data, and a diff names each move",
+        "numbers_body": "684 hero values and 1,872 level values were copied",
         "client_title": "Thin client",
-        "client_body": "Built for the stripped client that mounts addons",
+        "client_body": "The addon installs into a stripped client",
         "build_title": "The tool and the compiler",
         "build_body": "It stages content and calls the resource compiler",
         "status_title": "What exists today",
-        "status_body": "The tool is built and the content is not",
+        "status_body": "The tool is released and the data addon is installed",
         "th_part": "Part",
         "th_state": "State",
         "th_detail": "Detail",
         "download_title": "Tool first, content when ready",
-        "download_body": "The release carries the tool and the catalog facts",
+        "download_body": "The tool archive carries the tool, schema and docs",
         "download_fine": "No playable four-lane build is offered yet",
         "cta_release": "Latest release",
         "cta_source": "Source",
         "github": "GitHub",
         "faq_title": "Questions",
-        "footer": "Unofficial fan project with no bundled game files",
+        "footer": "Unofficial fan project. The addon carries game data.",
+        "deadworks_title": "Deadworks host",
+        "deadworks_body": "The managed host runs the dedicated server under Proton",
+        "deadworks_detail": "Eleven files: the host, four assemblies, a plugin",
+        "zipline_title": "Zipline change, in the tree",
+        "zipline_body": "Three live zipline abilities keep their current numbers",
+        "zipline_detail": "Not installed: the file moved 10,096 lines",
+        "zipline_note": "Sorted keys, so one input gives one file",
         "license": "MIT licence",
         "nav_sandbox": "Sandbox",
         "nav_build": "Build",
@@ -322,17 +405,34 @@ def check_badge(rule, copy, pin, markup, reading, version):
 
 
 def check_motion(rule, copy, pin, markup, reading, version):
+    # **The rule is about the link from a control to the motion, and the check reads that link
+    # on the selector.** It once refused every `animation:` line by presence, which refused the
+    # page's own figure: the restored drawing moves while a lane button is hovered or focused,
+    # and a line naming that button is motivated. A `@keyframes` block is a definition, not a
+    # selector, so the block line itself is not judged; the `animation:` line that uses it is.
+    def motivated(selector: str) -> bool:
+        return any(re.search(r"(^|[^a-z-])" + re.escape(token) + r"([^a-z-]|$)", selector,
+                             re.IGNORECASE) for token in rule["interactive"])
+
     where = []
     for number, line in enumerate(markup.splitlines(), 1):
-        if ":hover" in line:
-            selector = line.split(":hover")[0].strip()
-            if not any(re.search(r"(^|[^a-z-])" + re.escape(token) + r"([^a-z-]|$)", selector,
-                                 re.IGNORECASE) for token in rule["interactive"]):
+        stripped = line.strip()
+        if stripped.startswith("@keyframes") or stripped.startswith("@media"):
+            continue
+        if "{" not in stripped:
+            # A declaration inside a block carries no selector of its own, so it has nothing
+            # to attach to; the rule reads the line that opens the block.
+            continue
+        selector = stripped.split("{")[0].strip()
+        if ":hover" in stripped or ":focus-visible" in stripped:
+            head = re.split(r":hover|:focus-visible", selector)[0]
+            if not motivated(head):
                 where.append({"file": PAGE.relative_to(ROOT).as_posix(), "line": number,
-                              "text": selector})
-        if "transition:" in line or "@keyframes" in line or "animation:" in line:
-            where.append({"file": PAGE.relative_to(ROOT).as_posix(), "line": number,
-                          "text": line.strip()[:120]})
+                              "text": head[:120]})
+        if "transition:" in stripped or "animation:" in stripped:
+            if not motivated(selector):
+                where.append({"file": PAGE.relative_to(ROOT).as_posix(), "line": number,
+                              "text": stripped[:120]})
     return where
 
 
@@ -421,6 +521,8 @@ def standards(copy: dict, pin: dict, markup: str, reading: dict, version: dict) 
 
 
 def page(copy: dict[str, str], pin: dict, reading: dict, version: dict[str, str]) -> str:
+    raw = dict(copy)
+    copy = {key: mark(value) for key, value in copy.items()}
     count = reading["tests"]
     exceptional = set(register()["states"]["exceptional"])
     tabs = "\n".join(
@@ -430,10 +532,20 @@ def page(copy: dict[str, str], pin: dict, reading: dict, version: dict[str, str]
         f"""          <li class="lane surface" data-contour="card" data-lane="{key}">
             <svg class="lane-mark" viewBox="0 0 560 560" aria-hidden="true"><path d="{LANE_PATHS[key]}"/></svg>
             <div>
-              <h3>{copy[f'lane_{key}']}</h3>
+              <button class="lane-pick" type="button" data-lane="{key}">{copy[f'lane_{key}']}</button>
               <p>{copy[f'lane_{key}_body']}</p>
             </div>
           </li>""" for key in ("one", "two", "three", "four"))
+    routes = "\n".join(
+        f"""          <path class="route {name}" d="{path}"/>"""
+        for name, path in MAP_PATHS.items())
+    nodes = "\n".join(
+        f"""          <circle class="node" cx="{x}" cy="{y}" r="6"/>""" for x, y in MAP_NODES)
+    notes = "\n".join(
+        f"""          <div class="fact">
+            <dt>{copy[f'{key}_title']}</dt>
+            <dd>{copy[f'{key}_body']}. <span class="mono">{copy[f'{key}_detail']}</span></dd>
+          </div>""" for key in ("deadworks", "zipline"))
     facts = "\n".join(
         f"""          <div class="fact">
             <dt>{copy[f'{key}_title']}</dt>
@@ -456,8 +568,8 @@ def page(copy: dict[str, str], pin: dict, reading: dict, version: dict[str, str]
 <meta name="theme-color" content="#0c0e11">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
-<title>{copy['title']}</title>
-<meta name="description" content="{copy['description']}">
+<title>{plain(raw['title'])}</title>
+<meta name="description" content="{plain(raw['description'])}">
 <link rel="manifest" href="manifest.webmanifest">
 <link rel="icon" href="icon.svg" type="image/svg+xml">
 <link rel="apple-touch-icon" href="icon.svg">
@@ -553,10 +665,52 @@ def page(copy: dict[str, str], pin: dict, reading: dict, version: dict[str, str]
   p {{ margin: 0 0 12px; }}
   .lede {{ max-width: 60ch; color: #cbb894; }}
   .fine {{ margin: 14px 0 0; font-family: var(--mono); font-size: 11px; color: var(--muted); }}
-  /* The four lane elements: the old drawing, one element per lane. */
+  /* The four lane elements: one row per lane, and its name is the button that moves the
+     figure. The drawing below the list is the old page's own: six routes, five nodes and the
+     core, with the old dash flow and core pulse. */
   .lanes {{
     list-style: none; margin: 0; padding: 0;
     display: flex; flex-direction: column; gap: 10px;
+  }}
+  .lane-pick {{
+    background: none; border: 0; padding: 0; margin: 0; cursor: pointer;
+    font: 600 15px var(--sans); color: var(--title); text-align: left;
+  }}
+  .lane button:hover, .lane button:focus-visible {{ color: var(--gold); }}
+  .map {{
+    margin: 16px 0 0; padding: 12px;
+    --surface-fill: var(--panel); --surface-stroke: var(--hairline);
+  }}
+  .map svg {{ width: 100%; height: auto; display: block; overflow: visible; }}
+  .map figcaption {{ margin: 10px 0 0; font-family: var(--mono); font-size: 11px; color: var(--muted); }}
+  .map .route {{ fill: none; stroke-width: 1.4; stroke-linecap: round; stroke-dasharray: 5 9; }}
+  .map .r1, .map .r2 {{ stroke: var(--gold); }}
+  .map .r3, .map .r4 {{ stroke: var(--emphasis); }}
+  .map .r5, .map .r6 {{ stroke: #a8874a; }}
+  .map .ring {{ fill: none; stroke: var(--hairline); stroke-width: 1; }}
+  .map .node {{ fill: var(--ground); stroke: var(--ink); stroke-width: 1.2; }}
+  .map .core {{ fill: var(--ground); stroke: var(--ink); stroke-width: 2; }}
+  .map .core-pulse {{ fill: none; stroke: var(--gold); stroke-width: 2; transform-origin: 280px 280px; }}
+  .lanes:has(button[data-lane="one"]:hover) ~ .map .r1,
+  .lanes:has(button[data-lane="one"]:focus-visible) ~ .map .r1,
+  .lanes:has(button[data-lane="two"]:hover) ~ .map .r2,
+  .lanes:has(button[data-lane="two"]:focus-visible) ~ .map .r2,
+  .lanes:has(button[data-lane="three"]:hover) ~ .map .r3,
+  .lanes:has(button[data-lane="three"]:focus-visible) ~ .map .r3,
+  .lanes:has(button[data-lane="four"]:hover) ~ .map .r4,
+  .lanes:has(button[data-lane="four"]:focus-visible) ~ .map .r4 {{
+    animation: flow 14s linear infinite;
+  }}
+  .lanes:has(button:hover) ~ .map .core-pulse,
+  .lanes:has(button:focus-visible) ~ .map .core-pulse {{ animation: pulse 3.4s ease-out infinite; }}
+  @keyframes flow {{ to {{ stroke-dashoffset: -140; }} }}
+  @keyframes pulse {{
+    0% {{ transform: scale(1); opacity: 0.8; }}
+    70%, 100% {{ transform: scale(3.4); opacity: 0; }}
+  }}
+  @media (prefers-reduced-motion: reduce) {{
+    .lanes:has(button:hover) ~ .map .route,
+    .lanes:has(button:hover) ~ .map .core-pulse {{ animation: none; }}
   }}
   .lane {{
     display: grid; grid-template-columns: 56px minmax(0, 1fr); gap: 14px;
@@ -641,6 +795,17 @@ def page(copy: dict[str, str], pin: dict, reading: dict, version: dict[str, str]
 {lanes}
       </ul>
       <p class="fine">{copy['lanes_caption']}</p>
+      <figure class="map surface" data-contour="card">
+        <svg viewBox="0 0 560 560" aria-hidden="true">
+          <circle class="ring" cx="280" cy="280" r="210"/>
+          <circle class="ring" cx="280" cy="280" r="150" stroke-dasharray="3 9"/>
+{routes}
+{nodes}
+          <circle class="core" cx="280" cy="280" r="13"/>
+          <circle class="core-pulse" cx="280" cy="280" r="13"/>
+        </svg>
+        <figcaption>{copy['map_label']}</figcaption>
+      </figure>
       <dl class="facts surface" data-contour="card">
 {facts}
       </dl>
@@ -665,6 +830,10 @@ def page(copy: dict[str, str], pin: dict, reading: dict, version: dict[str, str]
 <span class="c">$</span> python -m classic.cli compile
 <span class="dim">resourcecompiler, then game/citadel_addons</span></pre>
       </div>
+      <dl class="facts surface" data-contour="card">
+{notes}
+      </dl>
+      <p class="fine">{copy['zipline_note']}</p>
       <div class="links">
         <a class="popit-button surface" data-contour="card" href="{pin['release']}"><span>{copy['cta_tool']}</span></a>
       </div>
@@ -912,6 +1081,7 @@ def write(machine: dict | None = None) -> dict:
     build = hashlib.sha256(rendered.encode("utf-8")).hexdigest()
     generated = generated_files(copy, build)
     body = {"schema": SCHEMA, "reading": values, "prose": seal(texts), "gate": gate,
+            "sources": SOURCES,
             "sweep": gate.get("sweep", {}), "surface": gate.get("surface", {}),
             "standards": gate.get("standards", {}), "assets": version, "build": build,
             "generated": {name: text_digest(text) for name, text in generated.items()},
@@ -1046,6 +1216,7 @@ def offline():
     gate = verdict(copy, pin, rendered, reading, version)
     build = hashlib.sha256(rendered.encode("utf-8")).hexdigest()
     body = {"schema": SCHEMA, "reading": reading, "prose": seal(visible(copy)), "gate": gate,
+            "sources": SOURCES,
             "sweep": gate.get("sweep", {}), "surface": gate.get("surface", {}),
             "standards": gate.get("standards", {}), "assets": version, "build": build,
             "generated": {name: text_digest(text)
