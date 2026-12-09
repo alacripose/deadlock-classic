@@ -71,7 +71,8 @@ It is installed as a local test, not a release.
 
 ## What a clone can build
 
-A clone builds the addon package, not the VPK.
+A clone builds the source package, not the VPK.
+The source package holds the six files and their digests.
 The VPK needs a Valve text file and a local data build, so only its digest is recorded.
 
 `payload check` is the reproduction step. It reads `manifest.json` and compares the byte count and SHA-256 of every file it names.

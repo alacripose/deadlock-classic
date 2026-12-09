@@ -67,17 +67,20 @@
       {
         "path": "panorama/styles/classic_badge.vcss_c",
         "bytes": 1577,
-        "origin": "payload source"
+        "origin": "payload source",
+        "from": "panorama/styles/classic_badge.css"
       },
       {
         "path": "panorama/styles/classic_tooltip.vcss_c",
         "bytes": 5186,
-        "origin": "payload source"
+        "origin": "payload source",
+        "from": "panorama/styles/classic_tooltip.css"
       },
       {
         "path": "panorama/scripts/classic_badge.vjs_c",
         "bytes": 942,
-        "origin": "payload source"
+        "origin": "payload source",
+        "from": "panorama/scripts/classic_badge.js"
       },
       {
         "path": "panorama/scripts/classic_diff.vjs_c",
@@ -87,7 +90,8 @@
       {
         "path": "panorama/scripts/classic_tooltip.vjs_c",
         "bytes": 31637,
-        "origin": "payload source"
+        "origin": "payload source",
+        "from": "panorama/scripts/classic_tooltip.js"
       },
       {
         "path": "panorama/layout/ability_upgrades_panel.vxml_c",
@@ -102,7 +106,8 @@
       {
         "path": "panorama/layout/classic_badge.vxml_c",
         "bytes": 1335,
-        "origin": "payload source"
+        "origin": "payload source",
+        "from": "panorama/layout/classic_badge.xml"
       },
       {
         "path": "panorama/layout/tooltips/citadel_tooltip_ability_upgrade_button.vxml_c",

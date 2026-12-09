@@ -64,7 +64,7 @@ def checkout(root):
     return Path(found.stdout.strip()).resolve()
 
 
-def pack_errors(pack):
+def pack_errors(pack, files=None):
     if not isinstance(pack, dict):
         return ["vpk must be an object"]
     entries = pack.get("entries")
@@ -101,8 +101,24 @@ def pack_errors(pack):
     size = pack.get("bytes")
     if not isinstance(size, int) or isinstance(size, bool) or size < 0:
         errors.append("vpk.bytes must be a non-negative integer")
-    if not isinstance(pack.get("file"), str) or not pack.get("file"):
-        errors.append("vpk.file must be a name")
+    name = pack.get("file")
+    if (not isinstance(name, str) or not name or "/" in name or "\\" in name
+            or name in (".", "..")):
+        errors.append("vpk.file must be a file name, not a path")
+    if files is not None:
+        # **A source entry has to name the file it came from.** The label alone is free text,
+        # so before this a pack could call every entry a payload source and the check agreed.
+        # Now each such entry carries `from`, and the name must be one of the manifest's files.
+        for row in entries:
+            if not isinstance(row, dict):
+                continue
+            source = row.get("from")
+            if row.get("origin") == REBUILDABLE:
+                if source not in files:
+                    errors.append("%s is called a payload source but names no listed file"
+                                  % row.get("path"))
+            elif source is not None:
+                errors.append("%s is not a payload source but names one" % row.get("path"))
     return errors
 
 
@@ -129,7 +145,7 @@ def verify(root, vpk=None):
         raise Refusal("payload-untracked",
                       "a clone would not have a file the manifest names", files=untracked)
     pack = body["manifest"].get("vpk")
-    problems = pack_errors(pack)
+    problems = pack_errors(pack, [entry["path"] for entry in body["files"]])
     if problems:
         raise Refusal("payload-pack-inventory", problems[0], errors=problems)
     entries = pack["entries"]
@@ -144,6 +160,9 @@ def verify(root, vpk=None):
         record["refusal"] = ("payload-pack-unreproducible: %d of %d entries are not in this "
                              "repository" % (external, len(entries)))
     target = Path(vpk) if vpk else None
+    if target is not None and not target.is_file():
+        raise Refusal("payload-pack-absent", "the VPK named for the check is not on disk",
+                      path=str(target))
     if target is None:
         candidate = root.parent / "dist" / pack["file"]
         target = candidate if candidate.is_file() else None
@@ -161,8 +180,7 @@ def verify(root, vpk=None):
         record["vpk"] = "matched"
     return {"root": str(root), "checkout": str(base), "addon": body["manifest"]["addon"],
             "version": body["manifest"]["version"], "files": len(body["files"]),
-            "bytes": sum(entry["bytes"] for entry in body["files"]),
-            "tracked": len(sources), "vpk": record}
+            "bytes": sum(entry["bytes"] for entry in body["files"]), "vpk": record}
 
 
 def validate(data):

@@ -1,7 +1,7 @@
 {
   "schema": "deadlock-classic.landing-copy/1",
   "reading": {
-    "tests": 181,
+    "tests": 185,
     "host": "cua-driver",
     "virt": "none",
     "axis": "200",
@@ -10,12 +10,12 @@
     "tls": "True",
     "task": "task-1401"
   },
-  "prose": "e7b26ee9669ad0a7c8e07f44ed109a30d32017e65b5a0ba423d55efb4d9006fb",
+  "prose": "ea645a80b8ba2cab1677aeea2edae4de0a24c85e8e88742e17267176dfe72610",
   "gate": {
     "schema": "popit.cua-devkit-prose/1",
     "visible": 284,
     "problems": [],
-    "seal": "6ff3332c7afff2457b329f901b56780ba97bb02dd40ed578e0d960b0ee0d0fa6",
+    "seal": "a45d935ecaeb8e35f93fe6bbb9a0a678b62244f4ec7ac745902633cecc608c66",
     "state": "held",
     "sweep": {
       "digest": "blake3:f7d9536b42c4",
@@ -26,7 +26,7 @@
     },
     "surface": {
       "strings": 218,
-      "sha256": "f90fde858730d7b499fb2679c2725780e3df38933aabcaf6e6268b1361acb5e9"
+      "sha256": "bde4cf343778f554c283350954ab76e3c06f15c8cd159040a53694a7745111df"
     },
     "standards": {
       "schema": "deadlock-classic.landing-standards/1",
@@ -105,7 +105,7 @@
           "where": [
             {
               "file": "site/landing-copy.json",
-              "lines": "1-1396",
+              "lines": "1-1401",
               "constraint": {
                 "check": "words",
                 "subject": "the copy values and the page surface text",
@@ -159,7 +159,7 @@
           "scan": [
             {
               "file": "site/landing-copy.json",
-              "lines": "1-1396",
+              "lines": "1-1401",
               "constraint": {
                 "check": "words",
                 "subject": "the copy values and the page surface text",
@@ -210,7 +210,7 @@
               "matches": 0
             }
           ],
-          "detail": "0 match(es) against site/landing-copy.json:1-1396, site/index.html:1-503; constraint {\"check\": \"words\", \"subject\": \"the copy values and the page surface text\", \"words\": [\"axis\", \"blake3\", \"cua\", \"devkit\", \"digest\", \"family\", \"heartbeat\", \"ledger\", \"pinned\", \"prose\", \"receipt\", \"sweep\", \"telemetry\", \"tls\", \"unit test\"]}"
+          "detail": "0 match(es) against site/landing-copy.json:1-1401, site/index.html:1-503; constraint {\"check\": \"words\", \"subject\": \"the copy values and the page surface text\", \"words\": [\"axis\", \"blake3\", \"cua\", \"devkit\", \"digest\", \"family\", \"heartbeat\", \"ledger\", \"pinned\", \"prose\", \"receipt\", \"sweep\", \"telemetry\", \"tls\", \"unit test\"]}"
         },
         {
           "id": "S4-badge-only-for-exception",
@@ -347,7 +347,7 @@
           "where": [
             {
               "file": "site/landing-copy.json",
-              "lines": "1-1396",
+              "lines": "1-1401",
               "constraint": {
                 "check": "emoji",
                 "subject": "unicode emoji ranges in copy and surface text"
@@ -367,7 +367,7 @@
           "scan": [
             {
               "file": "site/landing-copy.json",
-              "lines": "1-1396",
+              "lines": "1-1401",
               "constraint": {
                 "check": "emoji",
                 "subject": "unicode emoji ranges in copy and surface text"
@@ -384,7 +384,7 @@
               "matches": 0
             }
           ],
-          "detail": "0 match(es) against site/landing-copy.json:1-1396, site/index.html:1-503; constraint {\"check\": \"emoji\", \"subject\": \"unicode emoji ranges in copy and surface text\"}"
+          "detail": "0 match(es) against site/landing-copy.json:1-1401, site/index.html:1-503; constraint {\"check\": \"emoji\", \"subject\": \"unicode emoji ranges in copy and surface text\"}"
         },
         {
           "id": "S8-every-string-attributed",
@@ -452,7 +452,7 @@
           "where": [
             {
               "file": "site/landing-copy.json",
-              "lines": "1-1396",
+              "lines": "1-1401",
               "constraint": {
                 "check": "marketing",
                 "subject": "the copy values and the page surface text",
@@ -498,7 +498,7 @@
           "scan": [
             {
               "file": "site/landing-copy.json",
-              "lines": "1-1396",
+              "lines": "1-1401",
               "constraint": {
                 "check": "marketing",
                 "subject": "the copy values and the page surface text",
@@ -541,7 +541,7 @@
               "matches": 0
             }
           ],
-          "detail": "0 match(es) against site/landing-copy.json:1-1396, site/index.html:1-503; constraint {\"check\": \"marketing\", \"subject\": \"the copy values and the page surface text\", \"words\": [\"cutting-edge\", \"elevate\", \"empower\", \"intuitive\", \"next-generation\", \"seamless\", \"streamline\", \"supercharge\", \"transform\", \"unleash\", \"unlock\"]}"
+          "detail": "0 match(es) against site/landing-copy.json:1-1401, site/index.html:1-503; constraint {\"check\": \"marketing\", \"subject\": \"the copy values and the page surface text\", \"words\": [\"cutting-edge\", \"elevate\", \"empower\", \"intuitive\", \"next-generation\", \"seamless\", \"streamline\", \"supercharge\", \"transform\", \"unleash\", \"unlock\"]}"
         },
         {
           "id": "S11-no-card-grid",
@@ -684,7 +684,7 @@
     ],
     "clone_body": [
       "docs/PAYLOAD.md",
-      "A clone builds the addon package"
+      "A clone builds the source package, not the VPK"
     ],
     "build_name_title": [
       "docs/probes/2026-12-09-pack-inventory.md",
@@ -768,7 +768,7 @@
   },
   "surface": {
     "strings": 218,
-    "sha256": "f90fde858730d7b499fb2679c2725780e3df38933aabcaf6e6268b1361acb5e9"
+    "sha256": "bde4cf343778f554c283350954ab76e3c06f15c8cd159040a53694a7745111df"
   },
   "standards": {
     "schema": "deadlock-classic.landing-standards/1",
@@ -847,7 +847,7 @@
         "where": [
           {
             "file": "site/landing-copy.json",
-            "lines": "1-1396",
+            "lines": "1-1401",
             "constraint": {
               "check": "words",
               "subject": "the copy values and the page surface text",
@@ -901,7 +901,7 @@
         "scan": [
           {
             "file": "site/landing-copy.json",
-            "lines": "1-1396",
+            "lines": "1-1401",
             "constraint": {
               "check": "words",
               "subject": "the copy values and the page surface text",
@@ -952,7 +952,7 @@
             "matches": 0
           }
         ],
-        "detail": "0 match(es) against site/landing-copy.json:1-1396, site/index.html:1-503; constraint {\"check\": \"words\", \"subject\": \"the copy values and the page surface text\", \"words\": [\"axis\", \"blake3\", \"cua\", \"devkit\", \"digest\", \"family\", \"heartbeat\", \"ledger\", \"pinned\", \"prose\", \"receipt\", \"sweep\", \"telemetry\", \"tls\", \"unit test\"]}"
+        "detail": "0 match(es) against site/landing-copy.json:1-1401, site/index.html:1-503; constraint {\"check\": \"words\", \"subject\": \"the copy values and the page surface text\", \"words\": [\"axis\", \"blake3\", \"cua\", \"devkit\", \"digest\", \"family\", \"heartbeat\", \"ledger\", \"pinned\", \"prose\", \"receipt\", \"sweep\", \"telemetry\", \"tls\", \"unit test\"]}"
       },
       {
         "id": "S4-badge-only-for-exception",
@@ -1089,7 +1089,7 @@
         "where": [
           {
             "file": "site/landing-copy.json",
-            "lines": "1-1396",
+            "lines": "1-1401",
             "constraint": {
               "check": "emoji",
               "subject": "unicode emoji ranges in copy and surface text"
@@ -1109,7 +1109,7 @@
         "scan": [
           {
             "file": "site/landing-copy.json",
-            "lines": "1-1396",
+            "lines": "1-1401",
             "constraint": {
               "check": "emoji",
               "subject": "unicode emoji ranges in copy and surface text"
@@ -1126,7 +1126,7 @@
             "matches": 0
           }
         ],
-        "detail": "0 match(es) against site/landing-copy.json:1-1396, site/index.html:1-503; constraint {\"check\": \"emoji\", \"subject\": \"unicode emoji ranges in copy and surface text\"}"
+        "detail": "0 match(es) against site/landing-copy.json:1-1401, site/index.html:1-503; constraint {\"check\": \"emoji\", \"subject\": \"unicode emoji ranges in copy and surface text\"}"
       },
       {
         "id": "S8-every-string-attributed",
@@ -1194,7 +1194,7 @@
         "where": [
           {
             "file": "site/landing-copy.json",
-            "lines": "1-1396",
+            "lines": "1-1401",
             "constraint": {
               "check": "marketing",
               "subject": "the copy values and the page surface text",
@@ -1240,7 +1240,7 @@
         "scan": [
           {
             "file": "site/landing-copy.json",
-            "lines": "1-1396",
+            "lines": "1-1401",
             "constraint": {
               "check": "marketing",
               "subject": "the copy values and the page surface text",
@@ -1283,7 +1283,7 @@
             "matches": 0
           }
         ],
-        "detail": "0 match(es) against site/landing-copy.json:1-1396, site/index.html:1-503; constraint {\"check\": \"marketing\", \"subject\": \"the copy values and the page surface text\", \"words\": [\"cutting-edge\", \"elevate\", \"empower\", \"intuitive\", \"next-generation\", \"seamless\", \"streamline\", \"supercharge\", \"transform\", \"unleash\", \"unlock\"]}"
+        "detail": "0 match(es) against site/landing-copy.json:1-1401, site/index.html:1-503; constraint {\"check\": \"marketing\", \"subject\": \"the copy values and the page surface text\", \"words\": [\"cutting-edge\", \"elevate\", \"empower\", \"intuitive\", \"next-generation\", \"seamless\", \"streamline\", \"supercharge\", \"transform\", \"unleash\", \"unlock\"]}"
       },
       {
         "id": "S11-no-card-grid",
@@ -1323,10 +1323,10 @@
     "contour.json": "57eac3ff2a27638d10c48f2bf6a1399ec71a2256964d415b130812a39ca05b07",
     "controls.css": "36758df71fde7f3b719cffdfb3168a42f8840137ce55400a40ec6b52e7c543d0"
   },
-  "build": "43dddfe0926a07b7073302ecc4df0f7038dd216b9799d0d8e61cc2a7626c3be6",
+  "build": "7f00c2981ff3763c969e52e1b53261c089334c28cf5ea1f72e88e31df01e5877",
   "generated": {
     "manifest.webmanifest": "f9854921ee7bcd7e6cea5018b0032df0c1ca6da394993654853e93ea9813b8a7",
-    "sw.js": "583c0f6989bb2340118b5731f6a49527751dc467a269ecbfbb275589a597384f",
+    "sw.js": "22dde92be654d4ef9812e764d023c1d59bd5a9d205f56efbc62428a39a40917d",
     "app.js": "dd6034d1991095a52c2ba6defb28a7c2c465c804b28e8f0bc51148bbf16b0348",
     "icon.svg": "0ee22f1fbf4f84b0e743f9d35636992cf8915b95d548690880355810c135c207"
   },
@@ -1362,7 +1362,7 @@
     "build_title": "Build and pack",
     "build_body": "The `csdk13` tree compiles the addon.",
     "build_body_2": "The Source 2 viewer packs it into the VPK.",
-    "clone_body": "A clone builds the addon package, not the VPK.",
+    "clone_body": "A clone builds the source package, not the VPK.",
     "build_name_title": "Pack",
     "build_name_body": "`csdk13` (compiler build 6836).",
     "build_file_title": "VPK file",

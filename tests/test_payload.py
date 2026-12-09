@@ -16,7 +16,8 @@ PACK = {
     "entry_count": 2,
     "entry_bytes": 9,
     "entries": [
-        {"path": "panorama/a.vxml_c", "bytes": 4, "origin": "payload source"},
+        {"path": "panorama/a.vxml_c", "bytes": 4, "origin": "payload source",
+         "from": "panorama/a.xml"},
         {"path": "resource/b.txt", "bytes": 5, "origin": "local data build"},
     ],
 }
@@ -102,6 +103,21 @@ class PayloadTest(unittest.TestCase):
 
     def test_pack_inventory_holds(self):
         self.assertEqual(payload.pack_errors(PACK), [])
+        self.assertEqual(payload.pack_errors(PACK, ["panorama/a.xml"]), [])
+
+    def test_pack_source_must_be_a_listed_file(self):
+        self.assertTrue(payload.pack_errors(PACK, ["panorama/b.xml"]))
+
+    def test_pack_external_names_no_source(self):
+        broken = dict(PACK, entries=[dict(PACK["entries"][1], origin="local data build",
+                                          **{"from": "panorama/a.xml"})])
+        broken["entry_count"] = 1
+        broken["entry_bytes"] = 5
+        self.assertTrue(payload.pack_errors(broken, ["panorama/a.xml"]))
+
+    def test_pack_file_is_a_name(self):
+        for name in ("../x.vpk", "a/b.vpk", ""):
+            self.assertTrue(payload.pack_errors(dict(PACK, file=name)), name)
 
     def test_pack_inventory_counts(self):
         for key, value in (("entry_count", 3), ("entry_bytes", 8)):
@@ -119,13 +135,22 @@ class PayloadTest(unittest.TestCase):
         broken["entry_bytes"] = 8
         self.assertTrue(payload.pack_errors(broken))
 
+    def test_a_named_vpk_must_exist(self):
+        root = ROOT / "payload"
+        if not (root / "manifest.json").is_file():
+            self.skipTest("no payload on this checkout")
+        with self.assertRaises(Refusal) as caught:
+            payload.verify(root, vpk=root / "not-there.vpk")
+        self.assertEqual(caught.exception.code, "payload-pack-absent")
+
     def test_the_repository_payload_rides_in_git(self):
         root = ROOT / "payload"
         if not (root / "manifest.json").is_file():
             self.skipTest("no payload on this checkout")
         body = payload.verify(root)
-        self.assertEqual(body["tracked"], body["files"])
         self.assertEqual(body["vpk"]["from_sources"], 5)
+        self.assertEqual(body["vpk"]["entries"],
+                         body["vpk"]["from_sources"] + body["vpk"]["external"])
         self.assertEqual(body["vpk"]["reproducible"], "no")
         self.assertIn("payload-pack-unreproducible", body["vpk"]["refusal"])
 
