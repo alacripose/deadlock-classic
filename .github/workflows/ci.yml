@@ -14,7 +14,9 @@ jobs:
       fail-fast: false
       matrix:
         os: [ubuntu-latest, windows-latest]
-        python: ["3.11", "3.12"]
+        # requirements.txt pins keyvalues3==0.7, which needs python 3.12 or later, so a 3.11
+        # row could never install and the job was red before it ran a single test.
+        python: ["3.12"]
     runs-on: ${{ matrix.os }}
     steps:
       - uses: actions/checkout@v4

@@ -954,13 +954,18 @@ def check() -> int:
         problems.append("landing-copy-stale: the copy no longer matches the pins or the reading")
     if stored.get("prose") != seal(visible(copy)):
         problems.append("landing-prose-changed: the copy is not the text that was checked")
-    target = PAGE.read_text(encoding="utf-8") if PAGE.exists() else ""
+    # **A checkout may hand the page back with the platform's line endings.** The page is the
+    # same text either way, so both reads below normalise the pair before they compare; a
+    # Windows runner writes CRLF and the writer writes LF, and measured before this, the
+    # windows job refused its own freshly checked out page as stale against its copy.
+    target = (PAGE.read_text(encoding="utf-8").replace("\r\n", "\n")
+              if PAGE.exists() else "")
     if not target:
         problems.append("site/index.html is missing")
     elif target != page(copy, pin, reading, stored.get("assets", {})):
         problems.append("site/index.html is stale against its copy")
     if stored.get("build") and PAGE.exists():
-        if hashlib.sha256(PAGE.read_bytes()).hexdigest() != stored.get("build"):
+        if text_digest(target) != stored.get("build"):
             problems.append("site/index.html bytes are not the recorded build")
     gate = verdict(copy, pin, target, reading, stored.get("assets", {})) if target else {
         "state": "refused", "problems": []}
