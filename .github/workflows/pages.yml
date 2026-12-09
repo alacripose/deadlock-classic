@@ -25,7 +25,15 @@ jobs:
       - uses: actions/setup-python@v5
         with:
           python-version: "3.13"
-      - run: python tools/landing.py --check
+      - name: the family prose gate
+        # The check reads the fundamentals gate, so the deploy fetches the pinned revision the
+        # same way ci does. A copy is never committed: the gate has one source and no drift.
+        run: |
+          mkdir -p tools/cua_devkit
+          curl -fsSL -o tools/cua_devkit/family_prose_gate.py https://raw.githubusercontent.com/alacripose/prose-fundamentals/ed4e218299e0d57798ec6f57e648c7380c59aebd/tools/family_prose_gate.py
+          echo "3dbec6d4773de3158b3741af1411f96ab86da48464ca8a781a8b383b71c33c0e  tools/cua_devkit/family_prose_gate.py" | sha256sum -c -
+      - name: landing page
+        run: python tools/landing.py --check
       - uses: actions/configure-pages@v5
       - uses: actions/upload-pages-artifact@v3
         with:
