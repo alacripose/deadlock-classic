@@ -129,26 +129,15 @@
   .map .node { fill: var(--ground); stroke: var(--ink); stroke-width: 1.2; }
   .map .core { fill: var(--ground); stroke: var(--ink); stroke-width: 2; }
   .map .core-pulse { fill: none; stroke: var(--gold); stroke-width: 2; transform-origin: 280px 280px; }
-  .lanes:has(button[data-lane="one"]:hover) ~ .map .r1,
-  .lanes:has(button[data-lane="one"]:focus-visible) ~ .map .r1,
-  .lanes:has(button[data-lane="two"]:hover) ~ .map .r2,
-  .lanes:has(button[data-lane="two"]:focus-visible) ~ .map .r2,
-  .lanes:has(button[data-lane="three"]:hover) ~ .map .r3,
-  .lanes:has(button[data-lane="three"]:focus-visible) ~ .map .r3,
-  .lanes:has(button[data-lane="four"]:hover) ~ .map .r4,
-  .lanes:has(button[data-lane="four"]:focus-visible) ~ .map .r4 {
-    animation: flow 14s linear infinite;
-  }
-  .lanes:has(button:hover) ~ .map .core-pulse,
-  .lanes:has(button:focus-visible) ~ .map .core-pulse { animation: pulse 3.4s ease-out infinite; }
+  .map .route { animation: flow 14s linear infinite; }
+  .map .core-pulse { animation: pulse 3.4s ease-out infinite; }
   @keyframes flow { to { stroke-dashoffset: -140; } }
   @keyframes pulse {
     0% { transform: scale(1); opacity: 0.8; }
     70%, 100% { transform: scale(3.4); opacity: 0; }
   }
   @media (prefers-reduced-motion: reduce) {
-    .lanes:has(button:hover) ~ .map .route,
-    .lanes:has(button:hover) ~ .map .core-pulse { animation: none; }
+    .map .route, .map .core-pulse { animation: none; }
   }
   .lane {
     display: grid; grid-template-columns: 56px minmax(0, 1fr); gap: 14px;

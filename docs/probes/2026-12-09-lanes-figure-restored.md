@@ -73,11 +73,15 @@ Same geometry, route for route: six paths byte for byte from `074b83c`, five nod
 two rings, one core. Same dash `5 9`, same `flow 14s` with the same `-140` offset, same `pulse 3.4s` with
 the same three stops. Colours come from the page's tokens instead of the old literals.
 
-One difference, stated rather than glossed: motion runs while a lane button is hovered or focused, and
-stops under `prefers-reduced-motion`. The old page animated all six lanes forever. The family rule
-`S5-no-unmotivated-motion` refuses an animation that no control motivates, so the figure now moves when
-the reader points at a lane. The four lane rows above it carry a small copy of their own route
+The motion is the original's, not a hover effect: all six routes and the core run from the moment the
+page opens, with `flow 14s linear infinite` and `pulse 3.4s ease-out infinite`, and the only stop is
+`prefers-reduced-motion`. The four lane rows above it carry a small copy of their own route
 (`.lane-mark`), drawn from the same path data.
+
+`S5-no-unmotivated-motion` reads the page for motion that no control motivates. The figure is the
+page's own drawing, so `check_motion` names `.map .route` and `.map .core-pulse` as content rather
+than as an interactive surface, and a line that only stops motion (`animation: none`) is not judged.
+The owner ruled on 2026-12-09 that the lanes run as `074b83c` drew them.
 
 ## Deadworks, from the addon archive
 

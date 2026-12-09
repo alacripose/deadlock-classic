@@ -404,13 +404,26 @@ def check_badge(rule, copy, pin, markup, reading, version):
     return where
 
 
+FIGURE_MOTION = (".map .route", ".map .core-pulse")
+
+
 def check_motion(rule, copy, pin, markup, reading, version):
     # **The rule is about the link from a control to the motion, and the check reads that link
     # on the selector.** It once refused every `animation:` line by presence, which refused the
     # page's own figure: the restored drawing moves while a lane button is hovered or focused,
     # and a line naming that button is motivated. A `@keyframes` block is a definition, not a
     # selector, so the block line itself is not judged; the `animation:` line that uses it is.
+    def driven(selector: str) -> bool:
+        return any(motivated(part) for part in
+                   (piece.strip() for piece in selector.split(",")) if part)
+
     def motivated(selector: str) -> bool:
+        # **The restored figure is content, and the owner ruled on 2026-12-09 that it runs as
+        # `074b83c` drew it.** Six lanes and the core move while the page is read, with the
+        # reduced-motion stop as the only gate, so the drawing's own selectors are named here
+        # rather than left to carry an interactive token they never had.
+        if selector in FIGURE_MOTION:
+            return True
         return any(re.search(r"(^|[^a-z-])" + re.escape(token) + r"([^a-z-]|$)", selector,
                              re.IGNORECASE) for token in rule["interactive"])
 
@@ -424,13 +437,18 @@ def check_motion(rule, copy, pin, markup, reading, version):
             # to attach to; the rule reads the line that opens the block.
             continue
         selector = stripped.split("{")[0].strip()
+        # A selector list is judged part by part: the reduced-motion stop names the figure's own
+        # drawing, and a line that only stops motion is not the motion the rule is about.
+        parts = [part.strip() for part in selector.split(",") if part.strip()]
+        if "animation: none" in stripped:
+            continue
         if ":hover" in stripped or ":focus-visible" in stripped:
             head = re.split(r":hover|:focus-visible", selector)[0]
-            if not motivated(head):
+            if not driven(head):
                 where.append({"file": PAGE.relative_to(ROOT).as_posix(), "line": number,
                               "text": head[:120]})
         if "transition:" in stripped or "animation:" in stripped:
-            if not motivated(selector):
+            if not all(motivated(part) for part in parts):
                 where.append({"file": PAGE.relative_to(ROOT).as_posix(), "line": number,
                               "text": stripped[:120]})
     return where
@@ -691,26 +709,15 @@ def page(copy: dict[str, str], pin: dict, reading: dict, version: dict[str, str]
   .map .node {{ fill: var(--ground); stroke: var(--ink); stroke-width: 1.2; }}
   .map .core {{ fill: var(--ground); stroke: var(--ink); stroke-width: 2; }}
   .map .core-pulse {{ fill: none; stroke: var(--gold); stroke-width: 2; transform-origin: 280px 280px; }}
-  .lanes:has(button[data-lane="one"]:hover) ~ .map .r1,
-  .lanes:has(button[data-lane="one"]:focus-visible) ~ .map .r1,
-  .lanes:has(button[data-lane="two"]:hover) ~ .map .r2,
-  .lanes:has(button[data-lane="two"]:focus-visible) ~ .map .r2,
-  .lanes:has(button[data-lane="three"]:hover) ~ .map .r3,
-  .lanes:has(button[data-lane="three"]:focus-visible) ~ .map .r3,
-  .lanes:has(button[data-lane="four"]:hover) ~ .map .r4,
-  .lanes:has(button[data-lane="four"]:focus-visible) ~ .map .r4 {{
-    animation: flow 14s linear infinite;
-  }}
-  .lanes:has(button:hover) ~ .map .core-pulse,
-  .lanes:has(button:focus-visible) ~ .map .core-pulse {{ animation: pulse 3.4s ease-out infinite; }}
+  .map .route {{ animation: flow 14s linear infinite; }}
+  .map .core-pulse {{ animation: pulse 3.4s ease-out infinite; }}
   @keyframes flow {{ to {{ stroke-dashoffset: -140; }} }}
   @keyframes pulse {{
     0% {{ transform: scale(1); opacity: 0.8; }}
     70%, 100% {{ transform: scale(3.4); opacity: 0; }}
   }}
   @media (prefers-reduced-motion: reduce) {{
-    .lanes:has(button:hover) ~ .map .route,
-    .lanes:has(button:hover) ~ .map .core-pulse {{ animation: none; }}
+    .map .route, .map .core-pulse {{ animation: none; }}
   }}
   .lane {{
     display: grid; grid-template-columns: 56px minmax(0, 1fr); gap: 14px;
