@@ -1,7 +1,7 @@
 {
   "name": "Deadlock Classic",
   "short_name": "Deadlock",
-  "description": "A community rebuild of the May 2024 Deadlock sandbox",
+  "description": "A community rebuild of the May 2024 sandbox",
   "start_url": "./",
   "scope": "./",
   "display": "standalone",

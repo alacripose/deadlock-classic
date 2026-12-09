@@ -10,12 +10,12 @@
     "tls": "True",
     "task": "task-0715"
   },
-  "prose": "19f3c0482acbff876a96fe07a22a5f4357ef29dac41a4960f2498c1a6c2c0d4a",
+  "prose": "7dadc766faf862fcba62ecb07f8d3d5de57728b15d8391acd167c118eb02e713",
   "gate": {
     "schema": "popit.cua-devkit-prose/1",
-    "visible": 78,
+    "visible": 86,
     "problems": [],
-    "seal": "ab15f8ad89b1b0b50b8ea73c7d01d05d3129f2d1f9b04fc02c7f3e7acfe1653d",
+    "seal": "5300db20dad22ce3374973a393f476a506d2a14663d2a81e35c64f0d561379cb",
     "state": "held",
     "sweep": {
       "digest": "blake3:2f3787be2015",
@@ -25,8 +25,8 @@
       "state": "held"
     },
     "surface": {
-      "strings": 28,
-      "sha256": "682d23f38e5e0030aacefc80e71836bc4a08e071e163987d33881442b5c903bf"
+      "strings": 29,
+      "sha256": "3bc0e98312ec206dc8e61e670ccec4fb4690aa957f4a7915da4c80fc400b4fe8"
     },
     "standards": {
       "schema": "deadlock-classic.landing-standards/1",
@@ -43,7 +43,7 @@
           "where": [
             {
               "file": "site/index.html",
-              "lines": "1-350",
+              "lines": "1-423",
               "constraint": {
                 "check": "eyebrow",
                 "subject": "class=\"eyebrow\"",
@@ -55,7 +55,7 @@
           "scan": [
             {
               "file": "site/index.html",
-              "lines": "1-350",
+              "lines": "1-423",
               "constraint": {
                 "check": "eyebrow",
                 "subject": "class=\"eyebrow\"",
@@ -64,7 +64,7 @@
               "matches": 0
             }
           ],
-          "detail": "0 match(es) against site/index.html:1-350; constraint {\"check\": \"eyebrow\", \"max\": 0, \"subject\": \"class=\\\"eyebrow\\\"\"}"
+          "detail": "0 match(es) against site/index.html:1-423; constraint {\"check\": \"eyebrow\", \"max\": 0, \"subject\": \"class=\\\"eyebrow\\\"\"}"
         },
         {
           "id": "S2-no-index-furniture",
@@ -74,7 +74,7 @@
           "where": [
             {
               "file": "site/index.html",
-              "lines": "1-350",
+              "lines": "1-423",
               "constraint": {
                 "check": "series",
                 "subject": "class=\"card-index\"",
@@ -86,7 +86,7 @@
           "scan": [
             {
               "file": "site/index.html",
-              "lines": "1-350",
+              "lines": "1-423",
               "constraint": {
                 "check": "series",
                 "subject": "class=\"card-index\"",
@@ -95,7 +95,7 @@
               "matches": 0
             }
           ],
-          "detail": "0 match(es) against site/index.html:1-350; constraint {\"check\": \"series\", \"max\": 0, \"subject\": \"class=\\\"card-index\\\"\"}"
+          "detail": "0 match(es) against site/index.html:1-423; constraint {\"check\": \"series\", \"max\": 0, \"subject\": \"class=\\\"card-index\\\"\"}"
         },
         {
           "id": "S3-no-context-leak",
@@ -105,7 +105,7 @@
           "where": [
             {
               "file": "site/landing-copy.json",
-              "lines": "1-1185",
+              "lines": "1-1203",
               "constraint": {
                 "check": "words",
                 "subject": "the copy values and the page surface text",
@@ -131,7 +131,7 @@
             },
             {
               "file": "site/index.html",
-              "lines": "1-350",
+              "lines": "1-423",
               "constraint": {
                 "check": "words",
                 "subject": "the copy values and the page surface text",
@@ -159,7 +159,7 @@
           "scan": [
             {
               "file": "site/landing-copy.json",
-              "lines": "1-1185",
+              "lines": "1-1203",
               "constraint": {
                 "check": "words",
                 "subject": "the copy values and the page surface text",
@@ -185,7 +185,7 @@
             },
             {
               "file": "site/index.html",
-              "lines": "1-350",
+              "lines": "1-423",
               "constraint": {
                 "check": "words",
                 "subject": "the copy values and the page surface text",
@@ -210,7 +210,7 @@
               "matches": 0
             }
           ],
-          "detail": "0 match(es) against site/landing-copy.json:1-1185, site/index.html:1-350; constraint {\"check\": \"words\", \"subject\": \"the copy values and the page surface text\", \"words\": [\"axis\", \"blake3\", \"cua\", \"devkit\", \"digest\", \"family\", \"heartbeat\", \"ledger\", \"pinned\", \"prose\", \"receipt\", \"sweep\", \"telemetry\", \"tls\", \"unit test\"]}"
+          "detail": "0 match(es) against site/landing-copy.json:1-1203, site/index.html:1-423; constraint {\"check\": \"words\", \"subject\": \"the copy values and the page surface text\", \"words\": [\"axis\", \"blake3\", \"cua\", \"devkit\", \"digest\", \"family\", \"heartbeat\", \"ledger\", \"pinned\", \"prose\", \"receipt\", \"sweep\", \"telemetry\", \"tls\", \"unit test\"]}"
         },
         {
           "id": "S4-badge-only-for-exception",
@@ -220,7 +220,7 @@
           "where": [
             {
               "file": "site/index.html",
-              "lines": "1-350",
+              "lines": "1-423",
               "constraint": {
                 "check": "badge",
                 "subject": "class markers on visible elements",
@@ -237,7 +237,7 @@
           "scan": [
             {
               "file": "site/index.html",
-              "lines": "1-350",
+              "lines": "1-423",
               "constraint": {
                 "check": "badge",
                 "subject": "class markers on visible elements",
@@ -251,7 +251,7 @@
               "matches": 0
             }
           ],
-          "detail": "0 match(es) against site/index.html:1-350; constraint {\"check\": \"badge\", \"markers\": [\"pill\", \"badge\", \"attention\", \"dot\"], \"subject\": \"class markers on visible elements\"}"
+          "detail": "0 match(es) against site/index.html:1-423; constraint {\"check\": \"badge\", \"markers\": [\"pill\", \"badge\", \"attention\", \"dot\"], \"subject\": \"class markers on visible elements\"}"
         },
         {
           "id": "S5-no-unmotivated-motion",
@@ -261,7 +261,7 @@
           "where": [
             {
               "file": "site/index.html",
-              "lines": "1-350",
+              "lines": "1-423",
               "constraint": {
                 "check": "motion",
                 "subject": "hover, transition, animation and keyframe lines",
@@ -280,7 +280,7 @@
           "scan": [
             {
               "file": "site/index.html",
-              "lines": "1-350",
+              "lines": "1-423",
               "constraint": {
                 "check": "motion",
                 "subject": "hover, transition, animation and keyframe lines",
@@ -296,7 +296,7 @@
               "matches": 0
             }
           ],
-          "detail": "0 match(es) against site/index.html:1-350; constraint {\"check\": \"motion\", \"interactive\": [\"a\", \"button\", \"summary\", \"input\", \"select\", \"textarea\"], \"subject\": \"hover, transition, animation and keyframe lines\"}"
+          "detail": "0 match(es) against site/index.html:1-423; constraint {\"check\": \"motion\", \"interactive\": [\"a\", \"button\", \"summary\", \"input\", \"select\", \"textarea\"], \"subject\": \"hover, transition, animation and keyframe lines\"}"
         },
         {
           "id": "S6-flat-ground",
@@ -306,7 +306,7 @@
           "where": [
             {
               "file": "site/index.html",
-              "lines": "1-350",
+              "lines": "1-423",
               "constraint": {
                 "check": "ground",
                 "subject": "the page for banned ground markers",
@@ -323,7 +323,7 @@
           "scan": [
             {
               "file": "site/index.html",
-              "lines": "1-350",
+              "lines": "1-423",
               "constraint": {
                 "check": "ground",
                 "subject": "the page for banned ground markers",
@@ -337,7 +337,7 @@
               "matches": 0
             }
           ],
-          "detail": "0 match(es) against site/index.html:1-350; constraint {\"banned\": [\"radial-gradient\", \"#6366f1\", \"#8b5cf6\", \"aurora\"], \"check\": \"ground\", \"subject\": \"the page for banned ground markers\"}"
+          "detail": "0 match(es) against site/index.html:1-423; constraint {\"banned\": [\"radial-gradient\", \"#6366f1\", \"#8b5cf6\", \"aurora\"], \"check\": \"ground\", \"subject\": \"the page for banned ground markers\"}"
         },
         {
           "id": "S7-no-emoji",
@@ -347,7 +347,7 @@
           "where": [
             {
               "file": "site/landing-copy.json",
-              "lines": "1-1185",
+              "lines": "1-1203",
               "constraint": {
                 "check": "emoji",
                 "subject": "unicode emoji ranges in copy and surface text"
@@ -356,7 +356,7 @@
             },
             {
               "file": "site/index.html",
-              "lines": "1-350",
+              "lines": "1-423",
               "constraint": {
                 "check": "emoji",
                 "subject": "unicode emoji ranges in copy and surface text"
@@ -367,7 +367,7 @@
           "scan": [
             {
               "file": "site/landing-copy.json",
-              "lines": "1-1185",
+              "lines": "1-1203",
               "constraint": {
                 "check": "emoji",
                 "subject": "unicode emoji ranges in copy and surface text"
@@ -376,7 +376,7 @@
             },
             {
               "file": "site/index.html",
-              "lines": "1-350",
+              "lines": "1-423",
               "constraint": {
                 "check": "emoji",
                 "subject": "unicode emoji ranges in copy and surface text"
@@ -384,7 +384,7 @@
               "matches": 0
             }
           ],
-          "detail": "0 match(es) against site/landing-copy.json:1-1185, site/index.html:1-350; constraint {\"check\": \"emoji\", \"subject\": \"unicode emoji ranges in copy and surface text\"}"
+          "detail": "0 match(es) against site/landing-copy.json:1-1203, site/index.html:1-423; constraint {\"check\": \"emoji\", \"subject\": \"unicode emoji ranges in copy and surface text\"}"
         },
         {
           "id": "S8-every-string-attributed",
@@ -394,7 +394,7 @@
           "where": [
             {
               "file": "site/index.html",
-              "lines": "1-350",
+              "lines": "1-423",
               "constraint": {
                 "check": "attribution",
                 "subject": "pin checklist, faq and status rows against the page surface"
@@ -405,7 +405,7 @@
           "scan": [
             {
               "file": "site/index.html",
-              "lines": "1-350",
+              "lines": "1-423",
               "constraint": {
                 "check": "attribution",
                 "subject": "pin checklist, faq and status rows against the page surface"
@@ -413,7 +413,7 @@
               "matches": 0
             }
           ],
-          "detail": "0 match(es) against site/index.html:1-350; constraint {\"check\": \"attribution\", \"subject\": \"pin checklist, faq and status rows against the page surface\"}"
+          "detail": "0 match(es) against site/index.html:1-423; constraint {\"check\": \"attribution\", \"subject\": \"pin checklist, faq and status rows against the page surface\"}"
         },
         {
           "id": "S9-sweep-is-a-value",
@@ -423,7 +423,7 @@
           "where": [
             {
               "file": "site/index.html",
-              "lines": "1-350",
+              "lines": "1-423",
               "constraint": {
                 "check": "sweep",
                 "subject": "data-sweep-digest and data-sweep-row on the status surface"
@@ -434,7 +434,7 @@
           "scan": [
             {
               "file": "site/index.html",
-              "lines": "1-350",
+              "lines": "1-423",
               "constraint": {
                 "check": "sweep",
                 "subject": "data-sweep-digest and data-sweep-row on the status surface"
@@ -442,7 +442,7 @@
               "matches": 0
             }
           ],
-          "detail": "2 token(s) present against site/index.html:1-350; constraint {\"check\": \"sweep\", \"subject\": \"data-sweep-digest and data-sweep-row on the status surface\"}"
+          "detail": "2 token(s) present against site/index.html:1-423; constraint {\"check\": \"sweep\", \"subject\": \"data-sweep-digest and data-sweep-row on the status surface\"}"
         },
         {
           "id": "S10-plain-copy",
@@ -452,7 +452,7 @@
           "where": [
             {
               "file": "site/landing-copy.json",
-              "lines": "1-1185",
+              "lines": "1-1203",
               "constraint": {
                 "check": "marketing",
                 "subject": "the copy values and the page surface text",
@@ -474,7 +474,7 @@
             },
             {
               "file": "site/index.html",
-              "lines": "1-350",
+              "lines": "1-423",
               "constraint": {
                 "check": "marketing",
                 "subject": "the copy values and the page surface text",
@@ -498,7 +498,7 @@
           "scan": [
             {
               "file": "site/landing-copy.json",
-              "lines": "1-1185",
+              "lines": "1-1203",
               "constraint": {
                 "check": "marketing",
                 "subject": "the copy values and the page surface text",
@@ -520,7 +520,7 @@
             },
             {
               "file": "site/index.html",
-              "lines": "1-350",
+              "lines": "1-423",
               "constraint": {
                 "check": "marketing",
                 "subject": "the copy values and the page surface text",
@@ -541,7 +541,7 @@
               "matches": 0
             }
           ],
-          "detail": "0 match(es) against site/landing-copy.json:1-1185, site/index.html:1-350; constraint {\"check\": \"marketing\", \"subject\": \"the copy values and the page surface text\", \"words\": [\"cutting-edge\", \"elevate\", \"empower\", \"intuitive\", \"next-generation\", \"seamless\", \"streamline\", \"supercharge\", \"transform\", \"unleash\", \"unlock\"]}"
+          "detail": "0 match(es) against site/landing-copy.json:1-1203, site/index.html:1-423; constraint {\"check\": \"marketing\", \"subject\": \"the copy values and the page surface text\", \"words\": [\"cutting-edge\", \"elevate\", \"empower\", \"intuitive\", \"next-generation\", \"seamless\", \"streamline\", \"supercharge\", \"transform\", \"unleash\", \"unlock\"]}"
         },
         {
           "id": "S11-no-card-grid",
@@ -551,7 +551,7 @@
           "where": [
             {
               "file": "site/index.html",
-              "lines": "1-350",
+              "lines": "1-423",
               "constraint": {
                 "check": "cards",
                 "subject": "<div class=\"grid\"> runs",
@@ -563,7 +563,7 @@
           "scan": [
             {
               "file": "site/index.html",
-              "lines": "1-350",
+              "lines": "1-423",
               "constraint": {
                 "check": "cards",
                 "subject": "<div class=\"grid\"> runs",
@@ -572,10 +572,168 @@
               "matches": 0
             }
           ],
-          "detail": "0 match(es) against site/index.html:1-350; constraint {\"check\": \"cards\", \"min\": 3, \"subject\": \"<div class=\\\"grid\\\"> runs\"}"
+          "detail": "0 match(es) against site/index.html:1-423; constraint {\"check\": \"cards\", \"min\": 3, \"subject\": \"<div class=\\\"grid\\\"> runs\"}"
         }
       ]
     }
+  },
+  "sources": {
+    "title": [
+      "README.md",
+      "for the CSDK13 thin client"
+    ],
+    "description": [
+      "README.md",
+      "A community rebuild of the May 2024 Deadlock sandbox"
+    ],
+    "headline": [
+      "README.md",
+      "# Deadlock Classic"
+    ],
+    "lede": [
+      "README.md",
+      "Status: tooling and a local 2024 hero and ability data VPK"
+    ],
+    "state_line": [
+      "docs/STATUS.md",
+      "Addon VPK | built; Four-lane payload | missing"
+    ],
+    "fine": [
+      "release v0.1.0",
+      "No Valve game files, VPKs or map payloads are included"
+    ],
+    "lanes_heading": [
+      "README.md",
+      "The target is four lanes and the May 2024 roster"
+    ],
+    "lanes_body": [
+      "README.md",
+      "The four lanes come from an owner map payload"
+    ],
+    "lanes_caption": [
+      "074b83c:site/index.html",
+      "the six lane paths and five nodes of the drawing"
+    ],
+    "map_label": [
+      "074b83c:site/index.html",
+      "<svg viewBox=\"0 0 560 560\" class=\"lanes\">"
+    ],
+    "lane_one": [
+      "074b83c:site/index.html",
+      "path class=\"lane l1\" d=\"M280 40 C360 140 360 200 280 280\""
+    ],
+    "lane_two": [
+      "074b83c:site/index.html",
+      "path class=\"lane l2\" d=\"M280 40 C200 140 200 200 280 280\""
+    ],
+    "lane_three": [
+      "074b83c:site/index.html",
+      "path class=\"lane l3\" d=\"M60 430 C170 380 220 340 280 280\""
+    ],
+    "lane_four": [
+      "074b83c:site/index.html",
+      "path class=\"lane l4\" d=\"M500 430 C390 380 340 340 280 280\""
+    ],
+    "lane_one_body": [
+      "docs/STATUS.md",
+      "Four-lane payload | missing"
+    ],
+    "lane_two_body": [
+      "docs/STATUS.md",
+      "Four-lane payload | missing"
+    ],
+    "lane_three_body": [
+      "docs/STATUS.md",
+      "No four-lane map exists"
+    ],
+    "lane_four_body": [
+      "docs/STATUS.md",
+      "No four-lane map exists"
+    ],
+    "roster_title": [
+      "README.md",
+      "The May 2024 roster"
+    ],
+    "roster_body": [
+      "docs/STATUS.md",
+      "Shared heroes by m_HeroID | 36; Shared abilities by key | 437"
+    ],
+    "numbers_title": [
+      "README.md",
+      "item shop and balance values"
+    ],
+    "numbers_body": [
+      "docs/STATUS.md",
+      "Copied hero stat values | 684; Copied hero level values | 1,872"
+    ],
+    "client_title": [
+      "README.md",
+      "installs the compiled addon into a stripped client"
+    ],
+    "client_body": [
+      "docs/STATUS.md",
+      "Client install | run; engine-managed file name"
+    ],
+    "build_title": [
+      "docs/CSDK13.md",
+      "the reduced CSDK13 tree"
+    ],
+    "build_body": [
+      "docs/CSDK13.md",
+      "resourcecompiler.exe -nop4 -f -game"
+    ],
+    "status_title": [
+      "docs/STATUS.md",
+      "This file is the only status list for Deadlock Classic"
+    ],
+    "status_body": [
+      "docs/STATUS.md",
+      "Addon VPK | built; Client install | run"
+    ],
+    "download_title": [
+      "docs/STATUS.md",
+      "Release | published | tool archive only"
+    ],
+    "download_body": [
+      "release v0.1.0",
+      "The archive carries the tool, the catalog schema and the documentation"
+    ],
+    "download_fine": [
+      "docs/STATUS.md",
+      "No four-lane map exists"
+    ],
+    "footer": [
+      "docs/probes/2026-11-29-zipline-data-source.md",
+      "scripts/heroes.vdata_c | 98,892; citadel_heroes_english.txt | 509,125"
+    ],
+    "deadworks_title": [
+      "dist/deadworks/deadworks-v0.6.6.zip",
+      "game/bin/win64/deadworks.exe"
+    ],
+    "deadworks_body": [
+      "docs/probes/2026-11-30-comeback-removal.md",
+      "task-0424 launch of deadworks.exe -dedicated -insecure"
+    ],
+    "deadworks_detail": [
+      "dist/deadworks/deadworks-v0.6.6.zip",
+      "list of eleven files: deadworks.exe, four managed assemblies, an admin plugin, a memory config"
+    ],
+    "zipline_title": [
+      "classic/data.py",
+      "LIVE_ONLY_ABILITIES names the three zipline keys"
+    ],
+    "zipline_body": [
+      "docs/probes/2026-11-29-zipline-merge.md",
+      "test_zipline_abilities_keep_current_values covers the three keys"
+    ],
+    "zipline_detail": [
+      "docs/probes/2026-11-29-zipline-merge.md",
+      "the diff reaches 10,096 lines, so the install condition is not met"
+    ],
+    "zipline_note": [
+      "docs/probes/2026-11-29-zipline-merge.md",
+      "With sorted(selected) the same input produced one digest at seeds 0, 1 and 2"
+    ]
   },
   "sweep": {
     "digest": "blake3:2f3787be2015",
@@ -585,8 +743,8 @@
     "state": "held"
   },
   "surface": {
-    "strings": 28,
-    "sha256": "682d23f38e5e0030aacefc80e71836bc4a08e071e163987d33881442b5c903bf"
+    "strings": 29,
+    "sha256": "3bc0e98312ec206dc8e61e670ccec4fb4690aa957f4a7915da4c80fc400b4fe8"
   },
   "standards": {
     "schema": "deadlock-classic.landing-standards/1",
@@ -603,7 +761,7 @@
         "where": [
           {
             "file": "site/index.html",
-            "lines": "1-350",
+            "lines": "1-423",
             "constraint": {
               "check": "eyebrow",
               "subject": "class=\"eyebrow\"",
@@ -615,7 +773,7 @@
         "scan": [
           {
             "file": "site/index.html",
-            "lines": "1-350",
+            "lines": "1-423",
             "constraint": {
               "check": "eyebrow",
               "subject": "class=\"eyebrow\"",
@@ -624,7 +782,7 @@
             "matches": 0
           }
         ],
-        "detail": "0 match(es) against site/index.html:1-350; constraint {\"check\": \"eyebrow\", \"max\": 0, \"subject\": \"class=\\\"eyebrow\\\"\"}"
+        "detail": "0 match(es) against site/index.html:1-423; constraint {\"check\": \"eyebrow\", \"max\": 0, \"subject\": \"class=\\\"eyebrow\\\"\"}"
       },
       {
         "id": "S2-no-index-furniture",
@@ -634,7 +792,7 @@
         "where": [
           {
             "file": "site/index.html",
-            "lines": "1-350",
+            "lines": "1-423",
             "constraint": {
               "check": "series",
               "subject": "class=\"card-index\"",
@@ -646,7 +804,7 @@
         "scan": [
           {
             "file": "site/index.html",
-            "lines": "1-350",
+            "lines": "1-423",
             "constraint": {
               "check": "series",
               "subject": "class=\"card-index\"",
@@ -655,7 +813,7 @@
             "matches": 0
           }
         ],
-        "detail": "0 match(es) against site/index.html:1-350; constraint {\"check\": \"series\", \"max\": 0, \"subject\": \"class=\\\"card-index\\\"\"}"
+        "detail": "0 match(es) against site/index.html:1-423; constraint {\"check\": \"series\", \"max\": 0, \"subject\": \"class=\\\"card-index\\\"\"}"
       },
       {
         "id": "S3-no-context-leak",
@@ -665,7 +823,7 @@
         "where": [
           {
             "file": "site/landing-copy.json",
-            "lines": "1-1185",
+            "lines": "1-1203",
             "constraint": {
               "check": "words",
               "subject": "the copy values and the page surface text",
@@ -691,7 +849,7 @@
           },
           {
             "file": "site/index.html",
-            "lines": "1-350",
+            "lines": "1-423",
             "constraint": {
               "check": "words",
               "subject": "the copy values and the page surface text",
@@ -719,7 +877,7 @@
         "scan": [
           {
             "file": "site/landing-copy.json",
-            "lines": "1-1185",
+            "lines": "1-1203",
             "constraint": {
               "check": "words",
               "subject": "the copy values and the page surface text",
@@ -745,7 +903,7 @@
           },
           {
             "file": "site/index.html",
-            "lines": "1-350",
+            "lines": "1-423",
             "constraint": {
               "check": "words",
               "subject": "the copy values and the page surface text",
@@ -770,7 +928,7 @@
             "matches": 0
           }
         ],
-        "detail": "0 match(es) against site/landing-copy.json:1-1185, site/index.html:1-350; constraint {\"check\": \"words\", \"subject\": \"the copy values and the page surface text\", \"words\": [\"axis\", \"blake3\", \"cua\", \"devkit\", \"digest\", \"family\", \"heartbeat\", \"ledger\", \"pinned\", \"prose\", \"receipt\", \"sweep\", \"telemetry\", \"tls\", \"unit test\"]}"
+        "detail": "0 match(es) against site/landing-copy.json:1-1203, site/index.html:1-423; constraint {\"check\": \"words\", \"subject\": \"the copy values and the page surface text\", \"words\": [\"axis\", \"blake3\", \"cua\", \"devkit\", \"digest\", \"family\", \"heartbeat\", \"ledger\", \"pinned\", \"prose\", \"receipt\", \"sweep\", \"telemetry\", \"tls\", \"unit test\"]}"
       },
       {
         "id": "S4-badge-only-for-exception",
@@ -780,7 +938,7 @@
         "where": [
           {
             "file": "site/index.html",
-            "lines": "1-350",
+            "lines": "1-423",
             "constraint": {
               "check": "badge",
               "subject": "class markers on visible elements",
@@ -797,7 +955,7 @@
         "scan": [
           {
             "file": "site/index.html",
-            "lines": "1-350",
+            "lines": "1-423",
             "constraint": {
               "check": "badge",
               "subject": "class markers on visible elements",
@@ -811,7 +969,7 @@
             "matches": 0
           }
         ],
-        "detail": "0 match(es) against site/index.html:1-350; constraint {\"check\": \"badge\", \"markers\": [\"pill\", \"badge\", \"attention\", \"dot\"], \"subject\": \"class markers on visible elements\"}"
+        "detail": "0 match(es) against site/index.html:1-423; constraint {\"check\": \"badge\", \"markers\": [\"pill\", \"badge\", \"attention\", \"dot\"], \"subject\": \"class markers on visible elements\"}"
       },
       {
         "id": "S5-no-unmotivated-motion",
@@ -821,7 +979,7 @@
         "where": [
           {
             "file": "site/index.html",
-            "lines": "1-350",
+            "lines": "1-423",
             "constraint": {
               "check": "motion",
               "subject": "hover, transition, animation and keyframe lines",
@@ -840,7 +998,7 @@
         "scan": [
           {
             "file": "site/index.html",
-            "lines": "1-350",
+            "lines": "1-423",
             "constraint": {
               "check": "motion",
               "subject": "hover, transition, animation and keyframe lines",
@@ -856,7 +1014,7 @@
             "matches": 0
           }
         ],
-        "detail": "0 match(es) against site/index.html:1-350; constraint {\"check\": \"motion\", \"interactive\": [\"a\", \"button\", \"summary\", \"input\", \"select\", \"textarea\"], \"subject\": \"hover, transition, animation and keyframe lines\"}"
+        "detail": "0 match(es) against site/index.html:1-423; constraint {\"check\": \"motion\", \"interactive\": [\"a\", \"button\", \"summary\", \"input\", \"select\", \"textarea\"], \"subject\": \"hover, transition, animation and keyframe lines\"}"
       },
       {
         "id": "S6-flat-ground",
@@ -866,7 +1024,7 @@
         "where": [
           {
             "file": "site/index.html",
-            "lines": "1-350",
+            "lines": "1-423",
             "constraint": {
               "check": "ground",
               "subject": "the page for banned ground markers",
@@ -883,7 +1041,7 @@
         "scan": [
           {
             "file": "site/index.html",
-            "lines": "1-350",
+            "lines": "1-423",
             "constraint": {
               "check": "ground",
               "subject": "the page for banned ground markers",
@@ -897,7 +1055,7 @@
             "matches": 0
           }
         ],
-        "detail": "0 match(es) against site/index.html:1-350; constraint {\"banned\": [\"radial-gradient\", \"#6366f1\", \"#8b5cf6\", \"aurora\"], \"check\": \"ground\", \"subject\": \"the page for banned ground markers\"}"
+        "detail": "0 match(es) against site/index.html:1-423; constraint {\"banned\": [\"radial-gradient\", \"#6366f1\", \"#8b5cf6\", \"aurora\"], \"check\": \"ground\", \"subject\": \"the page for banned ground markers\"}"
       },
       {
         "id": "S7-no-emoji",
@@ -907,7 +1065,7 @@
         "where": [
           {
             "file": "site/landing-copy.json",
-            "lines": "1-1185",
+            "lines": "1-1203",
             "constraint": {
               "check": "emoji",
               "subject": "unicode emoji ranges in copy and surface text"
@@ -916,7 +1074,7 @@
           },
           {
             "file": "site/index.html",
-            "lines": "1-350",
+            "lines": "1-423",
             "constraint": {
               "check": "emoji",
               "subject": "unicode emoji ranges in copy and surface text"
@@ -927,7 +1085,7 @@
         "scan": [
           {
             "file": "site/landing-copy.json",
-            "lines": "1-1185",
+            "lines": "1-1203",
             "constraint": {
               "check": "emoji",
               "subject": "unicode emoji ranges in copy and surface text"
@@ -936,7 +1094,7 @@
           },
           {
             "file": "site/index.html",
-            "lines": "1-350",
+            "lines": "1-423",
             "constraint": {
               "check": "emoji",
               "subject": "unicode emoji ranges in copy and surface text"
@@ -944,7 +1102,7 @@
             "matches": 0
           }
         ],
-        "detail": "0 match(es) against site/landing-copy.json:1-1185, site/index.html:1-350; constraint {\"check\": \"emoji\", \"subject\": \"unicode emoji ranges in copy and surface text\"}"
+        "detail": "0 match(es) against site/landing-copy.json:1-1203, site/index.html:1-423; constraint {\"check\": \"emoji\", \"subject\": \"unicode emoji ranges in copy and surface text\"}"
       },
       {
         "id": "S8-every-string-attributed",
@@ -954,7 +1112,7 @@
         "where": [
           {
             "file": "site/index.html",
-            "lines": "1-350",
+            "lines": "1-423",
             "constraint": {
               "check": "attribution",
               "subject": "pin checklist, faq and status rows against the page surface"
@@ -965,7 +1123,7 @@
         "scan": [
           {
             "file": "site/index.html",
-            "lines": "1-350",
+            "lines": "1-423",
             "constraint": {
               "check": "attribution",
               "subject": "pin checklist, faq and status rows against the page surface"
@@ -973,7 +1131,7 @@
             "matches": 0
           }
         ],
-        "detail": "0 match(es) against site/index.html:1-350; constraint {\"check\": \"attribution\", \"subject\": \"pin checklist, faq and status rows against the page surface\"}"
+        "detail": "0 match(es) against site/index.html:1-423; constraint {\"check\": \"attribution\", \"subject\": \"pin checklist, faq and status rows against the page surface\"}"
       },
       {
         "id": "S9-sweep-is-a-value",
@@ -983,7 +1141,7 @@
         "where": [
           {
             "file": "site/index.html",
-            "lines": "1-350",
+            "lines": "1-423",
             "constraint": {
               "check": "sweep",
               "subject": "data-sweep-digest and data-sweep-row on the status surface"
@@ -994,7 +1152,7 @@
         "scan": [
           {
             "file": "site/index.html",
-            "lines": "1-350",
+            "lines": "1-423",
             "constraint": {
               "check": "sweep",
               "subject": "data-sweep-digest and data-sweep-row on the status surface"
@@ -1002,7 +1160,7 @@
             "matches": 0
           }
         ],
-        "detail": "2 token(s) present against site/index.html:1-350; constraint {\"check\": \"sweep\", \"subject\": \"data-sweep-digest and data-sweep-row on the status surface\"}"
+        "detail": "2 token(s) present against site/index.html:1-423; constraint {\"check\": \"sweep\", \"subject\": \"data-sweep-digest and data-sweep-row on the status surface\"}"
       },
       {
         "id": "S10-plain-copy",
@@ -1012,7 +1170,7 @@
         "where": [
           {
             "file": "site/landing-copy.json",
-            "lines": "1-1185",
+            "lines": "1-1203",
             "constraint": {
               "check": "marketing",
               "subject": "the copy values and the page surface text",
@@ -1034,7 +1192,7 @@
           },
           {
             "file": "site/index.html",
-            "lines": "1-350",
+            "lines": "1-423",
             "constraint": {
               "check": "marketing",
               "subject": "the copy values and the page surface text",
@@ -1058,7 +1216,7 @@
         "scan": [
           {
             "file": "site/landing-copy.json",
-            "lines": "1-1185",
+            "lines": "1-1203",
             "constraint": {
               "check": "marketing",
               "subject": "the copy values and the page surface text",
@@ -1080,7 +1238,7 @@
           },
           {
             "file": "site/index.html",
-            "lines": "1-350",
+            "lines": "1-423",
             "constraint": {
               "check": "marketing",
               "subject": "the copy values and the page surface text",
@@ -1101,7 +1259,7 @@
             "matches": 0
           }
         ],
-        "detail": "0 match(es) against site/landing-copy.json:1-1185, site/index.html:1-350; constraint {\"check\": \"marketing\", \"subject\": \"the copy values and the page surface text\", \"words\": [\"cutting-edge\", \"elevate\", \"empower\", \"intuitive\", \"next-generation\", \"seamless\", \"streamline\", \"supercharge\", \"transform\", \"unleash\", \"unlock\"]}"
+        "detail": "0 match(es) against site/landing-copy.json:1-1203, site/index.html:1-423; constraint {\"check\": \"marketing\", \"subject\": \"the copy values and the page surface text\", \"words\": [\"cutting-edge\", \"elevate\", \"empower\", \"intuitive\", \"next-generation\", \"seamless\", \"streamline\", \"supercharge\", \"transform\", \"unleash\", \"unlock\"]}"
       },
       {
         "id": "S11-no-card-grid",
@@ -1111,7 +1269,7 @@
         "where": [
           {
             "file": "site/index.html",
-            "lines": "1-350",
+            "lines": "1-423",
             "constraint": {
               "check": "cards",
               "subject": "<div class=\"grid\"> runs",
@@ -1123,7 +1281,7 @@
         "scan": [
           {
             "file": "site/index.html",
-            "lines": "1-350",
+            "lines": "1-423",
             "constraint": {
               "check": "cards",
               "subject": "<div class=\"grid\"> runs",
@@ -1132,7 +1290,7 @@
             "matches": 0
           }
         ],
-        "detail": "0 match(es) against site/index.html:1-350; constraint {\"check\": \"cards\", \"min\": 3, \"subject\": \"<div class=\\\"grid\\\"> runs\"}"
+        "detail": "0 match(es) against site/index.html:1-423; constraint {\"check\": \"cards\", \"min\": 3, \"subject\": \"<div class=\\\"grid\\\"> runs\"}"
       }
     ]
   },
@@ -1141,59 +1299,66 @@
     "contour.json": "57eac3ff2a27638d10c48f2bf6a1399ec71a2256964d415b130812a39ca05b07",
     "controls.css": "36758df71fde7f3b719cffdfb3168a42f8840137ce55400a40ec6b52e7c543d0"
   },
-  "build": "4ac480f102f22f4666515153e518eb0d14a629eb1b9241053a9a6dbab21548f3",
+  "build": "2375b82afea0e328b7790c880395f5832d414948c0a6fcbcd5f67b6211d63e0b",
   "generated": {
-    "manifest.webmanifest": "4369882b7325348ce422db024fdec2207880d9bfbf90562bf2bb977af9b3697e",
-    "sw.js": "60cd1be9ac8ddb181ee1361a6f2be6bf6db25c2b3b082ad7442920f7557deff6",
+    "manifest.webmanifest": "f9854921ee7bcd7e6cea5018b0032df0c1ca6da394993654853e93ea9813b8a7",
+    "sw.js": "67348e2e5ab7fc1b3b6995f8149518c4fa683b5d2801e8a28f57dc7b78cb89ff",
     "app.js": "dd6034d1991095a52c2ba6defb28a7c2c465c804b28e8f0bc51148bbf16b0348",
     "icon.svg": "0ee22f1fbf4f84b0e743f9d35636992cf8915b95d548690880355810c135c207"
   },
   "copy": {
-    "title": "Deadlock Classic on Cee Ess Dee Kay thirteen",
+    "title": "Deadlock Classic on `csdk13`",
     "short_name": "Deadlock",
-    "description": "A community rebuild of the May 2024 Deadlock sandbox",
+    "description": "A community rebuild of the May 2024 sandbox",
     "headline": "Deadlock Classic",
     "headline_a": "Deadlock",
     "headline_b": "Classic",
-    "lede": "Community rebuild of May's sandbox on four old lanes",
-    "state_line": "Four lanes drawn, tool published",
+    "lede": "Tool and data addon for the May 2024 sandbox on `csdk13`",
+    "state_line": "Tool released, addon installed, map absent",
     "rail_label": "Sections",
     "cta_tool": "Get the tool",
     "cta_status": "Read the status",
-    "fine": "No game files are bundled",
-    "lanes_heading": "Four lanes, one old patch",
-    "lanes_title": "Four lanes",
-    "lanes_body": "The original lane layout, rebuilt as a map addon",
-    "lanes_caption": "Four lanes, drawn from the old map",
-    "lane_one": "Upper left lane",
-    "lane_one_body": "A route down from the top of the old map",
-    "lane_two": "Upper right lane",
-    "lane_two_body": "The second route down from the top",
-    "lane_three": "Lower left lane",
-    "lane_three_body": "A route from the lower corner into the centre",
-    "lane_four": "Lower right lane",
-    "lane_four_body": "The fourth route into the centre",
+    "fine": "The tool archive holds no game files",
+    "lanes_heading": "The four-lane target",
+    "lanes_body": "The four lanes come from an owner map payload",
+    "lanes_caption": "The figure is the drawing the old page carried",
+    "map_label": "Six routes and the core, as the old page drew them",
+    "lane_one": "Lane one",
+    "lane_one_body": "A target route, not built yet",
+    "lane_two": "Lane two",
+    "lane_two_body": "A target route, not built yet",
+    "lane_three": "Lane three",
+    "lane_three_body": "A target route, not built yet",
+    "lane_four": "Lane four",
+    "lane_four_body": "A target route, not built yet",
     "roster_title": "May 2024 roster",
-    "roster_body": "Old heroes and items, recorded as catalog facts",
+    "roster_body": "36 shared heroes and 437 abilities came from 2024",
     "numbers_title": "May 2024 numbers",
-    "numbers_body": "Balance values are data, and a diff names each move",
+    "numbers_body": "684 hero values and 1,872 level values were copied",
     "client_title": "Thin client",
-    "client_body": "Built for the stripped client that mounts addons",
+    "client_body": "The addon installs into a stripped client",
     "build_title": "The tool and the compiler",
     "build_body": "It stages content and calls the resource compiler",
     "status_title": "What exists today",
-    "status_body": "The tool is built and the content is not",
+    "status_body": "The tool is released and the data addon is installed",
     "th_part": "Part",
     "th_state": "State",
     "th_detail": "Detail",
     "download_title": "Tool first, content when ready",
-    "download_body": "The release carries the tool and the catalog facts",
+    "download_body": "The tool archive carries the tool, schema and docs",
     "download_fine": "No playable four-lane build is offered yet",
     "cta_release": "Latest release",
     "cta_source": "Source",
     "github": "GitHub",
     "faq_title": "Questions",
-    "footer": "Unofficial fan project with no bundled game files",
+    "footer": "Unofficial fan project. The addon carries game data.",
+    "deadworks_title": "Deadworks host",
+    "deadworks_body": "The managed host runs the dedicated server under Proton",
+    "deadworks_detail": "Eleven files: the host, four assemblies, a plugin",
+    "zipline_title": "Zipline change, in the tree",
+    "zipline_body": "Three live zipline abilities keep their current numbers",
+    "zipline_detail": "Not installed: the file moved 10,096 lines",
+    "zipline_note": "Sorted keys, so one input gives one file",
     "license": "MIT licence",
     "nav_sandbox": "Sandbox",
     "nav_build": "Build",
