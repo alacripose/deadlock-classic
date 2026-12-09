@@ -60,7 +60,6 @@ SOURCES = {
     "headline": ("README.md", "# Deadlock Classic"),
     "lede": ("README.md", "Status: tooling and a local 2024 hero and ability data VPK"),
     "state_line": ("docs/STATUS.md", "Addon VPK | built; Four-lane payload | missing"),
-    "fine": ("release v0.1.0", "No Valve game files, VPKs or map payloads are included"),
     "lanes_heading": ("README.md", "The target is four lanes and the May 2024 roster"),
     "lanes_body": ("README.md", "The four lanes come from an owner map payload"),
     "lanes_caption": ("074b83c:site/index.html", "the six lane paths and five nodes of the drawing"),
@@ -80,26 +79,27 @@ SOURCES = {
     "client_title": ("README.md", "installs the compiled addon into a stripped client"),
     "client_body": ("docs/STATUS.md", "Client install | run; engine-managed file name"),
     "build_title": ("docs/CSDK13.md", "the reduced CSDK13 tree"),
-    "build_body": ("docs/CSDK13.md", "resourcecompiler.exe -nop4 -f -game", ),
+    "build_body": ("docs/CSDK13.md", "resourcecompiler.exe -nop4 -f -game"),
+    "build_body_2": ("docs/CSDK13.md", "The VPK writer is the family Source2Viewer tool"),
+    "build_name_title": ("docs/probes/2026-12-09-pack-inventory.md", "csdk13 is the compiler tree"),
+    "build_name_body": ("docs/CSDK13.md", "CSDK13 build 6836 compiled two VData sources to _c files"),
+    "build_file_title": ("docs/probes/2026-12-09-pack-inventory.md", "13 entries, 4,956,335 bytes"),
+    "build_file_body": ("docs/probes/2026-12-09-pack-inventory.md", "13 entries, 4,956,335 bytes"),
+    "build_install_title": ("docs/CSDK13.md", "game/citadel/addons/pak03_dir.vpk"),
+    "build_install_body": ("docs/CSDK13.md", "The engine-managed installed file"),
+    "build_steps_title": ("docs/CSDK13.md", "The command packs the compiled tree with --vpk_create"),
+    "pack_title": ("docs/probes/2026-12-09-pack-inventory.md", "13 entries; 4,955,455 bytes"),
+    "pack_body": ("docs/probes/2026-12-09-pack-inventory.md", "two VData scripts, one Valve text file, ten Panorama files"),
+    "deadworks_note": ("docs/probes/2026-12-09-pack-inventory.md", "game/bin/win64/deadworks.exe; game/citadel/cfg/deadworks_mem.jsonc"),
     "status_title": ("docs/STATUS.md", "This file is the only status list for Deadlock Classic"),
-    "status_body": ("docs/STATUS.md", "Addon VPK | built; Client install | run"),
-    "download_title": ("docs/STATUS.md", "Release | published | tool archive only"),
-    "download_body": ("release v0.1.0", "The archive carries the tool, the catalog schema and the documentation"),
-    "download_fine": ("docs/STATUS.md", "No four-lane map exists"),
+    "status_body_2": ("docs/STATUS.md", "CSDK13 staging and compile | run; Data migration | run"),
+    "status_body_3": ("docs/STATUS.md", "Four-lane payload | missing; Catalog content | missing"),
+    "status_body_4": ("docs/STATUS.md", "Debian bot host | not run"),
     "footer": ("docs/probes/2026-11-29-zipline-data-source.md", "scripts/heroes.vdata_c | 98,892; citadel_heroes_english.txt | 509,125"),
     "deadworks_title": ("dist/deadworks/deadworks-v0.6.6.zip", "game/bin/win64/deadworks.exe"),
-    "deadworks_body": ("docs/probes/2026-11-30-comeback-removal.md", "task-0424 launch of deadworks.exe -dedicated -insecure"),
-    "deadworks_detail": ("dist/deadworks/deadworks-v0.6.6.zip", "list of eleven files: deadworks.exe, four managed assemblies, an admin plugin, a memory config"),
-    "zipline_title": ("classic/data.py", "LIVE_ONLY_ABILITIES names the three zipline keys"),
-    "zipline_body": ("docs/probes/2026-11-29-zipline-merge.md", "test_zipline_abilities_keep_current_values covers the three keys"),
-    "zipline_detail": ("docs/probes/2026-11-29-zipline-merge.md", "the diff reaches 10,096 lines, so the install condition is not met"),
-    "zipline_note": ("docs/probes/2026-11-29-zipline-merge.md", "With sorted(selected) the same input produced one digest at seeds 0, 1 and 2"),
+    "deadworks_body": ("docs/probes/2026-12-09-pack-inventory.md", "10 files, 5,500,136-byte zip"),
+    "deadworks_body_2": ("docs/probes/2026-12-09-pack-inventory.md", "10 files; four managed assemblies; AdminPlugin.dll; deadworks_mem.jsonc"),
 }
-
-LABELS = ("short_name", "headline_a", "headline_b", "rail_label", "cta_tool", "cta_status",
-          "cta_release", "cta_source", "github", "license", "th_part", "th_state", "th_detail",
-          "faq_title", "nav_sandbox", "nav_build", "nav_status", "nav_faq")
-
 
 def pins() -> dict:
     return json.loads(PINS.read_text(encoding="utf-8"))
@@ -174,9 +174,7 @@ def compose(pin: dict, reading: dict) -> dict[str, str]:
         "lede": "Tool and data addon for the May 2024 sandbox on `csdk13`",
         "state_line": "Tool released, addon installed, map absent",
         "rail_label": "Sections",
-        "cta_tool": "Get the tool",
-        "cta_status": "Read the status",
-        "fine": "The tool archive holds no game files",
+        "cta_tool": "Tool archive",
         "lanes_heading": "The four-lane target",
         "lanes_body": "The four lanes come from an owner map payload",
         "lanes_caption": "The figure is the drawing the old page carried",
@@ -195,28 +193,39 @@ def compose(pin: dict, reading: dict) -> dict[str, str]:
         "numbers_body": "684 hero values and 1,872 level values were copied",
         "client_title": "Thin client",
         "client_body": "The addon installs into a stripped client",
-        "build_title": "The tool and the compiler",
-        "build_body": "It stages content and calls the resource compiler",
-        "status_title": "What exists today",
-        "status_body": "The tool is released and the data addon is installed",
-        "th_part": "Part",
+        "build_title": "Build and pack",
+        "build_body": "The `csdk13` tree compiles the addon.",
+        "build_body_2": "The Source 2 viewer packs it into the VPK.",
+        "build_name_title": "Pack",
+        "build_name_body": "`csdk13` (compiler build 6836).",
+        "build_file_title": "VPK file",
+        "build_file_body": "`deadlock_classic_dir.vpk` (4,956,335 bytes).",
+        "build_install_title": "Install path",
+        "build_install_body": "`game/citadel/addons/pak03_dir.vpk` in the client.",
+        "build_steps_title": "Build steps",
+        "pack_title": "What the VPK carries",
+        "pack_body": "Two VData scripts, one Valve text file, ten UI files.",
+        "deadworks_title": "Deadworks addon",
+        "deadworks_body": "A separate server host. It is not in the VPK.",
+        "deadworks_body_2": "It adds the host, assemblies, a plugin and a config.",
+        "deadworks_note": "Extract at the client root. Run `game/bin/win64/deadworks.exe -dedicated -insecure` from there.",
+        "status_title": "Status",
+        "status_body": "Each line names its ticket or record.",
+        "status_body_2": "The tool and data build are done.",
+        "status_body_3": "The map and catalog are not.",
+        "status_body_4": "The hosted bot run is not done.",
+        "th_part": "Item",
         "th_state": "State",
+        "th_ticket": "Ticket or record",
         "th_detail": "Detail",
-        "download_title": "Tool first, content when ready",
-        "download_body": "The tool archive carries the tool, schema and docs",
-        "download_fine": "No playable four-lane build is offered yet",
+        "th_path": "Path",
+        "th_bytes": "Bytes",
         "cta_release": "Latest release",
         "cta_source": "Source",
         "github": "GitHub",
         "faq_title": "Questions",
         "footer": "Unofficial fan project. The addon carries game data.",
-        "deadworks_title": "Deadworks host",
-        "deadworks_body": "The managed host runs the dedicated server under Proton",
-        "deadworks_detail": "Eleven files: the host, four assemblies, a plugin",
-        "zipline_title": "Zipline change, in the tree",
-        "zipline_body": "Three live zipline abilities keep their current numbers",
-        "zipline_detail": "Not installed: the file moved 10,096 lines",
-        "zipline_note": "Sorted keys, so one input gives one file",
+
         "license": "MIT licence",
         "nav_sandbox": "Sandbox",
         "nav_build": "Build",
@@ -260,7 +269,7 @@ class Surface(HTMLParser):
 
     def handle_starttag(self, tag, attrs):
         values = dict(attrs)
-        inert = "hidden" in values or values.get("aria-hidden") == "true"
+        inert = values.get("aria-hidden") == "true"
         self.stack.append({"tag": tag, "hidden": inert})
         if tag in SKIP_TAGS or self._blocked():
             return
@@ -483,14 +492,42 @@ def check_emoji(rule, copy, pin, markup, reading, version):
     return where
 
 
+def pin_texts(pin: dict, reading: dict) -> set[str]:
+    allowed: set[str] = set()
+
+    def add(value) -> None:
+        if isinstance(value, str) and value:
+            allowed.update(surface_texts(mark(value)))
+
+    for item in pin.get("checklist", []):
+        add(item)
+    for page_body in pin.get("pages", {}).values():
+        for value in page_body.values():
+            add(value)
+    for question, answer in pin.get("faq", []):
+        add(question)
+        for line in (answer if isinstance(answer, list) else [answer]):
+            add(line)
+    for name, state, _path, label, ticket in pin["rows"]:
+        add(name)
+        add(state)
+        add(label.format(tests=reading.get("tests", 0)))
+        add(ticket)
+    for path, size in pin.get("pack", []):
+        add(path)
+        add("{:,}".format(size))
+    for path, size in pin.get("deadworks", []):
+        add(path)
+        add("{:,}".format(size))
+    for line in pin.get("pack_total", []) + pin.get("deadworks_total", []):
+        add(line)
+    return allowed
+
+
 def check_attribution(rule, copy, pin, markup, reading, version):
     sentinel = {key: "\u0001" + key + "\u0002" for key in copy}
     probed = surface_texts(page(sentinel, pin, reading, version))
-    allowed = set(pin["checklist"])
-    for question, answer in pin["faq"]:
-        allowed.update([question, answer])
-    for name, state, _path, label in pin["rows"]:
-        allowed.update([name, state, label.format(tests=reading.get("tests", 0))])
+    allowed = pin_texts(pin, reading)
     where = []
     for text in probed:
         if "\u0001" in text or text in allowed:
@@ -538,6 +575,15 @@ def standards(copy: dict, pin: dict, markup: str, reading: dict, version: dict) 
             "state": "refused" if refused else "held", "rules": rows}
 
 
+def faq_entry(question: str, answer) -> str:
+    lines = answer if isinstance(answer, list) else [answer]
+    body = "\n".join(f"          <p>{mark(line)}</p>" for line in lines)
+    return f"""        <details>
+          <summary>{mark(question)}</summary>
+{body}
+        </details>"""
+
+
 def page(copy: dict[str, str], pin: dict, reading: dict, version: dict[str, str]) -> str:
     raw = dict(copy)
     copy = {key: mark(value) for key, value in copy.items()}
@@ -559,25 +605,24 @@ def page(copy: dict[str, str], pin: dict, reading: dict, version: dict[str, str]
         for name, path in MAP_PATHS.items())
     nodes = "\n".join(
         f"""          <circle class="node" cx="{x}" cy="{y}" r="6"/>""" for x, y in MAP_NODES)
-    notes = "\n".join(
-        f"""          <div class="fact">
-            <dt>{copy[f'{key}_title']}</dt>
-            <dd>{copy[f'{key}_body']}. <span class="mono">{copy[f'{key}_detail']}</span></dd>
-          </div>""" for key in ("deadworks", "zipline"))
     facts = "\n".join(
         f"""          <div class="fact">
             <dt>{copy[f'{key}_title']}</dt>
             <dd>{copy[f'{key}_body']}</dd>
           </div>""" for key in ("roster", "numbers", "client"))
+    pack_rows = "\n".join(
+        f"""            <tr><td><code>{path}</code></td><td>{size:,}</td></tr>"""
+        for path, size in pin["pack"])
+    deadworks_rows = "\n".join(
+        f"""            <tr><td><code>{path}</code></td><td>{size:,}</td></tr>"""
+        for path, size in pin["deadworks"])
+    pack_total = "\n".join(f"      <p class=\"fine\">{mark(line)}</p>" for line in pin["pack_total"])
+    deadworks_total = "\n".join(f"      <p class=\"fine\">{mark(line)}</p>" for line in pin["deadworks_total"])
     rows = "\n".join(
-        f"""            <tr><td>{name}</td><td data-state="{state}"{' class="attention"' if state in exceptional else ''}>{state}</td><td>{label.format(tests=count)}</td></tr>"""
-        for name, state, _, label in pin["rows"])
-    checklist = "\n".join(f"          <li>{item}</li>" for item in pin["checklist"])
-    faq = "\n".join(
-        f"""        <details>
-          <summary>{question}</summary>
-          <p>{answer}</p>
-        </details>""" for question, answer in pin["faq"])
+        f"""            <tr><td>{mark(name)}</td><td data-state="{state}"{' class="attention"' if state in exceptional else ''}>{state}</td><td>{mark(ticket)}</td><td>{mark(label.format(tests=count))}</td></tr>"""
+        for name, state, _path, label, ticket in pin["rows"])
+    checklist = "\n".join(f"          <li>{mark(item)}</li>" for item in pin["checklist"])
+    faq = "\n".join(faq_entry(question, answer) for question, answer in pin["faq"])
     return f"""<!doctype html>
 <html lang="en">
 <head>
@@ -682,6 +727,8 @@ def page(copy: dict[str, str], pin: dict, reading: dict, version: dict[str, str]
   h3 {{ margin: 0; font-size: 15px; color: var(--title); }}
   p {{ margin: 0 0 12px; }}
   .lede {{ max-width: 60ch; color: #cbb894; }}
+  .purpose {{ margin: 0 0 12px; color: var(--title); font-family: var(--mono); font-size: 12px; }}
+  .panel h3 {{ margin: 22px 0 8px; }}
   .fine {{ margin: 14px 0 0; font-family: var(--mono); font-size: 11px; color: var(--muted); }}
   /* The four lane elements: one row per lane, and its name is the button that moves the
      figure. The drawing below the list is the old page's own: six routes, five nodes and the
@@ -820,27 +867,64 @@ def page(copy: dict[str, str], pin: dict, reading: dict, version: dict[str, str]
 
     <section class="panel" id="build" data-panel="build" hidden>
       <h2>{copy['build_title']}</h2>
+      <p class="purpose">{mark(pin['pages']['build']['purpose'])}</p>
       <p>{copy['build_body']}</p>
+      <p>{copy['build_body_2']}</p>
+      <dl class="facts surface" data-contour="card">
+        <div class="fact">
+          <dt>{copy['build_name_title']}</dt>
+          <dd>{copy['build_name_body']}</dd>
+        </div>
+        <div class="fact">
+          <dt>{copy['build_file_title']}</dt>
+          <dd>{copy['build_file_body']}</dd>
+        </div>
+        <div class="fact">
+          <dt>{copy['build_install_title']}</dt>
+          <dd>{copy['build_install_body']}</dd>
+        </div>
+      </dl>
+      <h3>{copy['build_steps_title']}</h3>
       <ul class="checklist">
 {checklist}
       </ul>
       <div class="terminal surface" data-contour="card">
         <p class="terminal-bar mono">{copy['headline']}</p>
         <pre><span class="c">$</span> python -m classic.cli doctor
-<span class="dim">steam roots, app state, spoken build name</span>
-<span class="c">$</span> python -m classic.cli catalog check catalog/catalog.json
-<span class="dim">heroes, items, balance, lanes</span>
-<span class="c">$</span> python -m classic.cli payload check payload
-<span class="dim">size and digest for every file</span>
-<span class="c">$</span> python -m classic.cli stage --payload payload
+<span class="dim">steam roots, app state, build name</span>
+<span class="c">$</span> python -m classic.cli stage --payload payload --catalog catalog/catalog.json --csdk CSDK_ROOT
 <span class="dim">content/citadel_addons/deadlock_classic</span>
-<span class="c">$</span> python -m classic.cli compile
-<span class="dim">resourcecompiler, then game/citadel_addons</span></pre>
+<span class="c">$</span> python -m classic.cli compile --csdk CSDK_ROOT
+<span class="dim">resourcecompiler, then game/citadel_addons</span>
+<span class="c">$</span> python -m classic.cli package vpk --input CSDK_ROOT/game/citadel_addons/deadlock_classic --dest dist
+<span class="dim">Source2Viewer --vpk_create, then dist</span>
+<span class="c">$</span> python -m classic.cli install-vpk --vpk dist/deadlock_classic_dir.vpk --game CLIENT_ROOT --name pak03
+<span class="dim">game/citadel/addons/pak03_dir.vpk</span></pre>
       </div>
-      <dl class="facts surface" data-contour="card">
-{notes}
-      </dl>
-      <p class="fine">{copy['zipline_note']}</p>
+      <h3>{copy['pack_title']}</h3>
+      <p>{copy['pack_body']}</p>
+      <div class="table-wrap surface" data-contour="card">
+        <table>
+          <thead><tr><th>{copy['th_path']}</th><th>{copy['th_bytes']}</th></tr></thead>
+          <tbody>
+{pack_rows}
+          </tbody>
+        </table>
+      </div>
+{pack_total}
+      <h3>{copy['deadworks_title']}</h3>
+      <p>{copy['deadworks_body']}</p>
+      <p>{copy['deadworks_body_2']}</p>
+      <div class="table-wrap surface" data-contour="card">
+        <table>
+          <thead><tr><th>{copy['th_path']}</th><th>{copy['th_bytes']}</th></tr></thead>
+          <tbody>
+{deadworks_rows}
+          </tbody>
+        </table>
+      </div>
+{deadworks_total}
+      <p>{copy['deadworks_note']}</p>
       <div class="links">
         <a class="popit-button surface" data-contour="card" href="{pin['release']}"><span>{copy['cta_tool']}</span></a>
       </div>
@@ -848,10 +932,14 @@ def page(copy: dict[str, str], pin: dict, reading: dict, version: dict[str, str]
 
     <section class="panel" id="status" data-panel="status" hidden>
       <h2>{copy['status_title']}</h2>
+      <p class="purpose">{mark(pin['pages']['status']['purpose'])}</p>
       <p>{copy['status_body']}</p>
+      <p>{copy['status_body_2']}</p>
+      <p>{copy['status_body_3']}</p>
+      <p>{copy['status_body_4']}</p>
       <div class="table-wrap surface" data-contour="card">
         <table>
-          <thead><tr><th>{copy['th_part']}</th><th>{copy['th_state']}</th><th>{copy['th_detail']}</th></tr></thead>
+          <thead><tr><th>{copy['th_part']}</th><th>{copy['th_state']}</th><th>{copy['th_ticket']}</th><th>{copy['th_detail']}</th></tr></thead>
           <tbody>
 {rows}
           </tbody>
@@ -866,6 +954,7 @@ def page(copy: dict[str, str], pin: dict, reading: dict, version: dict[str, str]
 
     <section class="panel" id="faq" data-panel="faq" hidden>
       <h2>{copy['faq_title']}</h2>
+      <p class="purpose">{mark(pin['pages']['faq']['purpose'])}</p>
       <div class="faq">
 {faq}
       </div>

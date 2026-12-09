@@ -102,6 +102,8 @@
   h3 { margin: 0; font-size: 15px; color: var(--title); }
   p { margin: 0 0 12px; }
   .lede { max-width: 60ch; color: #cbb894; }
+  .purpose { margin: 0 0 12px; color: var(--title); font-family: var(--mono); font-size: 12px; }
+  .panel h3 { margin: 22px 0 8px; }
   .fine { margin: 14px 0 0; font-family: var(--mono); font-size: 11px; color: var(--muted); }
   /* The four lane elements: one row per lane, and its name is the button that moves the
      figure. The drawing below the list is the old page's own: six routes, five nodes and the
@@ -289,64 +291,130 @@
     </section>
 
     <section class="panel" id="build" data-panel="build" hidden>
-      <h2>The tool and the compiler</h2>
-      <p>It stages content and calls the resource compiler</p>
+      <h2>Build and pack</h2>
+      <p class="purpose">How the pack is built, what it holds, where it installs</p>
+      <p>The <code>csdk13</code> tree compiles the addon.</p>
+      <p>The Source 2 viewer packs it into the VPK.</p>
+      <dl class="facts surface" data-contour="card">
+        <div class="fact">
+          <dt>Pack</dt>
+          <dd><code>csdk13</code> (compiler build 6836).</dd>
+        </div>
+        <div class="fact">
+          <dt>VPK file</dt>
+          <dd><code>deadlock_classic_dir.vpk</code> (4,956,335 bytes).</dd>
+        </div>
+        <div class="fact">
+          <dt>Install path</dt>
+          <dd><code>game/citadel/addons/pak03_dir.vpk</code> in the client.</dd>
+        </div>
+      </dl>
+      <h3>Build steps</h3>
       <ul class="checklist">
-          <li>Steam lookup for app 1422450</li>
-          <li>A schema for heroes and items</li>
-          <li>Hash checked payloads with named refusals</li>
-          <li>Cee Ess Dee Kay thirteen staging and compile paths</li>
-          <li>No Primelock dependency</li>
-          <li>No bundled game files</li>
+          <li>Stage the payload into <code>content/citadel_addons/deadlock_classic</code> before compiling.</li>
+          <li>Compile with the <code>csdk13</code> resource compiler.</li>
+          <li>Pack the compiled tree with the Source 2 viewer.</li>
+          <li>Install the VPK as <code>pak03_dir.vpk</code> in the client.</li>
+          <li>Extract the deadworks zip under <code>game/</code> at the client root.</li>
       </ul>
       <div class="terminal surface" data-contour="card">
         <p class="terminal-bar mono">Deadlock Classic</p>
         <pre><span class="c">$</span> python -m classic.cli doctor
-<span class="dim">steam roots, app state, spoken build name</span>
-<span class="c">$</span> python -m classic.cli catalog check catalog/catalog.json
-<span class="dim">heroes, items, balance, lanes</span>
-<span class="c">$</span> python -m classic.cli payload check payload
-<span class="dim">size and digest for every file</span>
-<span class="c">$</span> python -m classic.cli stage --payload payload
+<span class="dim">steam roots, app state, build name</span>
+<span class="c">$</span> python -m classic.cli stage --payload payload --catalog catalog/catalog.json --csdk CSDK_ROOT
 <span class="dim">content/citadel_addons/deadlock_classic</span>
-<span class="c">$</span> python -m classic.cli compile
-<span class="dim">resourcecompiler, then game/citadel_addons</span></pre>
+<span class="c">$</span> python -m classic.cli compile --csdk CSDK_ROOT
+<span class="dim">resourcecompiler, then game/citadel_addons</span>
+<span class="c">$</span> python -m classic.cli package vpk --input CSDK_ROOT/game/citadel_addons/deadlock_classic --dest dist
+<span class="dim">Source2Viewer --vpk_create, then dist</span>
+<span class="c">$</span> python -m classic.cli install-vpk --vpk dist/deadlock_classic_dir.vpk --game CLIENT_ROOT --name pak03
+<span class="dim">game/citadel/addons/pak03_dir.vpk</span></pre>
       </div>
-      <dl class="facts surface" data-contour="card">
-          <div class="fact">
-            <dt>Deadworks host</dt>
-            <dd>The managed host runs the dedicated server under Proton. <span class="mono">Eleven files: the host, four assemblies, a plugin</span></dd>
-          </div>
-          <div class="fact">
-            <dt>Zipline change, in the tree</dt>
-            <dd>Three live zipline abilities keep their current numbers. <span class="mono">Not installed: the file moved 10,096 lines</span></dd>
-          </div>
-      </dl>
-      <p class="fine">Sorted keys, so one input gives one file</p>
+      <h3>What the VPK carries</h3>
+      <p>Two VData scripts, one Valve text file, ten UI files.</p>
+      <div class="table-wrap surface" data-contour="card">
+        <table>
+          <thead><tr><th>Path</th><th>Bytes</th></tr></thead>
+          <tbody>
+            <tr><td><code>scripts/abilities.vdata_c</code></td><td>450,658</td></tr>
+            <tr><td><code>scripts/heroes.vdata_c</code></td><td>98,892</td></tr>
+            <tr><td><code>resource/localization/citadel_heroes/citadel_heroes_english.txt</code></td><td>509,125</td></tr>
+            <tr><td><code>panorama/styles/classic_badge.vcss_c</code></td><td>1,577</td></tr>
+            <tr><td><code>panorama/styles/classic_tooltip.vcss_c</code></td><td>5,186</td></tr>
+            <tr><td><code>panorama/scripts/classic_badge.vjs_c</code></td><td>942</td></tr>
+            <tr><td><code>panorama/scripts/classic_diff.vjs_c</code></td><td>3,842,181</td></tr>
+            <tr><td><code>panorama/scripts/classic_tooltip.vjs_c</code></td><td>31,637</td></tr>
+            <tr><td><code>panorama/layout/ability_upgrades_panel.vxml_c</code></td><td>2,633</td></tr>
+            <tr><td><code>panorama/layout/citadel_ability_details_panel.vxml_c</code></td><td>3,643</td></tr>
+            <tr><td><code>panorama/layout/classic_badge.vxml_c</code></td><td>1,335</td></tr>
+            <tr><td><code>panorama/layout/tooltips/citadel_tooltip_ability_upgrade_button.vxml_c</code></td><td>2,096</td></tr>
+            <tr><td><code>panorama/layout/tooltips/citadel_tooltip_mod_details.vxml_c</code></td><td>5,550</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <p class="fine">13 files. 4,955,455 bytes.</p>
+      <h3>Deadworks addon</h3>
+      <p>A separate server host. It is not in the VPK.</p>
+      <p>It adds the host, assemblies, a plugin and a config.</p>
+      <div class="table-wrap surface" data-contour="card">
+        <table>
+          <thead><tr><th>Path</th><th>Bytes</th></tr></thead>
+          <tbody>
+            <tr><td><code>game/bin/win64/deadworks.exe</code></td><td>2,793,984</td></tr>
+            <tr><td><code>game/bin/win64/managed/DeadworksManaged.dll</code></td><td>317,440</td></tr>
+            <tr><td><code>game/bin/win64/managed/DeadworksManaged.Api.dll</code></td><td>3,685,376</td></tr>
+            <tr><td><code>game/bin/win64/managed/DeadworksManaged.Game.dll</code></td><td>8,543,744</td></tr>
+            <tr><td><code>game/bin/win64/managed/Google.Protobuf.dll</code></td><td>485,472</td></tr>
+            <tr><td><code>game/bin/win64/managed/DeadworksManaged.Api.xml</code></td><td>1,731,490</td></tr>
+            <tr><td><code>game/bin/win64/managed/DeadworksManaged.Game.xml</code></td><td>8,689,797</td></tr>
+            <tr><td><code>game/bin/win64/managed/DeadworksManaged.runtimeconfig.json</code></td><td>377</td></tr>
+            <tr><td><code>game/bin/win64/managed/builtin/AdminPlugin.dll</code></td><td>32,256</td></tr>
+            <tr><td><code>game/citadel/cfg/deadworks_mem.jsonc</code></td><td>21,604</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <p class="fine">10 files. 26,301,540 bytes unpacked.</p>
+      <p class="fine">The zip is 5,500,136 bytes.</p>
+      <p>Extract at the client root. Run <code>game/bin/win64/deadworks.exe -dedicated -insecure</code> from there.</p>
       <div class="links">
-        <a class="popit-button surface" data-contour="card" href="https://github.com/alacripose/deadlock-classic/releases/latest"><span>Get the tool</span></a>
+        <a class="popit-button surface" data-contour="card" href="https://github.com/alacripose/deadlock-classic/releases/latest"><span>Tool archive</span></a>
       </div>
     </section>
 
     <section class="panel" id="status" data-panel="status" hidden>
-      <h2>What exists today</h2>
-      <p>The tool is released and the data addon is installed</p>
+      <h2>Status</h2>
+      <p class="purpose">What is done, what is not, and the record for each line</p>
+      <p>Each line names its ticket or record.</p>
+      <p>The tool and data build are done.</p>
+      <p>The map and catalog are not.</p>
+      <p>The hosted bot run is not done.</p>
       <div class="table-wrap surface" data-contour="card">
         <table>
-          <thead><tr><th>Part</th><th>State</th><th>Detail</th></tr></thead>
+          <thead><tr><th>Item</th><th>State</th><th>Ticket or record</th><th>Detail</th></tr></thead>
           <tbody>
-            <tr><td>Tool and interface</td><td data-state="built">built</td><td>command line and desktop window</td></tr>
-            <tr><td>Steam lookup</td><td data-state="built">built</td><td>reads the installed app manifest</td></tr>
-            <tr><td>Catalog checks</td><td data-state="built">built</td><td>no May 2024 data present</td></tr>
-            <tr><td>Payload checks</td><td data-state="built">built</td><td>no four-lane payload present</td></tr>
-            <tr><td>Cee Ess Dee Kay thirteen compile</td><td data-state="run">run</td><td>two VData sources compiled</td></tr>
-            <tr><td>Addon VPK</td><td data-state="built">built</td><td>the current compiled addon</td></tr>
-            <tr><td>Client install</td><td data-state="run">run</td><td>engine managed file name</td></tr>
-            <tr><td>Addon runtime</td><td data-state="partial" class="attention">partial</td><td>the window opens, no match played</td></tr>
-            <tr><td>Release workflow</td><td data-state="published">published</td><td>tool archive, version zero point one</td></tr>
-            <tr><td>Civilian bots</td><td data-state="built">built</td><td>the Debian host has not run yet</td></tr>
-            <tr><td>Comeback removal</td><td data-state="applied">applied</td><td>no played match yet</td></tr>
-            <tr><td>Landing page</td><td data-state="built">built</td><td>generated from these records</td></tr>
+            <tr><td>Landing page writer</td><td data-state="done">done</td><td>Landing page ticket</td><td>Renders these pages from the pins</td></tr>
+            <tr><td>Tool and command line</td><td data-state="done">done</td><td>README.md</td><td>Command line built</td></tr>
+            <tr><td>Desktop window</td><td data-state="partial" class="attention">partial</td><td>STATUS.md</td><td>Built, not opened on Windows</td></tr>
+            <tr><td>Steam lookup</td><td data-state="done">done</td><td>STATUS.md</td><td>Reads the installed app manifest</td></tr>
+            <tr><td>Catalog checks</td><td data-state="done">done</td><td>STATUS.md</td><td>No May 2024 catalog present</td></tr>
+            <tr><td>Catalog content</td><td data-state="missing" class="attention">missing</td><td>STATUS.md</td><td>Owner extraction required</td></tr>
+            <tr><td>Payload checks</td><td data-state="done">done</td><td>PAYLOAD.md</td><td>Manifest, byte count and hash</td></tr>
+            <tr><td>Four-lane payload</td><td data-state="missing" class="attention">missing</td><td>PAYLOAD.md</td><td>No map source or lane data</td></tr>
+            <tr><td>Data migration</td><td data-state="done">done</td><td>DATA.md</td><td>36 heroes, 437 abilities, no item costs</td></tr>
+            <tr><td><code>csdk13</code> staging and compile</td><td data-state="done">done</td><td><code>CSDK13.md</code></td><td>Build 6836 compiled two VData sources</td></tr>
+            <tr><td>Addon VPK</td><td data-state="done">done</td><td>STATUS.md</td><td>13 files, 4,956,335 bytes</td></tr>
+            <tr><td>Client install</td><td data-state="done">done</td><td><code>CSDK13.md</code></td><td><code>pak03_dir.vpk</code> in the addons folder</td></tr>
+            <tr><td>Addon runtime</td><td data-state="partial" class="attention">partial</td><td>STATUS.md</td><td>Window responsive, no fresh data log</td></tr>
+            <tr><td>Gameplay witness</td><td data-state="missing" class="attention">missing</td><td>STATUS.md</td><td>No match played</td></tr>
+            <tr><td>Public tool release</td><td data-state="done">done</td><td>README.md</td><td>Tool archive only</td></tr>
+            <tr><td>Public addon VPK release</td><td data-state="missing" class="attention">missing</td><td>STATUS.md</td><td>Local build, not published</td></tr>
+            <tr><td>Civilian bot contract</td><td data-state="done">done</td><td>TICKET-0002</td><td>Acceptance items one to five and seven to ten</td></tr>
+            <tr><td>Bot host intake</td><td data-state="missing" class="attention">missing</td><td>TICKET-0002</td><td>Assignment path only, no host server</td></tr>
+            <tr><td>Debian bot host run</td><td data-state="missing" class="attention">missing</td><td>TICKET-0002</td><td>Not run</td></tr>
+            <tr><td>Tunnel matchmaking</td><td data-state="missing" class="attention">missing</td><td>TICKET-0002</td><td>Not run</td></tr>
+            <tr><td>Played civilian match</td><td data-state="missing" class="attention">missing</td><td>TICKET-0002</td><td>Not run</td></tr>
+            <tr><td>Comeback removal</td><td data-state="partial" class="attention">partial</td><td>DECISIONS.md</td><td>Eleven on Windows, nine on Debian</td></tr>
+            <tr><td>Landing page publication</td><td data-state="partial" class="attention">partial</td><td>Landing page ticket</td><td>These pages rebuilt, public page old</td></tr>
           </tbody>
         </table>
       </div>
@@ -359,30 +427,52 @@
 
     <section class="panel" id="faq" data-panel="faq" hidden>
       <h2>Questions</h2>
+      <p class="purpose">Game version, requirements, changes and file locations</p>
       <div class="faq">
         <details>
-          <summary>Does Deadlock Classic ship game files?</summary>
-          <p>No game files ship, and Steam installs are read locally</p>
+          <summary>Which game version does it target?</summary>
+          <p>The May 2024 sandbox on the current client.</p>
+          <p>Steam app 1422450. Compiler tree <code>csdk13</code> build 6836.</p>
         </details>
         <details>
-          <summary>Is Primelock required?</summary>
-          <p>The tool has no third-party pack dependency</p>
+          <summary>What does it need installed?</summary>
+          <p>Windows 10 or 11. Steam with a Deadlock licence.</p>
+          <p>Python 3.11 or newer. The reduced <code>csdk13</code> tree.</p>
+          <p>A stripped client and the May 2024 <code>pak01_dir.vpk</code> reference.</p>
+          <p>The <code>keyvalues3</code> package. A four-lane payload is missing.</p>
         </details>
         <details>
-          <summary>Which client does it target?</summary>
-          <p>The stripped client, addon at game slash citadel addons</p>
+          <summary>What does the addon change?</summary>
+          <p>36 heroes and 437 abilities get May 2024 values.</p>
+          <p>684 stats and 1,872 level values are copied.</p>
+          <p>24 heroes are enabled. 43 are disabled.</p>
+          <p>Item costs stay current.</p>
+          <p>Three zipline abilities stay current.</p>
         </details>
         <details>
-          <summary>Can the four-lane build be played now?</summary>
-          <p>The map payload and the May 2024 catalog are not present</p>
+          <summary>Where do the files go?</summary>
+          <p>The VPK goes to <code>game/citadel/addons/pak03_dir.vpk</code> in the client.</p>
+          <p>The compiled addon goes to <code>game/citadel_addons/deadlock_classic</code> in the client.</p>
+          <p>The source content goes to <code>content/citadel_addons/deadlock_classic</code> in the client.</p>
+          <p>Deadworks goes under <code>game/</code> at the client root.</p>
+          <p><code>deadworks.exe</code> sits in the <code>game/bin/win64</code> folder.</p>
         </details>
         <details>
-          <summary>Why May 2024?</summary>
-          <p>The owner chose that build, later work is out of scope</p>
+          <summary>Does the addon carry Valve files?</summary>
+          <p>The public release carries the tool only.</p>
+          <p>The addon VPK is a local build.</p>
+          <p>It carries one 509,125-byte Valve text file.</p>
+          <p>It also carries two VData and ten UI files.</p>
+        </details>
+        <details>
+          <summary>Can the four-lane build be played?</summary>
+          <p>No. The map payload and catalog are missing.</p>
+          <p>The addon window opens. No match was played.</p>
         </details>
         <details>
           <summary>Is this affiliated with Valve?</summary>
-          <p>Deadlock is a Valve trademark and this is unofficial</p>
+          <p>No. Deadlock is a Valve trademark.</p>
+          <p>This is an unofficial fan project.</p>
         </details>
       </div>
     </section>

@@ -30,8 +30,8 @@ jobs:
         # same way ci does. A copy is never committed: the gate has one source and no drift.
         run: |
           mkdir -p tools/cua_devkit
-          curl -fsSL -o tools/cua_devkit/family_prose_gate.py https://raw.githubusercontent.com/alacripose/prose-fundamentals/ed4e218299e0d57798ec6f57e648c7380c59aebd/tools/family_prose_gate.py
-          echo "3dbec6d4773de3158b3741af1411f96ab86da48464ca8a781a8b383b71c33c0e  tools/cua_devkit/family_prose_gate.py" | sha256sum -c -
+          curl -fsSL -o tools/cua_devkit/family_prose_gate.py https://raw.githubusercontent.com/alacripose/prose-fundamentals/1d29692c3fff474da799a5f88d4655970e4f8bf4/tools/family_prose_gate.py
+          echo "2247ed9ba8d4f5c20875eaf33319cb940e6d56e6c35d6ac99eaf109434472b1d  tools/cua_devkit/family_prose_gate.py" | sha256sum -c -
       - name: landing page
         run: python tools/landing.py --check
       - uses: actions/configure-pages@v5

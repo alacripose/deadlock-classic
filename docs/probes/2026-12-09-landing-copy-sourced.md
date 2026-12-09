@@ -60,8 +60,8 @@ declaration line inside a block is not a selector. The rule text is unchanged.
 
 ## 5. Deadworks and the change in the tree
 
-`dist/deadworks/deadworks-v0.6.6.zip` holds eleven files: `deadworks.exe`,
-four managed assemblies, `builtin/AdminPlugin.dll` and `citadel/cfg/deadworks_mem.jsonc`.
+`dist/deadworks/deadworks-v0.6.6.zip` holds ten files: `deadworks.exe`,
+four managed assemblies, two XML documents, one runtime configuration, `builtin/AdminPlugin.dll` and `citadel/cfg/deadworks_mem.jsonc`.
 `docs/probes/2026-11-30-comeback-removal.md` records it as the dedicated server host,
 launched as `deadworks.exe -dedicated -insecure` under Proton.
 

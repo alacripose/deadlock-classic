@@ -85,7 +85,7 @@ The owner ruled on 2026-12-09 that the lanes run as `074b83c` drew them.
 
 ## Deadworks, from the addon archive
 
-`dist/deadworks/deadworks-v0.6.6.zip`, 5,500,136 bytes, holds eleven files. The page names the two that
+`dist/deadworks/deadworks-v0.6.6.zip`, 5,500,136 bytes, holds ten files. The page names the two that
 matter to a reader: `deadworks.exe` (2,793,984 bytes) and `citadel/cfg/deadworks_mem.jsonc`
 (21,604 bytes). The bundled-files line does not mix the tool archive with the addon archive; each entry
 carries its own size.
