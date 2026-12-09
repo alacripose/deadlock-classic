@@ -36,6 +36,10 @@ jobs:
         # job fetches that revision and proves the digest it recorded. A failed fetch, or a
         # file whose bytes differ, stops the job here; the register then refuses rather than
         # skipping. The file is fetched, never committed, so no copy can drift.
+        #
+        # bash on both systems: a windows runner defaults to pwsh, which has no mkdir -p,
+        # no curl flags of this shape and no sha256sum, so the windows job refused the pin.
+        shell: bash
         run: |
           mkdir -p tools/cua_devkit
           curl -fsSL -o tools/cua_devkit/family_prose_gate.py https://raw.githubusercontent.com/alacripose/prose-fundamentals/ed4e218299e0d57798ec6f57e648c7380c59aebd/tools/family_prose_gate.py
