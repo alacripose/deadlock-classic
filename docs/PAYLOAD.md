@@ -61,12 +61,22 @@ This repository does not invent it and does not ship a substitute.
 
 ## Current preview
 
-The present payload holds three original Panorama sources and one original English localization file.
+The present payload holds five original Panorama sources and one original English localization file.
 The localization file uses the mod's own tokens. It does not copy Valve text.
 The map and item-cost content remain absent.
 Hero and ability VData are a separate local data build.
 The local data VPK carries the compiled scripts and the 215-byte custom localization resource.
+The VPK holds 13 entries. Five come from the payload sources. One is a Valve text file. Seven come from the local data build.
 It is installed as a local test, not a release.
+
+## What a clone can build
+
+A clone builds the addon package, not the VPK.
+The VPK needs a Valve text file and a local data build, so only its digest is recorded.
+
+`payload check` is the reproduction step. It reads `manifest.json` and compares the byte count and SHA-256 of every file it names.
+`payload verify` adds the part a clone can fail. Every named file must be tracked by git. The pack inventory must add up.
+The VPK is a record, not a build product of this repository. Its digest is written down and checked when the file is present.
 
 ## Missing piece
 

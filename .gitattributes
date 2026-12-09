@@ -1,3 +1,10 @@
 * text=auto
 *.sh text eol=lf
 *.bat text eol=crlf
+
+# **The payload is bytes, not lines.** The manifest records a byte count and a SHA-256 for
+# every source, and the packer copies those bytes into the VPK. With `* text=auto` above,
+# git stored `classic_tooltip.js` as 31,702 bytes with LF while the manifest records 32,521
+# with CRLF, so a Linux clone checked out different bytes and `payload check` refused it.
+# These paths are content, so git keeps and delivers the exact bytes it was given.
+payload/** -text

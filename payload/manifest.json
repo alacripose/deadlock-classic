@@ -1,0 +1,119 @@
+{
+  "schema": "deadlock-classic.payload/1",
+  "addon": "deadlock_classic",
+  "version": "0.1.0",
+  "notes": "Original Panorama addon sources and the addon localization. The packed VPK holds 13 entries. Five of these six sources compile to five Panorama entries. The addon localization source is not in this VPK. The VPK also holds five more Panorama entries, two VData files from the local data build, and one 509,125-byte Valve text file from the May 2024 reference. The VPK is a local data build, not a package from these six files alone.",
+  "files": [
+    {
+      "path": "panorama/layout/classic_badge.xml",
+      "bytes": 209,
+      "sha256": "07206e438d505ced231cc946226713fa75783a8a745e2c677ba8149917282704",
+      "redistributable": true
+    },
+    {
+      "path": "panorama/scripts/classic_badge.js",
+      "bytes": 94,
+      "sha256": "966fe42eee9b6bd3dfbd4a2034b0cf3207bbd511ba1211496df4483531bbc17d",
+      "redistributable": true
+    },
+    {
+      "path": "panorama/scripts/classic_tooltip.js",
+      "bytes": 32521,
+      "sha256": "98bcf35ab3ce21ee7d1fab70632311ddc8ae026faedbe6d80982bbdcff059774",
+      "redistributable": true
+    },
+    {
+      "path": "panorama/styles/classic_badge.css",
+      "bytes": 289,
+      "sha256": "1a2d42f24dc0dfe0155203445e3cb8a47bf276a1bf484e971bea4b883c90dedc",
+      "redistributable": true
+    },
+    {
+      "path": "panorama/styles/classic_tooltip.css",
+      "bytes": 2337,
+      "sha256": "4a50016062af0430cb49729f1f3cb299dc7e45b87af7b643b0bbc1ec6d4ebeba",
+      "redistributable": true
+    },
+    {
+      "path": "resource/localization/deadlock_classic_english.txt",
+      "bytes": 1661,
+      "sha256": "991a8e33822160cb89cf6047b7de31d62f958aeaa7f95c60cd7888d1b18b9cd4",
+      "redistributable": true
+    }
+  ],
+  "vpk": {
+    "file": "deadlock_classic_dir.vpk",
+    "bytes": 4956335,
+    "sha256": "7d020c2c8837e07be2a09c09774e3aa3c4d27e847defc0d425c701c48c3c44ea",
+    "entry_count": 13,
+    "entry_bytes": 4955455,
+    "inventory": "docs/probes/2026-12-09-pack-inventory.md",
+    "entries": [
+      {
+        "path": "scripts/abilities.vdata_c",
+        "bytes": 450658,
+        "origin": "local data build"
+      },
+      {
+        "path": "scripts/heroes.vdata_c",
+        "bytes": 98892,
+        "origin": "local data build"
+      },
+      {
+        "path": "resource/localization/citadel_heroes/citadel_heroes_english.txt",
+        "bytes": 509125,
+        "origin": "May 2024 reference"
+      },
+      {
+        "path": "panorama/styles/classic_badge.vcss_c",
+        "bytes": 1577,
+        "origin": "payload source"
+      },
+      {
+        "path": "panorama/styles/classic_tooltip.vcss_c",
+        "bytes": 5186,
+        "origin": "payload source"
+      },
+      {
+        "path": "panorama/scripts/classic_badge.vjs_c",
+        "bytes": 942,
+        "origin": "payload source"
+      },
+      {
+        "path": "panorama/scripts/classic_diff.vjs_c",
+        "bytes": 3842181,
+        "origin": "local data build"
+      },
+      {
+        "path": "panorama/scripts/classic_tooltip.vjs_c",
+        "bytes": 31637,
+        "origin": "payload source"
+      },
+      {
+        "path": "panorama/layout/ability_upgrades_panel.vxml_c",
+        "bytes": 2633,
+        "origin": "local data build"
+      },
+      {
+        "path": "panorama/layout/citadel_ability_details_panel.vxml_c",
+        "bytes": 3643,
+        "origin": "local data build"
+      },
+      {
+        "path": "panorama/layout/classic_badge.vxml_c",
+        "bytes": 1335,
+        "origin": "payload source"
+      },
+      {
+        "path": "panorama/layout/tooltips/citadel_tooltip_ability_upgrade_button.vxml_c",
+        "bytes": 2096,
+        "origin": "local data build"
+      },
+      {
+        "path": "panorama/layout/tooltips/citadel_tooltip_mod_details.vxml_c",
+        "bytes": 5550,
+        "origin": "local data build"
+      }
+    ]
+  }
+}

@@ -1,7 +1,7 @@
 {
   "schema": "deadlock-classic.landing-copy/1",
   "reading": {
-    "tests": 176,
+    "tests": 181,
     "host": "cua-driver",
     "virt": "none",
     "axis": "200",
@@ -10,12 +10,12 @@
     "tls": "True",
     "task": "task-1401"
   },
-  "prose": "9cc075b0d4438bd431ffd2a2eccf671e4eadf8128812b1d230b26f6312ff221b",
+  "prose": "e7b26ee9669ad0a7c8e07f44ed109a30d32017e65b5a0ba423d55efb4d9006fb",
   "gate": {
     "schema": "popit.cua-devkit-prose/1",
-    "visible": 282,
+    "visible": 284,
     "problems": [],
-    "seal": "86cf36c94e1ad41ff079d9c02200a28ec5c6f9fe9da604f0f85d062749eb75aa",
+    "seal": "6ff3332c7afff2457b329f901b56780ba97bb02dd40ed578e0d960b0ee0d0fa6",
     "state": "held",
     "sweep": {
       "digest": "blake3:f7d9536b42c4",
@@ -25,8 +25,8 @@
       "state": "held"
     },
     "surface": {
-      "strings": 217,
-      "sha256": "1b6c0ac5f08302a9107442b6b5bb3d4041214681c1d93aca037d32b8b4d72729"
+      "strings": 218,
+      "sha256": "f90fde858730d7b499fb2679c2725780e3df38933aabcaf6e6268b1361acb5e9"
     },
     "standards": {
       "schema": "deadlock-classic.landing-standards/1",
@@ -43,7 +43,7 @@
           "where": [
             {
               "file": "site/index.html",
-              "lines": "1-502",
+              "lines": "1-503",
               "constraint": {
                 "check": "eyebrow",
                 "subject": "class=\"eyebrow\"",
@@ -55,7 +55,7 @@
           "scan": [
             {
               "file": "site/index.html",
-              "lines": "1-502",
+              "lines": "1-503",
               "constraint": {
                 "check": "eyebrow",
                 "subject": "class=\"eyebrow\"",
@@ -64,7 +64,7 @@
               "matches": 0
             }
           ],
-          "detail": "0 match(es) against site/index.html:1-502; constraint {\"check\": \"eyebrow\", \"max\": 0, \"subject\": \"class=\\\"eyebrow\\\"\"}"
+          "detail": "0 match(es) against site/index.html:1-503; constraint {\"check\": \"eyebrow\", \"max\": 0, \"subject\": \"class=\\\"eyebrow\\\"\"}"
         },
         {
           "id": "S2-no-index-furniture",
@@ -74,7 +74,7 @@
           "where": [
             {
               "file": "site/index.html",
-              "lines": "1-502",
+              "lines": "1-503",
               "constraint": {
                 "check": "series",
                 "subject": "class=\"card-index\"",
@@ -86,7 +86,7 @@
           "scan": [
             {
               "file": "site/index.html",
-              "lines": "1-502",
+              "lines": "1-503",
               "constraint": {
                 "check": "series",
                 "subject": "class=\"card-index\"",
@@ -95,7 +95,7 @@
               "matches": 0
             }
           ],
-          "detail": "0 match(es) against site/index.html:1-502; constraint {\"check\": \"series\", \"max\": 0, \"subject\": \"class=\\\"card-index\\\"\"}"
+          "detail": "0 match(es) against site/index.html:1-503; constraint {\"check\": \"series\", \"max\": 0, \"subject\": \"class=\\\"card-index\\\"\"}"
         },
         {
           "id": "S3-no-context-leak",
@@ -131,7 +131,7 @@
             },
             {
               "file": "site/index.html",
-              "lines": "1-502",
+              "lines": "1-503",
               "constraint": {
                 "check": "words",
                 "subject": "the copy values and the page surface text",
@@ -185,7 +185,7 @@
             },
             {
               "file": "site/index.html",
-              "lines": "1-502",
+              "lines": "1-503",
               "constraint": {
                 "check": "words",
                 "subject": "the copy values and the page surface text",
@@ -210,7 +210,7 @@
               "matches": 0
             }
           ],
-          "detail": "0 match(es) against site/landing-copy.json:1-1396, site/index.html:1-502; constraint {\"check\": \"words\", \"subject\": \"the copy values and the page surface text\", \"words\": [\"axis\", \"blake3\", \"cua\", \"devkit\", \"digest\", \"family\", \"heartbeat\", \"ledger\", \"pinned\", \"prose\", \"receipt\", \"sweep\", \"telemetry\", \"tls\", \"unit test\"]}"
+          "detail": "0 match(es) against site/landing-copy.json:1-1396, site/index.html:1-503; constraint {\"check\": \"words\", \"subject\": \"the copy values and the page surface text\", \"words\": [\"axis\", \"blake3\", \"cua\", \"devkit\", \"digest\", \"family\", \"heartbeat\", \"ledger\", \"pinned\", \"prose\", \"receipt\", \"sweep\", \"telemetry\", \"tls\", \"unit test\"]}"
         },
         {
           "id": "S4-badge-only-for-exception",
@@ -220,7 +220,7 @@
           "where": [
             {
               "file": "site/index.html",
-              "lines": "1-502",
+              "lines": "1-503",
               "constraint": {
                 "check": "badge",
                 "subject": "class markers on visible elements",
@@ -237,7 +237,7 @@
           "scan": [
             {
               "file": "site/index.html",
-              "lines": "1-502",
+              "lines": "1-503",
               "constraint": {
                 "check": "badge",
                 "subject": "class markers on visible elements",
@@ -251,7 +251,7 @@
               "matches": 0
             }
           ],
-          "detail": "0 match(es) against site/index.html:1-502; constraint {\"check\": \"badge\", \"markers\": [\"pill\", \"badge\", \"attention\", \"dot\"], \"subject\": \"class markers on visible elements\"}"
+          "detail": "0 match(es) against site/index.html:1-503; constraint {\"check\": \"badge\", \"markers\": [\"pill\", \"badge\", \"attention\", \"dot\"], \"subject\": \"class markers on visible elements\"}"
         },
         {
           "id": "S5-no-unmotivated-motion",
@@ -261,7 +261,7 @@
           "where": [
             {
               "file": "site/index.html",
-              "lines": "1-502",
+              "lines": "1-503",
               "constraint": {
                 "check": "motion",
                 "subject": "hover, transition, animation and keyframe lines",
@@ -280,7 +280,7 @@
           "scan": [
             {
               "file": "site/index.html",
-              "lines": "1-502",
+              "lines": "1-503",
               "constraint": {
                 "check": "motion",
                 "subject": "hover, transition, animation and keyframe lines",
@@ -296,7 +296,7 @@
               "matches": 0
             }
           ],
-          "detail": "0 match(es) against site/index.html:1-502; constraint {\"check\": \"motion\", \"interactive\": [\"a\", \"button\", \"summary\", \"input\", \"select\", \"textarea\"], \"subject\": \"hover, transition, animation and keyframe lines\"}"
+          "detail": "0 match(es) against site/index.html:1-503; constraint {\"check\": \"motion\", \"interactive\": [\"a\", \"button\", \"summary\", \"input\", \"select\", \"textarea\"], \"subject\": \"hover, transition, animation and keyframe lines\"}"
         },
         {
           "id": "S6-flat-ground",
@@ -306,7 +306,7 @@
           "where": [
             {
               "file": "site/index.html",
-              "lines": "1-502",
+              "lines": "1-503",
               "constraint": {
                 "check": "ground",
                 "subject": "the page for banned ground markers",
@@ -323,7 +323,7 @@
           "scan": [
             {
               "file": "site/index.html",
-              "lines": "1-502",
+              "lines": "1-503",
               "constraint": {
                 "check": "ground",
                 "subject": "the page for banned ground markers",
@@ -337,7 +337,7 @@
               "matches": 0
             }
           ],
-          "detail": "0 match(es) against site/index.html:1-502; constraint {\"banned\": [\"radial-gradient\", \"#6366f1\", \"#8b5cf6\", \"aurora\"], \"check\": \"ground\", \"subject\": \"the page for banned ground markers\"}"
+          "detail": "0 match(es) against site/index.html:1-503; constraint {\"banned\": [\"radial-gradient\", \"#6366f1\", \"#8b5cf6\", \"aurora\"], \"check\": \"ground\", \"subject\": \"the page for banned ground markers\"}"
         },
         {
           "id": "S7-no-emoji",
@@ -356,7 +356,7 @@
             },
             {
               "file": "site/index.html",
-              "lines": "1-502",
+              "lines": "1-503",
               "constraint": {
                 "check": "emoji",
                 "subject": "unicode emoji ranges in copy and surface text"
@@ -376,7 +376,7 @@
             },
             {
               "file": "site/index.html",
-              "lines": "1-502",
+              "lines": "1-503",
               "constraint": {
                 "check": "emoji",
                 "subject": "unicode emoji ranges in copy and surface text"
@@ -384,7 +384,7 @@
               "matches": 0
             }
           ],
-          "detail": "0 match(es) against site/landing-copy.json:1-1396, site/index.html:1-502; constraint {\"check\": \"emoji\", \"subject\": \"unicode emoji ranges in copy and surface text\"}"
+          "detail": "0 match(es) against site/landing-copy.json:1-1396, site/index.html:1-503; constraint {\"check\": \"emoji\", \"subject\": \"unicode emoji ranges in copy and surface text\"}"
         },
         {
           "id": "S8-every-string-attributed",
@@ -394,7 +394,7 @@
           "where": [
             {
               "file": "site/index.html",
-              "lines": "1-502",
+              "lines": "1-503",
               "constraint": {
                 "check": "attribution",
                 "subject": "pin checklist, faq and status rows against the page surface"
@@ -405,7 +405,7 @@
           "scan": [
             {
               "file": "site/index.html",
-              "lines": "1-502",
+              "lines": "1-503",
               "constraint": {
                 "check": "attribution",
                 "subject": "pin checklist, faq and status rows against the page surface"
@@ -413,7 +413,7 @@
               "matches": 0
             }
           ],
-          "detail": "0 match(es) against site/index.html:1-502; constraint {\"check\": \"attribution\", \"subject\": \"pin checklist, faq and status rows against the page surface\"}"
+          "detail": "0 match(es) against site/index.html:1-503; constraint {\"check\": \"attribution\", \"subject\": \"pin checklist, faq and status rows against the page surface\"}"
         },
         {
           "id": "S9-sweep-is-a-value",
@@ -423,7 +423,7 @@
           "where": [
             {
               "file": "site/index.html",
-              "lines": "1-502",
+              "lines": "1-503",
               "constraint": {
                 "check": "sweep",
                 "subject": "data-sweep-digest and data-sweep-row on the status surface"
@@ -434,7 +434,7 @@
           "scan": [
             {
               "file": "site/index.html",
-              "lines": "1-502",
+              "lines": "1-503",
               "constraint": {
                 "check": "sweep",
                 "subject": "data-sweep-digest and data-sweep-row on the status surface"
@@ -442,7 +442,7 @@
               "matches": 0
             }
           ],
-          "detail": "2 token(s) present against site/index.html:1-502; constraint {\"check\": \"sweep\", \"subject\": \"data-sweep-digest and data-sweep-row on the status surface\"}"
+          "detail": "2 token(s) present against site/index.html:1-503; constraint {\"check\": \"sweep\", \"subject\": \"data-sweep-digest and data-sweep-row on the status surface\"}"
         },
         {
           "id": "S10-plain-copy",
@@ -474,7 +474,7 @@
             },
             {
               "file": "site/index.html",
-              "lines": "1-502",
+              "lines": "1-503",
               "constraint": {
                 "check": "marketing",
                 "subject": "the copy values and the page surface text",
@@ -520,7 +520,7 @@
             },
             {
               "file": "site/index.html",
-              "lines": "1-502",
+              "lines": "1-503",
               "constraint": {
                 "check": "marketing",
                 "subject": "the copy values and the page surface text",
@@ -541,7 +541,7 @@
               "matches": 0
             }
           ],
-          "detail": "0 match(es) against site/landing-copy.json:1-1396, site/index.html:1-502; constraint {\"check\": \"marketing\", \"subject\": \"the copy values and the page surface text\", \"words\": [\"cutting-edge\", \"elevate\", \"empower\", \"intuitive\", \"next-generation\", \"seamless\", \"streamline\", \"supercharge\", \"transform\", \"unleash\", \"unlock\"]}"
+          "detail": "0 match(es) against site/landing-copy.json:1-1396, site/index.html:1-503; constraint {\"check\": \"marketing\", \"subject\": \"the copy values and the page surface text\", \"words\": [\"cutting-edge\", \"elevate\", \"empower\", \"intuitive\", \"next-generation\", \"seamless\", \"streamline\", \"supercharge\", \"transform\", \"unleash\", \"unlock\"]}"
         },
         {
           "id": "S11-no-card-grid",
@@ -551,7 +551,7 @@
           "where": [
             {
               "file": "site/index.html",
-              "lines": "1-502",
+              "lines": "1-503",
               "constraint": {
                 "check": "cards",
                 "subject": "<div class=\"grid\"> runs",
@@ -563,7 +563,7 @@
           "scan": [
             {
               "file": "site/index.html",
-              "lines": "1-502",
+              "lines": "1-503",
               "constraint": {
                 "check": "cards",
                 "subject": "<div class=\"grid\"> runs",
@@ -572,7 +572,7 @@
               "matches": 0
             }
           ],
-          "detail": "0 match(es) against site/index.html:1-502; constraint {\"check\": \"cards\", \"min\": 3, \"subject\": \"<div class=\\\"grid\\\"> runs\"}"
+          "detail": "0 match(es) against site/index.html:1-503; constraint {\"check\": \"cards\", \"min\": 3, \"subject\": \"<div class=\\\"grid\\\"> runs\"}"
         }
       ]
     }
@@ -682,6 +682,10 @@
       "docs/CSDK13.md",
       "The VPK writer is the family Source2Viewer tool"
     ],
+    "clone_body": [
+      "docs/PAYLOAD.md",
+      "A clone builds the addon package"
+    ],
     "build_name_title": [
       "docs/probes/2026-12-09-pack-inventory.md",
       "csdk13 is the compiler tree"
@@ -763,8 +767,8 @@
     "state": "held"
   },
   "surface": {
-    "strings": 217,
-    "sha256": "1b6c0ac5f08302a9107442b6b5bb3d4041214681c1d93aca037d32b8b4d72729"
+    "strings": 218,
+    "sha256": "f90fde858730d7b499fb2679c2725780e3df38933aabcaf6e6268b1361acb5e9"
   },
   "standards": {
     "schema": "deadlock-classic.landing-standards/1",
@@ -781,7 +785,7 @@
         "where": [
           {
             "file": "site/index.html",
-            "lines": "1-502",
+            "lines": "1-503",
             "constraint": {
               "check": "eyebrow",
               "subject": "class=\"eyebrow\"",
@@ -793,7 +797,7 @@
         "scan": [
           {
             "file": "site/index.html",
-            "lines": "1-502",
+            "lines": "1-503",
             "constraint": {
               "check": "eyebrow",
               "subject": "class=\"eyebrow\"",
@@ -802,7 +806,7 @@
             "matches": 0
           }
         ],
-        "detail": "0 match(es) against site/index.html:1-502; constraint {\"check\": \"eyebrow\", \"max\": 0, \"subject\": \"class=\\\"eyebrow\\\"\"}"
+        "detail": "0 match(es) against site/index.html:1-503; constraint {\"check\": \"eyebrow\", \"max\": 0, \"subject\": \"class=\\\"eyebrow\\\"\"}"
       },
       {
         "id": "S2-no-index-furniture",
@@ -812,7 +816,7 @@
         "where": [
           {
             "file": "site/index.html",
-            "lines": "1-502",
+            "lines": "1-503",
             "constraint": {
               "check": "series",
               "subject": "class=\"card-index\"",
@@ -824,7 +828,7 @@
         "scan": [
           {
             "file": "site/index.html",
-            "lines": "1-502",
+            "lines": "1-503",
             "constraint": {
               "check": "series",
               "subject": "class=\"card-index\"",
@@ -833,7 +837,7 @@
             "matches": 0
           }
         ],
-        "detail": "0 match(es) against site/index.html:1-502; constraint {\"check\": \"series\", \"max\": 0, \"subject\": \"class=\\\"card-index\\\"\"}"
+        "detail": "0 match(es) against site/index.html:1-503; constraint {\"check\": \"series\", \"max\": 0, \"subject\": \"class=\\\"card-index\\\"\"}"
       },
       {
         "id": "S3-no-context-leak",
@@ -869,7 +873,7 @@
           },
           {
             "file": "site/index.html",
-            "lines": "1-502",
+            "lines": "1-503",
             "constraint": {
               "check": "words",
               "subject": "the copy values and the page surface text",
@@ -923,7 +927,7 @@
           },
           {
             "file": "site/index.html",
-            "lines": "1-502",
+            "lines": "1-503",
             "constraint": {
               "check": "words",
               "subject": "the copy values and the page surface text",
@@ -948,7 +952,7 @@
             "matches": 0
           }
         ],
-        "detail": "0 match(es) against site/landing-copy.json:1-1396, site/index.html:1-502; constraint {\"check\": \"words\", \"subject\": \"the copy values and the page surface text\", \"words\": [\"axis\", \"blake3\", \"cua\", \"devkit\", \"digest\", \"family\", \"heartbeat\", \"ledger\", \"pinned\", \"prose\", \"receipt\", \"sweep\", \"telemetry\", \"tls\", \"unit test\"]}"
+        "detail": "0 match(es) against site/landing-copy.json:1-1396, site/index.html:1-503; constraint {\"check\": \"words\", \"subject\": \"the copy values and the page surface text\", \"words\": [\"axis\", \"blake3\", \"cua\", \"devkit\", \"digest\", \"family\", \"heartbeat\", \"ledger\", \"pinned\", \"prose\", \"receipt\", \"sweep\", \"telemetry\", \"tls\", \"unit test\"]}"
       },
       {
         "id": "S4-badge-only-for-exception",
@@ -958,7 +962,7 @@
         "where": [
           {
             "file": "site/index.html",
-            "lines": "1-502",
+            "lines": "1-503",
             "constraint": {
               "check": "badge",
               "subject": "class markers on visible elements",
@@ -975,7 +979,7 @@
         "scan": [
           {
             "file": "site/index.html",
-            "lines": "1-502",
+            "lines": "1-503",
             "constraint": {
               "check": "badge",
               "subject": "class markers on visible elements",
@@ -989,7 +993,7 @@
             "matches": 0
           }
         ],
-        "detail": "0 match(es) against site/index.html:1-502; constraint {\"check\": \"badge\", \"markers\": [\"pill\", \"badge\", \"attention\", \"dot\"], \"subject\": \"class markers on visible elements\"}"
+        "detail": "0 match(es) against site/index.html:1-503; constraint {\"check\": \"badge\", \"markers\": [\"pill\", \"badge\", \"attention\", \"dot\"], \"subject\": \"class markers on visible elements\"}"
       },
       {
         "id": "S5-no-unmotivated-motion",
@@ -999,7 +1003,7 @@
         "where": [
           {
             "file": "site/index.html",
-            "lines": "1-502",
+            "lines": "1-503",
             "constraint": {
               "check": "motion",
               "subject": "hover, transition, animation and keyframe lines",
@@ -1018,7 +1022,7 @@
         "scan": [
           {
             "file": "site/index.html",
-            "lines": "1-502",
+            "lines": "1-503",
             "constraint": {
               "check": "motion",
               "subject": "hover, transition, animation and keyframe lines",
@@ -1034,7 +1038,7 @@
             "matches": 0
           }
         ],
-        "detail": "0 match(es) against site/index.html:1-502; constraint {\"check\": \"motion\", \"interactive\": [\"a\", \"button\", \"summary\", \"input\", \"select\", \"textarea\"], \"subject\": \"hover, transition, animation and keyframe lines\"}"
+        "detail": "0 match(es) against site/index.html:1-503; constraint {\"check\": \"motion\", \"interactive\": [\"a\", \"button\", \"summary\", \"input\", \"select\", \"textarea\"], \"subject\": \"hover, transition, animation and keyframe lines\"}"
       },
       {
         "id": "S6-flat-ground",
@@ -1044,7 +1048,7 @@
         "where": [
           {
             "file": "site/index.html",
-            "lines": "1-502",
+            "lines": "1-503",
             "constraint": {
               "check": "ground",
               "subject": "the page for banned ground markers",
@@ -1061,7 +1065,7 @@
         "scan": [
           {
             "file": "site/index.html",
-            "lines": "1-502",
+            "lines": "1-503",
             "constraint": {
               "check": "ground",
               "subject": "the page for banned ground markers",
@@ -1075,7 +1079,7 @@
             "matches": 0
           }
         ],
-        "detail": "0 match(es) against site/index.html:1-502; constraint {\"banned\": [\"radial-gradient\", \"#6366f1\", \"#8b5cf6\", \"aurora\"], \"check\": \"ground\", \"subject\": \"the page for banned ground markers\"}"
+        "detail": "0 match(es) against site/index.html:1-503; constraint {\"banned\": [\"radial-gradient\", \"#6366f1\", \"#8b5cf6\", \"aurora\"], \"check\": \"ground\", \"subject\": \"the page for banned ground markers\"}"
       },
       {
         "id": "S7-no-emoji",
@@ -1094,7 +1098,7 @@
           },
           {
             "file": "site/index.html",
-            "lines": "1-502",
+            "lines": "1-503",
             "constraint": {
               "check": "emoji",
               "subject": "unicode emoji ranges in copy and surface text"
@@ -1114,7 +1118,7 @@
           },
           {
             "file": "site/index.html",
-            "lines": "1-502",
+            "lines": "1-503",
             "constraint": {
               "check": "emoji",
               "subject": "unicode emoji ranges in copy and surface text"
@@ -1122,7 +1126,7 @@
             "matches": 0
           }
         ],
-        "detail": "0 match(es) against site/landing-copy.json:1-1396, site/index.html:1-502; constraint {\"check\": \"emoji\", \"subject\": \"unicode emoji ranges in copy and surface text\"}"
+        "detail": "0 match(es) against site/landing-copy.json:1-1396, site/index.html:1-503; constraint {\"check\": \"emoji\", \"subject\": \"unicode emoji ranges in copy and surface text\"}"
       },
       {
         "id": "S8-every-string-attributed",
@@ -1132,7 +1136,7 @@
         "where": [
           {
             "file": "site/index.html",
-            "lines": "1-502",
+            "lines": "1-503",
             "constraint": {
               "check": "attribution",
               "subject": "pin checklist, faq and status rows against the page surface"
@@ -1143,7 +1147,7 @@
         "scan": [
           {
             "file": "site/index.html",
-            "lines": "1-502",
+            "lines": "1-503",
             "constraint": {
               "check": "attribution",
               "subject": "pin checklist, faq and status rows against the page surface"
@@ -1151,7 +1155,7 @@
             "matches": 0
           }
         ],
-        "detail": "0 match(es) against site/index.html:1-502; constraint {\"check\": \"attribution\", \"subject\": \"pin checklist, faq and status rows against the page surface\"}"
+        "detail": "0 match(es) against site/index.html:1-503; constraint {\"check\": \"attribution\", \"subject\": \"pin checklist, faq and status rows against the page surface\"}"
       },
       {
         "id": "S9-sweep-is-a-value",
@@ -1161,7 +1165,7 @@
         "where": [
           {
             "file": "site/index.html",
-            "lines": "1-502",
+            "lines": "1-503",
             "constraint": {
               "check": "sweep",
               "subject": "data-sweep-digest and data-sweep-row on the status surface"
@@ -1172,7 +1176,7 @@
         "scan": [
           {
             "file": "site/index.html",
-            "lines": "1-502",
+            "lines": "1-503",
             "constraint": {
               "check": "sweep",
               "subject": "data-sweep-digest and data-sweep-row on the status surface"
@@ -1180,7 +1184,7 @@
             "matches": 0
           }
         ],
-        "detail": "2 token(s) present against site/index.html:1-502; constraint {\"check\": \"sweep\", \"subject\": \"data-sweep-digest and data-sweep-row on the status surface\"}"
+        "detail": "2 token(s) present against site/index.html:1-503; constraint {\"check\": \"sweep\", \"subject\": \"data-sweep-digest and data-sweep-row on the status surface\"}"
       },
       {
         "id": "S10-plain-copy",
@@ -1212,7 +1216,7 @@
           },
           {
             "file": "site/index.html",
-            "lines": "1-502",
+            "lines": "1-503",
             "constraint": {
               "check": "marketing",
               "subject": "the copy values and the page surface text",
@@ -1258,7 +1262,7 @@
           },
           {
             "file": "site/index.html",
-            "lines": "1-502",
+            "lines": "1-503",
             "constraint": {
               "check": "marketing",
               "subject": "the copy values and the page surface text",
@@ -1279,7 +1283,7 @@
             "matches": 0
           }
         ],
-        "detail": "0 match(es) against site/landing-copy.json:1-1396, site/index.html:1-502; constraint {\"check\": \"marketing\", \"subject\": \"the copy values and the page surface text\", \"words\": [\"cutting-edge\", \"elevate\", \"empower\", \"intuitive\", \"next-generation\", \"seamless\", \"streamline\", \"supercharge\", \"transform\", \"unleash\", \"unlock\"]}"
+        "detail": "0 match(es) against site/landing-copy.json:1-1396, site/index.html:1-503; constraint {\"check\": \"marketing\", \"subject\": \"the copy values and the page surface text\", \"words\": [\"cutting-edge\", \"elevate\", \"empower\", \"intuitive\", \"next-generation\", \"seamless\", \"streamline\", \"supercharge\", \"transform\", \"unleash\", \"unlock\"]}"
       },
       {
         "id": "S11-no-card-grid",
@@ -1289,7 +1293,7 @@
         "where": [
           {
             "file": "site/index.html",
-            "lines": "1-502",
+            "lines": "1-503",
             "constraint": {
               "check": "cards",
               "subject": "<div class=\"grid\"> runs",
@@ -1301,7 +1305,7 @@
         "scan": [
           {
             "file": "site/index.html",
-            "lines": "1-502",
+            "lines": "1-503",
             "constraint": {
               "check": "cards",
               "subject": "<div class=\"grid\"> runs",
@@ -1310,7 +1314,7 @@
             "matches": 0
           }
         ],
-        "detail": "0 match(es) against site/index.html:1-502; constraint {\"check\": \"cards\", \"min\": 3, \"subject\": \"<div class=\\\"grid\\\"> runs\"}"
+        "detail": "0 match(es) against site/index.html:1-503; constraint {\"check\": \"cards\", \"min\": 3, \"subject\": \"<div class=\\\"grid\\\"> runs\"}"
       }
     ]
   },
@@ -1319,10 +1323,10 @@
     "contour.json": "57eac3ff2a27638d10c48f2bf6a1399ec71a2256964d415b130812a39ca05b07",
     "controls.css": "36758df71fde7f3b719cffdfb3168a42f8840137ce55400a40ec6b52e7c543d0"
   },
-  "build": "5c7b30e6c9d2091103c31dd2999890531a4e15e88698f26315c5094c8db6fdb7",
+  "build": "43dddfe0926a07b7073302ecc4df0f7038dd216b9799d0d8e61cc2a7626c3be6",
   "generated": {
     "manifest.webmanifest": "f9854921ee7bcd7e6cea5018b0032df0c1ca6da394993654853e93ea9813b8a7",
-    "sw.js": "61d1610ba6433abbf01134737e690a47539b78d8eb43c73b6fffd4defa8eb808",
+    "sw.js": "583c0f6989bb2340118b5731f6a49527751dc467a269ecbfbb275589a597384f",
     "app.js": "dd6034d1991095a52c2ba6defb28a7c2c465c804b28e8f0bc51148bbf16b0348",
     "icon.svg": "0ee22f1fbf4f84b0e743f9d35636992cf8915b95d548690880355810c135c207"
   },
@@ -1358,6 +1362,7 @@
     "build_title": "Build and pack",
     "build_body": "The `csdk13` tree compiles the addon.",
     "build_body_2": "The Source 2 viewer packs it into the VPK.",
+    "clone_body": "A clone builds the addon package, not the VPK.",
     "build_name_title": "Pack",
     "build_name_body": "`csdk13` (compiler build 6836).",
     "build_file_title": "VPK file",

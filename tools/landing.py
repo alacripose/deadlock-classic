@@ -81,6 +81,7 @@ SOURCES = {
     "build_title": ("docs/CSDK13.md", "the reduced CSDK13 tree"),
     "build_body": ("docs/CSDK13.md", "resourcecompiler.exe -nop4 -f -game"),
     "build_body_2": ("docs/CSDK13.md", "The VPK writer is the family Source2Viewer tool"),
+    "clone_body": ("docs/PAYLOAD.md", "A clone builds the addon package"),
     "build_name_title": ("docs/probes/2026-12-09-pack-inventory.md", "csdk13 is the compiler tree"),
     "build_name_body": ("docs/CSDK13.md", "CSDK13 build 6836 compiled two VData sources to _c files"),
     "build_file_title": ("docs/probes/2026-12-09-pack-inventory.md", "13 entries, 4,956,335 bytes"),
@@ -196,6 +197,7 @@ def compose(pin: dict, reading: dict) -> dict[str, str]:
         "build_title": "Build and pack",
         "build_body": "The `csdk13` tree compiles the addon.",
         "build_body_2": "The Source 2 viewer packs it into the VPK.",
+        "clone_body": "A clone builds the addon package, not the VPK.",
         "build_name_title": "Pack",
         "build_name_body": "`csdk13` (compiler build 6836).",
         "build_file_title": "VPK file",
@@ -870,6 +872,7 @@ def page(copy: dict[str, str], pin: dict, reading: dict, version: dict[str, str]
       <p class="purpose">{mark(pin['pages']['build']['purpose'])}</p>
       <p>{copy['build_body']}</p>
       <p>{copy['build_body_2']}</p>
+      <p>{copy['clone_body']}</p>
       <dl class="facts surface" data-contour="card">
         <div class="fact">
           <dt>{copy['build_name_title']}</dt>

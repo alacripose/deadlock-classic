@@ -6,7 +6,14 @@ native/**/bin/
 /artifacts/
 /dist/
 /reference/
-/payload/
+# **The payload sources are what a clone needs.** `payload check` reads the manifest and the
+# six files it names, so the folder is not ignored whole: a clone gets the sources and can run
+# the check. Only build output below the folder would be ignored, and the packer writes to
+# `dist/`, which stays ignored.
+/payload/*
+!/payload/manifest.json
+!/payload/panorama/
+!/payload/resource/
 /catalog/catalog.json
 .venv/
 .pytest_cache/

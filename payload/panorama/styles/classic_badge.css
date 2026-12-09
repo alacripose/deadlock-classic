@@ -1,0 +1,17 @@
+.DeadlockClassicBadge {
+    flow-children: down;
+    padding: 8px;
+    background-color: #11151a;
+    border: 1px solid #c8a24a;
+}
+
+.DeadlockClassicTitle {
+    color: #e8d9a8;
+    font-size: 18px;
+    font-weight: bold;
+}
+
+.DeadlockClassicMeta {
+    color: #9aa4b2;
+    font-size: 12px;
+}

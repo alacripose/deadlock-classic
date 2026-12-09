@@ -112,8 +112,13 @@ def catalog_command(args):
 
 
 def payload_command(args):
-    body = payload.load(args.path, verify=not args.fast)
+    body = payload.load(args.path, check=not args.fast)
     emit({"ok": True, "payload": payload.summary(body)})
+    return 0
+
+
+def payload_verify_command(args):
+    emit({"ok": True, "verify": payload.verify(args.path, vpk=args.vpk)})
     return 0
 
 
@@ -487,6 +492,10 @@ def build_parser():
     payload_check.add_argument("path")
     payload_check.add_argument("--fast", action="store_true")
     payload_check.set_defaults(func=payload_command)
+    payload_verify = payload_sub.add_parser("verify")
+    payload_verify.add_argument("path")
+    payload_verify.add_argument("--vpk")
+    payload_verify.set_defaults(func=payload_verify_command)
 
     data_parser = sub.add_parser("data")
     data_sub = data_parser.add_subparsers(dest="data_command", required=True)

@@ -1,0 +1,6 @@
+<root>
+  <Panel class="DeadlockClassicBadge">
+    <Label class="DeadlockClassicTitle" text="#DeadlockClassic_Title" />
+    <Label class="DeadlockClassicMeta" text="#DeadlockClassic_Meta" />
+  </Panel>
+</root>

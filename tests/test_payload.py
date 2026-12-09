@@ -7,6 +7,20 @@ from pathlib import Path
 from classic import payload
 from classic.errors import Refusal
 
+ROOT = Path(__file__).resolve().parent.parent
+
+PACK = {
+    "file": "deadlock_classic_dir.vpk",
+    "bytes": 12,
+    "sha256": "0" * 64,
+    "entry_count": 2,
+    "entry_bytes": 9,
+    "entries": [
+        {"path": "panorama/a.vxml_c", "bytes": 4, "origin": "payload source"},
+        {"path": "resource/b.txt", "bytes": 5, "origin": "local data build"},
+    ],
+}
+
 
 def build(folder, relative="maps/classic.vmap", body=b"map", redistributable=True, extra=None):
     root = Path(folder)
@@ -85,6 +99,35 @@ class PayloadTest(unittest.TestCase):
                 payload.stage(data, target)
             self.assertEqual(caught.exception.code, "addon-exists")
             payload.stage(data, target, replace=True)
+
+    def test_pack_inventory_holds(self):
+        self.assertEqual(payload.pack_errors(PACK), [])
+
+    def test_pack_inventory_counts(self):
+        for key, value in (("entry_count", 3), ("entry_bytes", 8)):
+            broken = dict(PACK, **{key: value})
+            self.assertTrue(payload.pack_errors(broken), key)
+
+    def test_pack_origin_refused(self):
+        broken = dict(PACK, entries=[dict(PACK["entries"][0], origin="somewhere")])
+        broken["entry_count"] = 1
+        broken["entry_bytes"] = 4
+        self.assertTrue(payload.pack_errors(broken))
+
+    def test_pack_entry_repeated(self):
+        broken = dict(PACK, entries=[PACK["entries"][0], PACK["entries"][0]])
+        broken["entry_bytes"] = 8
+        self.assertTrue(payload.pack_errors(broken))
+
+    def test_the_repository_payload_rides_in_git(self):
+        root = ROOT / "payload"
+        if not (root / "manifest.json").is_file():
+            self.skipTest("no payload on this checkout")
+        body = payload.verify(root)
+        self.assertEqual(body["tracked"], body["files"])
+        self.assertEqual(body["vpk"]["from_sources"], 5)
+        self.assertEqual(body["vpk"]["reproducible"], "no")
+        self.assertIn("payload-pack-unreproducible", body["vpk"]["refusal"])
 
     def test_redistributable_flag(self):
         with tempfile.TemporaryDirectory() as folder:
