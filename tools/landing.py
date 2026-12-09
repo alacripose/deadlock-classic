@@ -829,7 +829,14 @@ def generated_files(copy: dict, build: str) -> dict[str, str]:
 
 
 def prose(texts: list[str], sweep: dict | None = None, surface: str = "") -> dict:
+    # **The register reads the same rules from either home.** On the owner's machine the
+    # family checkout beside this repository is the register; on a build machine that has
+    # no family tree, the copy this repository carries is the register. Measured before
+    # this: `--check` on a fresh clone raised `landing-prose-missing` and the ci job that
+    # reads the page failed at once, so the page gate could not run where it mattered.
     path = SHELL / "tools" / "cua_devkit" / "prose.py"
+    if not path.is_file():
+        path = ROOT / "tools" / "cua_devkit" / "prose.py"
     if not path.is_file():
         raise SystemExit("landing-prose-missing: the devkit prose register is not on disk")
     spec = importlib.util.spec_from_file_location("cua_devkit_prose", path)
