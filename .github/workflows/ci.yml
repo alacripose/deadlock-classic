@@ -29,3 +29,9 @@ jobs:
         run: python -m compileall -q classic tools
       - name: copy rules
         run: python tools/prose_check.py
+      - name: landing page
+        # The published page is rendered by tools/landing.py from its pins and the recorded
+        # reading, and the same check refuses a hand-edited page or app file by name.
+        run: python tools/landing.py --check
+      - name: secrets
+        run: python tools/secrets_gate.py --selftest && python tools/secrets_gate.py --check

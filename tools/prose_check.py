@@ -4,6 +4,9 @@ from pathlib import Path
 
 ROOT = Path(__file__).resolve().parent.parent
 
+sys.path.insert(0, str(Path(__file__).resolve().parent))
+from read_aloud import read_aloud_issues
+
 BANNED_WORDS = {
     "actually", "basically", "bespoke", "best-in-class", "carefully", "comprehensive",
     "crucial", "curated", "cutting-edge", "delve", "dive", "easily", "effortless",
@@ -43,6 +46,8 @@ def targets():
 
 
 def strip_html(text):
+    text = re.sub("(?is)<code[^>]*>.*?</code>", " ", text)
+    text = re.sub("(?is)<pre[^>]*>.*?</pre>", " ", text)
     text = re.sub(r"(?is)<(script|style)[^>]*>.*?</\1>", " ", text)
     text = re.sub(r"(?s)<[^>]+>", "\n", text)
     return text
@@ -53,18 +58,31 @@ def plain_lines(text, html):
         text = strip_html(text)
     lines = []
     fenced = False
+    fenced_fixture = False
     for number, raw in enumerate(text.splitlines(), 1):
         line = raw.strip()
         if line.startswith("```"):
             fenced = not fenced
+            continue
+        if "family-permanent-fixture:begin" in line or "family-project-audit:begin" in line:
+            fenced_fixture = True
+        if fenced_fixture:
+            if "family-permanent-fixture:end" in line or "family-project-audit:end" in line:
+                fenced_fixture = False
             continue
         if fenced or not line:
             continue
         if line.startswith("|") or line.startswith("#"):
             continue
         line = re.sub(r"`[^`]*`", " ", line)
+        line = line.replace("**", "").replace("__", "")
+
         line = re.sub(r"\[([^\]]+)\]\([^)]+\)", r"\1", line)
         line = re.sub(r"<[^>]+>", " ", line)
+        line = " ".join([part for part in line.split() if not part.startswith("http") and not part.startswith("www.")])
+        line = line.replace("*", "")
+        line = line.replace(" .", ".").replace(" ,", ",")
+        line = line.replace(" ;", ";").replace(" :", ":")
         if line.strip():
             lines.append((number, line.strip()))
     return lines
@@ -91,8 +109,10 @@ def findings(path):
                 found.append((number, "voice: " + phrase, line[:70]))
         for sentence in re.split(r"(?<=[.!?])\s+", line):
             words = sentence.split()
-            if len(words) > 24:
+            if len(words) > 18:
                 found.append((number, "sentence-budget %d" % len(words), sentence[:70]))
+        for code, detail in read_aloud_issues(line, tokens=False):
+            found.append((number, code, detail))
     return found
 
 

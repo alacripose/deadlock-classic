@@ -2,228 +2,305 @@
 <html lang="en">
 <head>
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Deadlock Classic on CSDK13</title>
-<meta name="description" content="A community rebuild of the May 2024 Deadlock sandbox on CSDK13">
-<meta name="theme-color" content="#0b0906">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#0c0e11">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<title>Deadlock Classic on Cee Ess Dee Kay thirteen</title>
+<meta name="description" content="A community rebuild of the May 2024 Deadlock sandbox">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" href="icon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="icon.svg">
 <link rel="stylesheet" href="controls.css">
 <style>
   :root {
-    --paper: #d9c9a6;
-    --brass: #b08d57;
-    --brass-lit: #e2c188;
-    --ink: #0b0906;
-    --panel: #14100b;
-    --line: rgba(176, 141, 87, 0.32);
-    --text: var(--paper);
+    --ground: #0c0e11;
+    --panel: #12151a;
+    --panel-2: #171b21;
+    --hairline: #232830;
+    --ink: #e8e6e1;
+    --muted: #8d939c;
+    --gold: #f0c454;
+    --gold-ink: #1a1408;
+    --sans: "Archivo", "Segoe UI", system-ui, -apple-system, sans-serif;
+    --mono: "IBM Plex Mono", "Cascadia Mono", Consolas, monospace;
+    --line: rgba(240, 196, 84, 0.28);
+    --text: var(--ink);
+    --primary: var(--gold);
+    --emphasis: #e2c188;
     --title: #f2d9a8;
-    --primary: var(--brass);
-    --emphasis: var(--brass-lit);
   }
   * { box-sizing: border-box; }
-  html, body { margin: 0; background: var(--ink); }
-  body {
-    background: radial-gradient(1200px 620px at 18% -10%, #1d1710 0%, var(--ink) 62%);
-    color: var(--paper);
-    font: 16px/1.6 Georgia, "Times New Roman", serif;
+  html, body {
+    margin: 0;
+    padding: 0;
+    background: var(--ground);
+    color: var(--ink);
+    font-family: var(--sans);
+    font-size: 16px;
+    line-height: 1.5;
   }
-  main { max-width: 1060px; margin: 0 auto; padding: 34px 26px 90px; }
-  .surface { position: relative; background: none; }
-  .surface::before {
-    content: "";
-    position: absolute;
-    inset: 0;
-    z-index: 0;
-    clip-path: var(--clip, none);
-    background:
-      linear-gradient(180deg, rgba(176, 141, 87, 0.10), rgba(176, 141, 87, 0.02) 70%, transparent),
-      var(--panel);
+  body { min-height: 100vh; min-height: 100dvh; display: flex; flex-direction: column; }
+  /* Nothing paints without the family contour. The runtime clips the surface and strokes
+     its frame, and its own audit refuses any other painted element by name. */
+  [data-contour] { position: relative; isolation: isolate; }
+  .contour-material {
+    position: absolute; inset: 0; z-index: -1; pointer-events: none;
+    clip-path: var(--clip); background: var(--surface-fill, transparent);
   }
-  .surface > * { position: relative; z-index: 1; }
-  .contour-frame { position: absolute; inset: 0; z-index: 2; width: 100%; height: 100%; pointer-events: none; overflow: visible; }
-  .contour-frame path { stroke: rgba(176, 141, 87, 0.55); fill: none; }
-  .surface:hover .contour-frame path { stroke: var(--brass-lit); }
-  .nav { display: flex; flex-wrap: wrap; gap: 14px; align-items: center; justify-content: space-between; }
-  .brand { display: flex; align-items: center; gap: 10px; font: 600 14px/1.2 "Segoe UI", system-ui, sans-serif; letter-spacing: 0.14em; text-transform: uppercase; color: var(--paper); }
-  .mark { width: 30px; height: 30px; color: var(--brass-lit); }
-  .nav-links { display: flex; flex-wrap: wrap; gap: 16px; }
-  .nav-links a { color: var(--brass-lit); text-decoration: none; font: 600 12px/1.4 "Segoe UI", system-ui, sans-serif; letter-spacing: 0.16em; text-transform: uppercase; }
-  .nav-links a:hover { color: var(--title); }
-  .eyebrow, h2 {
-    margin: 0 0 12px;
-    font: 600 12px/1.4 "Segoe UI", system-ui, sans-serif;
-    letter-spacing: 0.22em;
-    text-transform: uppercase;
-    color: var(--brass);
+  .contour-frame {
+    position: absolute; inset: 0; z-index: 2; width: 100%; height: 100%;
+    pointer-events: none; overflow: visible;
   }
-  h1 { margin: 0 0 14px; font-size: clamp(38px, 7vw, 72px); line-height: 1.02; font-weight: 400; letter-spacing: -0.02em; }
-  h1 em { font-style: normal; color: var(--brass-lit); }
-  .lede { margin: 0 0 26px; max-width: 60ch; font-size: 19px; color: #cbb894; }
-  .hero { padding: 34px 0 16px; }
-  .actions, .links { display: flex; flex-wrap: wrap; gap: 12px; margin-top: 22px; }
-  .links a { display: inline-block; padding: 12px 22px; text-decoration: none; }
-  .links a span { font: 600 14px/1 "Segoe UI", system-ui, sans-serif; color: var(--brass-lit); }
-  .links a:hover span { color: var(--title); }
-  .fine { margin: 18px 0 0; font: 12px/1.6 "Segoe UI", system-ui, sans-serif; color: #857257; }
-  section { margin-top: 58px; }
-  .grid { display: grid; gap: 18px; grid-template-columns: repeat(auto-fit, minmax(230px, 1fr)); }
-  .card { padding: 20px 22px 22px; }
-  .card-index { font: 600 11px/1 "Segoe UI", system-ui, sans-serif; letter-spacing: 0.2em; color: var(--brass); }
-  .card h3 { margin: 12px 0 8px; font-size: 18px; font-weight: 400; color: var(--brass-lit); }
-  .card p { margin: 0; font-size: 15px; color: #cbb894; }
-  .panel { padding: 18px 22px; }
-  .table-wrap { overflow-x: auto; }
-  table { width: 100%; border-collapse: collapse; font: 14px/1.5 Consolas, ui-monospace, monospace; }
-  th { text-align: left; padding: 9px 6px; border-bottom: 1px solid var(--line); color: var(--brass); font-size: 11px; letter-spacing: 0.16em; text-transform: uppercase; }
-  td { padding: 10px 6px; border-bottom: 1px solid rgba(176, 141, 87, 0.16); color: #cbb894; }
-  td:first-child { color: var(--paper); }
-  .pill { display: inline-block; padding: 2px 8px; border: 1px solid var(--line); font-size: 12px; }
-  .pill.built, .pill.applied, .pill.published { color: #c9ef63; border-color: rgba(201, 239, 99, 0.4); }
-  .pill.run { color: var(--brass-lit); }
-  .pill.partial { color: #e0c58a; }
-  .split { display: grid; gap: 22px; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); align-items: start; }
-  .checklist { margin: 14px 0 0; padding: 0; list-style: none; }
-  .checklist li { padding: 7px 0 7px 22px; position: relative; color: #cbb894; font-size: 15px; border-bottom: 1px solid rgba(176, 141, 87, 0.12); }
-  .checklist li::before { content: "+"; position: absolute; left: 2px; color: var(--brass-lit); }
-  .terminal { padding: 16px 20px; }
-  .terminal-bar { display: flex; align-items: center; gap: 8px; margin-bottom: 12px; font: 11px/1 "Segoe UI", system-ui, sans-serif; letter-spacing: 0.18em; text-transform: uppercase; color: var(--brass); }
-  .terminal-bar .dot { width: 8px; height: 8px; border: 1px solid var(--line); border-radius: 0; }
-  .terminal pre { margin: 0; font: 13px/1.9 Consolas, ui-monospace, monospace; color: #d6c3a0; overflow-x: auto; }
-  .terminal .c { color: var(--brass-lit); }
-  .terminal .dim { color: #857257; }
-  .faq details { border-bottom: 1px solid rgba(176, 141, 87, 0.18); padding: 14px 2px; }
-  .faq summary { cursor: pointer; color: var(--paper); font-size: 17px; }
-  .faq p { margin: 10px 0 0; color: #cbb894; max-width: 70ch; }
-  footer { margin-top: 64px; display: flex; flex-wrap: wrap; gap: 18px; justify-content: space-between; font: 12px/1.7 "Segoe UI", system-ui, sans-serif; color: #857257; }
-  .foot-links { display: flex; flex-wrap: wrap; gap: 16px; }
-  a { color: var(--brass-lit); }
+  .contour-frame path { fill: none; stroke: var(--surface-stroke, var(--hairline)); }
+  [data-contour].popit-button { background: none; border: 0; }
+  .bar {
+    flex: none; position: relative; z-index: 3;
+    display: flex; align-items: center; gap: 12px;
+    padding: 12px calc(16px + var(--ink-x, 0px)) 10px;
+    --surface-fill: rgba(12, 14, 17, 0.94);
+    --surface-stroke: var(--hairline);
+  }
+  .mark { flex: none; width: 28px; height: 28px; display: block; }
+  .mark svg { width: 100%; height: 100%; }
+  .mark path, .mark circle { fill: none; stroke: var(--gold); stroke-width: 2; }
+  .mark circle { fill: var(--gold); stroke: none; }
+  .title { flex: 1; min-width: 0; }
+  .title h1 {
+    margin: 0; font-size: 15px; font-weight: 600;
+    letter-spacing: 0.14em; text-transform: uppercase;
+  }
+  .state {
+    margin: 2px 0 0; font-family: var(--mono); font-size: 11px;
+    color: var(--muted); letter-spacing: 0.02em;
+  }
+  .ghost {
+    flex: none; color: var(--muted); font-family: var(--mono); font-size: 11px;
+    letter-spacing: 0.08em; text-transform: uppercase; text-decoration: none;
+    padding: 8px calc(10px + var(--ink-x, 0px));
+    --surface-fill: transparent; --surface-stroke: var(--hairline); cursor: pointer;
+  }
+  .ghost:active { color: var(--ink); }
+  /* The shell is the app window: a rail of tabs and one panel at a time, and the panel
+     scrolls inside the window rather than the page scrolling under a floating bar. */
+  .shell {
+    flex: 1; min-height: 0; width: 100%; max-width: 1060px; margin: 0 auto;
+    padding: 16px 16px 0; display: grid; gap: 18px;
+    grid-template-columns: 190px minmax(0, 1fr); align-items: start;
+  }
+  .rail { display: flex; flex-direction: column; gap: 8px; }
+  .tab {
+    justify-content: flex-start; text-align: left; cursor: pointer;
+    color: var(--muted); font-family: var(--mono); font-size: 12px;
+    letter-spacing: 0.08em; text-transform: uppercase; padding: 10px 12px;
+    --surface-fill: transparent; --surface-stroke: var(--hairline);
+  }
+  .tab[aria-pressed="true"] { color: var(--gold); --surface-stroke: var(--gold); }
+  .panels { min-width: 0; padding-bottom: 40px; }
+  .panel[hidden] { display: none; }
+  h2 { margin: 0 0 10px; font: 400 24px/1.2 var(--sans); color: var(--title); }
+  h3 { margin: 0; font-size: 15px; color: var(--title); }
+  p { margin: 0 0 12px; }
+  .lede { max-width: 60ch; color: #cbb894; }
+  .fine { margin: 14px 0 0; font-family: var(--mono); font-size: 11px; color: var(--muted); }
+  /* The four lane elements: the old drawing, one element per lane. */
+  .lanes {
+    list-style: none; margin: 0; padding: 0;
+    display: flex; flex-direction: column; gap: 10px;
+  }
+  .lane {
+    display: grid; grid-template-columns: 56px minmax(0, 1fr); gap: 14px;
+    align-items: center; padding: 10px 12px;
+    --surface-fill: var(--panel); --surface-stroke: var(--hairline);
+  }
+  .lane-mark { width: 48px; height: 48px; display: block; }
+  .lane-mark path { fill: none; stroke: var(--gold); stroke-width: 12; opacity: 0.85; }
+  .lane p { margin: 2px 0 0; font-size: 13px; color: var(--muted); }
+  .facts {
+    margin: 18px 0 0; padding: 6px 12px;
+    --surface-fill: var(--panel-2); --surface-stroke: var(--hairline);
+  }
+  .fact { display: grid; grid-template-columns: 200px minmax(0, 1fr); gap: 18px; padding: 10px 0; border-bottom: 1px solid rgba(240, 196, 84, 0.14); }
+  .fact:last-child { border-bottom: 0; }
+  .fact dt { color: var(--title); font-size: 15px; }
+  .fact dd { margin: 0; font-size: 14px; color: var(--muted); }
+  .checklist { margin: 0 0 14px; padding: 0; list-style: none; }
+  .checklist li {
+    padding: 7px 0 7px 20px; position: relative; font-size: 14px; color: var(--muted);
+    border-bottom: 1px solid rgba(240, 196, 84, 0.12);
+  }
+  .checklist li::before { content: "+"; position: absolute; left: 2px; color: var(--gold); }
+  .terminal { padding: 14px 16px; --surface-fill: var(--panel); --surface-stroke: var(--hairline); }
+  .terminal-bar { margin: 0 0 10px; letter-spacing: 0.16em; text-transform: uppercase; }
+  .terminal pre {
+    margin: 0; font-family: var(--mono); font-size: 12px; line-height: 1.9;
+    color: #d6c3a0; overflow-x: auto;
+  }
+  .terminal .c { color: var(--gold); }
+  .terminal .dim { color: var(--muted); }
+  .links { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 16px; }
+  .links a {
+    display: inline-block; padding: 10px 18px; text-decoration: none;
+    font-family: var(--mono); font-size: 12px; letter-spacing: 0.06em;
+    text-transform: uppercase; color: var(--gold);
+    --surface-fill: transparent; --surface-stroke: var(--line);
+  }
+  .table-wrap { overflow-x: auto; padding: 12px 16px; --surface-fill: var(--panel); --surface-stroke: var(--hairline); }
+  table { width: 100%; border-collapse: collapse; font: 13px/1.5 var(--mono); }
+  th { text-align: left; padding: 8px 6px; border-bottom: 1px solid var(--line); color: var(--gold); font-size: 11px; }
+  td { padding: 9px 6px; border-bottom: 1px solid rgba(240, 196, 84, 0.12); color: var(--muted); }
+  td:first-child { color: var(--ink); }
+  .attention { color: var(--gold); }
+  .faq details { border-bottom: 1px solid rgba(240, 196, 84, 0.16); padding: 12px 2px; }
+  .faq summary { cursor: pointer; color: var(--ink); font-size: 16px; }
+  .faq p { margin: 10px 0 0; color: var(--muted); max-width: 70ch; }
+  .foot {
+    flex: none; display: flex; flex-wrap: wrap; gap: 14px; justify-content: space-between;
+    width: 100%; max-width: 1060px; margin: 0 auto; padding: 10px 16px 14px;
+  }
+  .mono { font-family: var(--mono); font-size: 10px; color: var(--muted); letter-spacing: 0.03em; }
+  a { color: var(--gold); }
+  @media (max-width: 720px) {
+    .shell { grid-template-columns: 1fr; gap: 12px; }
+    .rail { flex-direction: row; overflow-x: auto; }
+    .tab { flex: none; }
+    .fact { grid-template-columns: 1fr; gap: 4px; }
+  }
 </style>
 </head>
-<body>
-<main>
-  <header class="nav">
-    <a class="brand" href="#top"><svg class="mark" viewBox="0 0 40 40" aria-hidden="true"><path d="M20 3 37 20 20 37 3 20Z" fill="none" stroke="currentColor" stroke-width="2"/><path d="M20 10v20M10 20h20" stroke="currentColor" stroke-width="2"/><circle cx="20" cy="20" r="3.4" fill="currentColor"/></svg><span>Deadlock Classic</span></a>
-    <nav class="nav-links">
-      <a href="#sandbox">Sandbox</a>
-      <a href="#build">Build</a>
-      <a href="#status">Status</a>
-      <a href="#faq">FAQ</a>
-    </nav>
-    <a class="popit-button surface" data-contour="card" href="https://github.com/alacripose/deadlock-classic/releases/latest"><span>Latest release</span></a>
-  </header>
+<body data-popit="deadlock-classic-landing" data-app="deadlock-classic">
+<header class="bar surface" data-contour="card">
+  <span class="mark" aria-hidden="true"><svg viewBox="0 0 40 40"><path d="M20 3 37 20 20 37 3 20Z"/><path d="M20 10v20M10 20h20"/><circle cx="20" cy="20" r="3.4"/></svg></span>
+  <div class="title">
+    <h1>Deadlock Classic</h1>
+    <p id="state" class="state">Four lanes drawn, tool published</p>
+  </div>
+  <a class="ghost popit-button surface" data-contour="card" href="https://github.com/alacripose/deadlock-classic/releases/latest"><span>Latest release</span></a>
+</header>
 
-  <section class="hero" id="top">
-    <p class="eyebrow">CSDK13, May 2024, four lanes</p>
-    <h1>Deadlock<br><em>Classic</em></h1>
-    <p class="lede">Four lanes, old heroes, old items and old balance on CSDK13</p>
-    <div class="links">
-      <a class="popit-button surface" data-contour="card" href="#download"><span>Get the tool</span></a>
-      <a class="popit-button surface" data-contour="card" href="#status"><span>Read the status</span></a>
-    </div>
-    <p class="fine">No game files are bundled and a Steam copy is required</p>
-  </section>
+<div class="shell">
+  <nav class="rail" aria-label="Sections">
+      <button class="tab popit-button surface" data-contour="card" type="button" data-panel="sandbox" aria-controls="sandbox" aria-pressed="true">Sandbox</button>
+      <button class="tab popit-button surface" data-contour="card" type="button" data-panel="build" aria-controls="build" aria-pressed="false">Build</button>
+      <button class="tab popit-button surface" data-contour="card" type="button" data-panel="status" aria-controls="status" aria-pressed="false">Status</button>
+      <button class="tab popit-button surface" data-contour="card" type="button" data-panel="faq" aria-controls="faq" aria-pressed="false">FAQ</button>
+  </nav>
 
-  <section id="sandbox">
-    <p class="eyebrow">Four lanes</p>
-    <h2>Four lanes, one old patch</h2>
-    <div class="grid">
-      <article class="card surface" data-contour="card">
-        <span class="card-index">01</span>
-        <h3>Four lanes</h3>
-        <p>The original lane layout returns as a CSDK13 map addon</p>
-      </article>
-      <article class="card surface" data-contour="card">
-        <span class="card-index">02</span>
-        <h3>May 2024 roster</h3>
-        <p>Heroes and items from the old build, recorded as catalog facts</p>
-      </article>
-      <article class="card surface" data-contour="card">
-        <span class="card-index">03</span>
-        <h3>May 2024 numbers</h3>
-        <p>Balance values are data and a diff names every stat that moved</p>
-      </article>
-      <article class="card surface" data-contour="card">
-        <span class="card-index">04</span>
-        <h3>Thin client</h3>
-        <p>Built for the stripped client that mounts CSDK13 addons</p>
-      </article>
-    </div>
-  </section>
+  <main class="panels">
+    <section class="panel" id="sandbox" data-panel="sandbox">
+      <h2>Four lanes, one old patch</h2>
+      <p class="lede">Community rebuild of May's sandbox on four old lanes</p>
+      <ul class="lanes">
+          <li class="lane surface" data-contour="card" data-lane="one">
+            <svg class="lane-mark" viewBox="0 0 560 560" aria-hidden="true"><path d="M280 40 C360 140 360 200 280 280"/></svg>
+            <div>
+              <h3>Upper left lane</h3>
+              <p>A route down from the top of the old map</p>
+            </div>
+          </li>
+          <li class="lane surface" data-contour="card" data-lane="two">
+            <svg class="lane-mark" viewBox="0 0 560 560" aria-hidden="true"><path d="M280 40 C200 140 200 200 280 280"/></svg>
+            <div>
+              <h3>Upper right lane</h3>
+              <p>The second route down from the top</p>
+            </div>
+          </li>
+          <li class="lane surface" data-contour="card" data-lane="three">
+            <svg class="lane-mark" viewBox="0 0 560 560" aria-hidden="true"><path d="M60 430 C170 380 220 340 280 280"/></svg>
+            <div>
+              <h3>Lower left lane</h3>
+              <p>A route from the lower corner into the centre</p>
+            </div>
+          </li>
+          <li class="lane surface" data-contour="card" data-lane="four">
+            <svg class="lane-mark" viewBox="0 0 560 560" aria-hidden="true"><path d="M500 430 C390 380 340 340 280 280"/></svg>
+            <div>
+              <h3>Lower right lane</h3>
+              <p>The fourth route into the centre</p>
+            </div>
+          </li>
+      </ul>
+      <p class="fine">Four lanes, drawn from the old map</p>
+      <dl class="facts surface" data-contour="card">
+          <div class="fact">
+            <dt>May 2024 roster</dt>
+            <dd>Old heroes and items, recorded as catalog facts</dd>
+          </div>
+          <div class="fact">
+            <dt>May 2024 numbers</dt>
+            <dd>Balance values are data, and a diff names each move</dd>
+          </div>
+          <div class="fact">
+            <dt>Thin client</dt>
+            <dd>Built for the stripped client that mounts addons</dd>
+          </div>
+      </dl>
+    </section>
 
-  <section class="split" id="build">
-    <div>
-      <p class="eyebrow">Family tools, no fork</p>
-      <h2>Family tools, no fork</h2>
-      <p>The tool stages content and calls the real resource compiler</p>
+    <section class="panel" id="build" data-panel="build" hidden>
+      <h2>The tool and the compiler</h2>
+      <p>It stages content and calls the resource compiler</p>
       <ul class="checklist">
           <li>Steam lookup for app 1422450</li>
           <li>A schema for heroes and items</li>
           <li>Hash checked payloads with named refusals</li>
-          <li>CSDK13 staging and compile paths</li>
+          <li>Cee Ess Dee Kay thirteen staging and compile paths</li>
           <li>No Primelock dependency</li>
           <li>No bundled game files</li>
       </ul>
-    </div>
-    <div class="terminal surface" data-contour="card">
-      <div class="terminal-bar"><span class="dot"></span><span class="dot"></span><span>deadlock-classic</span></div>
-      <pre><span class="c">$</span> python -m classic.cli doctor
-<span class="dim">steam roots, app state, CSDK13</span>
+      <div class="terminal surface" data-contour="card">
+        <p class="terminal-bar mono">Deadlock Classic</p>
+        <pre><span class="c">$</span> python -m classic.cli doctor
+<span class="dim">steam roots, app state, spoken build name</span>
 <span class="c">$</span> python -m classic.cli catalog check catalog/catalog.json
 <span class="dim">heroes, items, balance, lanes</span>
 <span class="c">$</span> python -m classic.cli payload check payload
-<span class="dim">size and sha256 for every file</span>
+<span class="dim">size and digest for every file</span>
 <span class="c">$</span> python -m classic.cli stage --payload payload
 <span class="dim">content/citadel_addons/deadlock_classic</span>
 <span class="c">$</span> python -m classic.cli compile
 <span class="dim">resourcecompiler, then game/citadel_addons</span></pre>
-    </div>
-  </section>
+      </div>
+      <div class="links">
+        <a class="popit-button surface" data-contour="card" href="https://github.com/alacripose/deadlock-classic/releases/latest"><span>Get the tool</span></a>
+      </div>
+    </section>
 
-  <section id="status">
-    <p class="eyebrow">Status</p>
-    <h2>What exists today</h2>
-    <p>The tool is built and the May 2024 data is not</p>
-    <div class="table-wrap surface panel" data-contour="card">
-      <table>
-        <thead><tr><th>Part</th><th>State</th><th>Evidence</th></tr></thead>
-        <tbody>
-            <tr><td>Tool and UI</td><td><span class="pill built">built</span></td><td>classic, 163 unit tests</td></tr>
-            <tr><td>Steam lookup</td><td><span class="pill built">built</span></td><td>real app manifest read</td></tr>
-            <tr><td>Catalog checks</td><td><span class="pill built">built</span></td><td>no May 2024 data</td></tr>
-            <tr><td>Payload checks</td><td><span class="pill built">built</span></td><td>no four-lane payload</td></tr>
-            <tr><td>CSDK13 compile</td><td><span class="pill run">run</span></td><td>two VData sources compiled</td></tr>
-            <tr><td>Addon VPK</td><td><span class="pill built">built</span></td><td>4,956,335 bytes</td></tr>
-            <tr><td>Client install</td><td><span class="pill run">run</span></td><td>engine managed file name</td></tr>
-            <tr><td>Addon runtime</td><td><span class="pill partial">partial</span></td><td>responsive window, no gameplay witness</td></tr>
-            <tr><td>Release workflow</td><td><span class="pill published">published</span></td><td>v0.1.0 tool archive</td></tr>
-            <tr><td>Civilian bots</td><td><span class="pill built">built</span></td><td>Debian host not run yet</td></tr>
-            <tr><td>Comeback removal</td><td><span class="pill applied">applied</span></td><td>no played match</td></tr>
-            <tr><td>Landing page</td><td><span class="pill built">built</span></td><td>generated from these records</td></tr>
-        </tbody>
-      </table>
-    </div>
-    <p class="fine">163 unit tests cover the tool suite</p>
-    <p class="fine">Sweep blake3:2f3787be2015 · deadlock-classic · stages held</p>
-  </section>
+    <section class="panel" id="status" data-panel="status" hidden>
+      <h2>What exists today</h2>
+      <p>The tool is built and the content is not</p>
+      <div class="table-wrap surface" data-contour="card">
+        <table>
+          <thead><tr><th>Part</th><th>State</th><th>Detail</th></tr></thead>
+          <tbody>
+            <tr><td>Tool and interface</td><td data-state="built">built</td><td>command line and desktop window</td></tr>
+            <tr><td>Steam lookup</td><td data-state="built">built</td><td>reads the installed app manifest</td></tr>
+            <tr><td>Catalog checks</td><td data-state="built">built</td><td>no May 2024 data present</td></tr>
+            <tr><td>Payload checks</td><td data-state="built">built</td><td>no four-lane payload present</td></tr>
+            <tr><td>Cee Ess Dee Kay thirteen compile</td><td data-state="run">run</td><td>two VData sources compiled</td></tr>
+            <tr><td>Addon VPK</td><td data-state="built">built</td><td>the current compiled addon</td></tr>
+            <tr><td>Client install</td><td data-state="run">run</td><td>engine managed file name</td></tr>
+            <tr><td>Addon runtime</td><td data-state="partial" class="attention">partial</td><td>the window opens, no match played</td></tr>
+            <tr><td>Release workflow</td><td data-state="published">published</td><td>tool archive, version zero point one</td></tr>
+            <tr><td>Civilian bots</td><td data-state="built">built</td><td>the Debian host has not run yet</td></tr>
+            <tr><td>Comeback removal</td><td data-state="applied">applied</td><td>no played match yet</td></tr>
+            <tr><td>Landing page</td><td data-state="built">built</td><td>generated from these records</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <p class="fine" hidden data-sweep-digest="blake3:2f3787be2015"
+         data-sweep-row="deadlock-classic"></p>
+      <div class="links">
+        <a class="popit-button surface" data-contour="card" href="https://github.com/alacripose/deadlock-classic"><span>Source</span></a>
+      </div>
+    </section>
 
-  <section id="download">
-    <p class="eyebrow">Download</p>
-    <h2>Tool first, content when ready</h2>
-    <p>The release carries the tool and the original catalog facts</p>
-    <div class="links">
-      <a class="popit-button surface" data-contour="card" href="https://github.com/alacripose/deadlock-classic/releases/latest"><span>Latest release</span></a>
-      <a class="popit-button surface" data-contour="card" href="https://github.com/alacripose/deadlock-classic"><span>Source</span></a>
-    </div>
-    <p class="fine">No playable four-lane build is offered today</p>
-  </section>
-
-  <section id="faq">
-    <p class="eyebrow">FAQ</p>
-    <h2>Questions</h2>
-    <div class="faq">
+    <section class="panel" id="faq" data-panel="faq" hidden>
+      <h2>Questions</h2>
+      <div class="faq">
         <details>
           <summary>Does Deadlock Classic ship game files?</summary>
-          <p>The tool ships no game files and reads a local Steam install</p>
+          <p>No game files ship, and Steam installs are read locally</p>
         </details>
         <details>
           <summary>Is Primelock required?</summary>
@@ -231,7 +308,7 @@
         </details>
         <details>
           <summary>Which client does it target?</summary>
-          <p>The CSDK13 stripped client installs the addon under game/citadel_addons</p>
+          <p>The stripped client, addon at game slash citadel addons</p>
         </details>
         <details>
           <summary>Can the four-lane build be played now?</summary>
@@ -239,36 +316,35 @@
         </details>
         <details>
           <summary>Why May 2024?</summary>
-          <p>The owner chose that build and later changes are outside the target</p>
+          <p>The owner chose that build, later work is out of scope</p>
         </details>
         <details>
           <summary>Is this affiliated with Valve?</summary>
           <p>Deadlock is a Valve trademark and this is unofficial</p>
         </details>
-    </div>
-  </section>
+      </div>
+    </section>
+  </main>
+</div>
 
-  <section>
-    <p class="eyebrow">The machine reading</p>
-    <div class="surface panel" data-contour="card">
-      <p>cua-driver answered as a physical host and the Axis returned 200</p>
-      <p class="fine">TLS True and the driver task is in the ledger</p>
-    </div>
-  </section>
+<footer class="foot">
+  <span class="mono">Unofficial fan project with no bundled game files</span>
+  <a class="mono" href="https://github.com/alacripose/deadlock-classic">GitHub</a>
+  <a class="mono" href="https://github.com/alacripose/deadlock-classic/blob/main/LICENSE">MIT licence</a>
+</footer>
 
-  <footer>
-    <p>Unofficial fan project with no bundled game files</p>
-    <div class="foot-links">
-      <a href="https://github.com/alacripose/deadlock-classic">GitHub</a>
-      <a href="https://github.com/alacripose/deadlock-classic/blob/main/LICENSE">MIT licence</a>
-    </div>
-  </footer>
-</main>
+<script src="app.js"></script>
 <script type="module">
-  import { loadContour, fillContours } from "./contour.js?v=3b495f8b5e";
+  import { loadContour, fillContours, auditSurfaces } from "./contour.js?v=a311dde6e2";
+  const draw = () => {
+    fillContours(document);
+    const refused = auditSurfaces(document);
+    document.body.dataset.contourAudit = refused ? "refused:" + refused : "held";
+  };
   await loadContour("./contour.json?v=57eac3ff2a");
-  fillContours(document);
-  new ResizeObserver(() => fillContours(document)).observe(document.body);
+  draw();
+  new ResizeObserver(draw).observe(document.body);
+  document.querySelector(".rail").addEventListener("click", () => requestAnimationFrame(draw));
 </script>
 </body>
 </html>

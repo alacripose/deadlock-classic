@@ -1,0 +1,135 @@
+{
+  "schema": "deadlock-classic.landing-standards/1",
+  "source": "https://gist.github.com/birep/bb865b2799d3f86d55fde62d7911afbb",
+  "measured": "2026-12-07",
+  "note": "Each rule is read by tools/landing.py at generation and at check time. A rule that refuses names itself and the file line or copy key it found.",
+  "states": {
+    "exceptional": [
+      "partial",
+      "missing",
+      "expired",
+      "refused"
+    ]
+  },
+  "rules": [
+    {
+      "id": "S1-no-eyebrow",
+      "rule": "A heading is not preceded by a decorative label.",
+      "check": "eyebrow",
+      "max": 0,
+      "refusal": "landing-eyebrow-present"
+    },
+    {
+      "id": "S2-no-index-furniture",
+      "rule": "A card does not carry a number declared as part of a series.",
+      "check": "series",
+      "max": 0,
+      "refusal": "landing-index-present"
+    },
+    {
+      "id": "S3-no-context-leak",
+      "rule": "No visible string names the build, the host, the test count or the evidence stack.",
+      "check": "words",
+      "words": [
+        "axis",
+        "blake3",
+        "cua",
+        "devkit",
+        "digest",
+        "family",
+        "heartbeat",
+        "ledger",
+        "pinned",
+        "prose",
+        "receipt",
+        "sweep",
+        "telemetry",
+        "tls",
+        "unit test"
+      ],
+      "refusal": "landing-context-leak"
+    },
+    {
+      "id": "S4-badge-only-for-exception",
+      "rule": "An emphasised state is one the register calls exceptional.",
+      "check": "badge",
+      "markers": [
+        "pill",
+        "badge",
+        "attention",
+        "dot"
+      ],
+      "refusal": "landing-badge-on-normal-state"
+    },
+    {
+      "id": "S5-no-unmotivated-motion",
+      "rule": "Hover and motion attach to a thing a person can act on.",
+      "check": "motion",
+      "interactive": [
+        "a",
+        "button",
+        "summary",
+        "input",
+        "select",
+        "textarea"
+      ],
+      "refusal": "landing-motion-unmotivated"
+    },
+    {
+      "id": "S6-flat-ground",
+      "rule": "The page ground is one flat colour.",
+      "check": "ground",
+      "banned": [
+        "radial-gradient",
+        "#6366f1",
+        "#8b5cf6",
+        "aurora"
+      ],
+      "refusal": "landing-ground-gradient"
+    },
+    {
+      "id": "S7-no-emoji",
+      "rule": "No emoji stands in for an icon or a word.",
+      "check": "emoji",
+      "refusal": "landing-emoji-present"
+    },
+    {
+      "id": "S8-every-string-attributed",
+      "rule": "Every visible string comes from a copy key or a pin row.",
+      "check": "attribution",
+      "refusal": "landing-string-unattributed"
+    },
+    {
+      "id": "S9-sweep-is-a-value",
+      "rule": "The sweep digest rides as data on the claim and never as spoken copy.",
+      "check": "sweep",
+      "refusal": "landing-sweep-absent"
+    },
+    {
+      "id": "S10-plain-copy",
+      "rule": "Copy uses plain nouns and verbs, not marketing verbs.",
+      "check": "marketing",
+      "words": [
+        "cutting-edge",
+        "elevate",
+        "empower",
+        "intuitive",
+        "next-generation",
+        "seamless",
+        "streamline",
+        "supercharge",
+        "transform",
+        "unleash",
+        "unlock"
+      ],
+      "refusal": "landing-marketing-copy"
+    },
+    {
+      "id": "S11-no-card-grid",
+      "rule": "Repeated facts are separated by spacing and rules, not a grid of cards.",
+      "check": "cards",
+      "min": 3,
+      "refusal": "landing-card-grid"
+    }
+  ]
+}

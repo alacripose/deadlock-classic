@@ -1,67 +1,1203 @@
 {
   "schema": "deadlock-classic.landing-copy/1",
   "reading": {
-    "tests": 163,
+    "tests": 176,
     "host": "cua-driver",
     "virt": "none",
     "axis": "200",
     "display": ":0",
     "resolution": "1024x768",
     "tls": "True",
-    "task": "task-0650"
+    "task": "task-0715"
   },
-  "prose": "34f96353c481a04c5d9c4e1a754a556a87f0efdff21467f68e27977f732aee1c",
+  "prose": "19f3c0482acbff876a96fe07a22a5f4357ef29dac41a4960f2498c1a6c2c0d4a",
   "gate": {
     "schema": "popit.cua-devkit-prose/1",
-    "visible": 38,
+    "visible": 78,
     "problems": [],
-    "seal": "34f96353c481a04c5d9c4e1a754a556a87f0efdff21467f68e27977f732aee1c",
+    "seal": "ab15f8ad89b1b0b50b8ea73c7d01d05d3129f2d1f9b04fc02c7f3e7acfe1653d",
+    "state": "held",
+    "sweep": {
+      "digest": "blake3:2f3787be2015",
+      "row": "deadlock-classic",
+      "carried": "data-sweep-digest and data-sweep-row",
+      "missing": [],
+      "state": "held"
+    },
+    "surface": {
+      "strings": 28,
+      "sha256": "682d23f38e5e0030aacefc80e71836bc4a08e071e163987d33881442b5c903bf"
+    },
+    "standards": {
+      "schema": "deadlock-classic.landing-standards/1",
+      "register": "site/landing-standards.json",
+      "digest": "sha256:10b3d43984dc2940b283bfae4d882f9a7b3067641b8c31054345ac209a9021db",
+      "source": "https://gist.github.com/birep/bb865b2799d3f86d55fde62d7911afbb",
+      "state": "held",
+      "rules": [
+        {
+          "id": "S1-no-eyebrow",
+          "rule": "A heading is not preceded by a decorative label.",
+          "refusal": "landing-eyebrow-present",
+          "state": "held",
+          "where": [
+            {
+              "file": "site/index.html",
+              "lines": "1-350",
+              "constraint": {
+                "check": "eyebrow",
+                "subject": "class=\"eyebrow\"",
+                "max": 0
+              },
+              "matches": 0
+            }
+          ],
+          "scan": [
+            {
+              "file": "site/index.html",
+              "lines": "1-350",
+              "constraint": {
+                "check": "eyebrow",
+                "subject": "class=\"eyebrow\"",
+                "max": 0
+              },
+              "matches": 0
+            }
+          ],
+          "detail": "0 match(es) against site/index.html:1-350; constraint {\"check\": \"eyebrow\", \"max\": 0, \"subject\": \"class=\\\"eyebrow\\\"\"}"
+        },
+        {
+          "id": "S2-no-index-furniture",
+          "rule": "A card does not carry a number declared as part of a series.",
+          "refusal": "landing-index-present",
+          "state": "held",
+          "where": [
+            {
+              "file": "site/index.html",
+              "lines": "1-350",
+              "constraint": {
+                "check": "series",
+                "subject": "class=\"card-index\"",
+                "max": 0
+              },
+              "matches": 0
+            }
+          ],
+          "scan": [
+            {
+              "file": "site/index.html",
+              "lines": "1-350",
+              "constraint": {
+                "check": "series",
+                "subject": "class=\"card-index\"",
+                "max": 0
+              },
+              "matches": 0
+            }
+          ],
+          "detail": "0 match(es) against site/index.html:1-350; constraint {\"check\": \"series\", \"max\": 0, \"subject\": \"class=\\\"card-index\\\"\"}"
+        },
+        {
+          "id": "S3-no-context-leak",
+          "rule": "No visible string names the build, the host, the test count or the evidence stack.",
+          "refusal": "landing-context-leak",
+          "state": "held",
+          "where": [
+            {
+              "file": "site/landing-copy.json",
+              "lines": "1-1185",
+              "constraint": {
+                "check": "words",
+                "subject": "the copy values and the page surface text",
+                "words": [
+                  "axis",
+                  "blake3",
+                  "cua",
+                  "devkit",
+                  "digest",
+                  "family",
+                  "heartbeat",
+                  "ledger",
+                  "pinned",
+                  "prose",
+                  "receipt",
+                  "sweep",
+                  "telemetry",
+                  "tls",
+                  "unit test"
+                ]
+              },
+              "matches": 0
+            },
+            {
+              "file": "site/index.html",
+              "lines": "1-350",
+              "constraint": {
+                "check": "words",
+                "subject": "the copy values and the page surface text",
+                "words": [
+                  "axis",
+                  "blake3",
+                  "cua",
+                  "devkit",
+                  "digest",
+                  "family",
+                  "heartbeat",
+                  "ledger",
+                  "pinned",
+                  "prose",
+                  "receipt",
+                  "sweep",
+                  "telemetry",
+                  "tls",
+                  "unit test"
+                ]
+              },
+              "matches": 0
+            }
+          ],
+          "scan": [
+            {
+              "file": "site/landing-copy.json",
+              "lines": "1-1185",
+              "constraint": {
+                "check": "words",
+                "subject": "the copy values and the page surface text",
+                "words": [
+                  "axis",
+                  "blake3",
+                  "cua",
+                  "devkit",
+                  "digest",
+                  "family",
+                  "heartbeat",
+                  "ledger",
+                  "pinned",
+                  "prose",
+                  "receipt",
+                  "sweep",
+                  "telemetry",
+                  "tls",
+                  "unit test"
+                ]
+              },
+              "matches": 0
+            },
+            {
+              "file": "site/index.html",
+              "lines": "1-350",
+              "constraint": {
+                "check": "words",
+                "subject": "the copy values and the page surface text",
+                "words": [
+                  "axis",
+                  "blake3",
+                  "cua",
+                  "devkit",
+                  "digest",
+                  "family",
+                  "heartbeat",
+                  "ledger",
+                  "pinned",
+                  "prose",
+                  "receipt",
+                  "sweep",
+                  "telemetry",
+                  "tls",
+                  "unit test"
+                ]
+              },
+              "matches": 0
+            }
+          ],
+          "detail": "0 match(es) against site/landing-copy.json:1-1185, site/index.html:1-350; constraint {\"check\": \"words\", \"subject\": \"the copy values and the page surface text\", \"words\": [\"axis\", \"blake3\", \"cua\", \"devkit\", \"digest\", \"family\", \"heartbeat\", \"ledger\", \"pinned\", \"prose\", \"receipt\", \"sweep\", \"telemetry\", \"tls\", \"unit test\"]}"
+        },
+        {
+          "id": "S4-badge-only-for-exception",
+          "rule": "An emphasised state is one the register calls exceptional.",
+          "refusal": "landing-badge-on-normal-state",
+          "state": "held",
+          "where": [
+            {
+              "file": "site/index.html",
+              "lines": "1-350",
+              "constraint": {
+                "check": "badge",
+                "subject": "class markers on visible elements",
+                "markers": [
+                  "pill",
+                  "badge",
+                  "attention",
+                  "dot"
+                ]
+              },
+              "matches": 0
+            }
+          ],
+          "scan": [
+            {
+              "file": "site/index.html",
+              "lines": "1-350",
+              "constraint": {
+                "check": "badge",
+                "subject": "class markers on visible elements",
+                "markers": [
+                  "pill",
+                  "badge",
+                  "attention",
+                  "dot"
+                ]
+              },
+              "matches": 0
+            }
+          ],
+          "detail": "0 match(es) against site/index.html:1-350; constraint {\"check\": \"badge\", \"markers\": [\"pill\", \"badge\", \"attention\", \"dot\"], \"subject\": \"class markers on visible elements\"}"
+        },
+        {
+          "id": "S5-no-unmotivated-motion",
+          "rule": "Hover and motion attach to a thing a person can act on.",
+          "refusal": "landing-motion-unmotivated",
+          "state": "held",
+          "where": [
+            {
+              "file": "site/index.html",
+              "lines": "1-350",
+              "constraint": {
+                "check": "motion",
+                "subject": "hover, transition, animation and keyframe lines",
+                "interactive": [
+                  "a",
+                  "button",
+                  "summary",
+                  "input",
+                  "select",
+                  "textarea"
+                ]
+              },
+              "matches": 0
+            }
+          ],
+          "scan": [
+            {
+              "file": "site/index.html",
+              "lines": "1-350",
+              "constraint": {
+                "check": "motion",
+                "subject": "hover, transition, animation and keyframe lines",
+                "interactive": [
+                  "a",
+                  "button",
+                  "summary",
+                  "input",
+                  "select",
+                  "textarea"
+                ]
+              },
+              "matches": 0
+            }
+          ],
+          "detail": "0 match(es) against site/index.html:1-350; constraint {\"check\": \"motion\", \"interactive\": [\"a\", \"button\", \"summary\", \"input\", \"select\", \"textarea\"], \"subject\": \"hover, transition, animation and keyframe lines\"}"
+        },
+        {
+          "id": "S6-flat-ground",
+          "rule": "The page ground is one flat colour.",
+          "refusal": "landing-ground-gradient",
+          "state": "held",
+          "where": [
+            {
+              "file": "site/index.html",
+              "lines": "1-350",
+              "constraint": {
+                "check": "ground",
+                "subject": "the page for banned ground markers",
+                "banned": [
+                  "radial-gradient",
+                  "#6366f1",
+                  "#8b5cf6",
+                  "aurora"
+                ]
+              },
+              "matches": 0
+            }
+          ],
+          "scan": [
+            {
+              "file": "site/index.html",
+              "lines": "1-350",
+              "constraint": {
+                "check": "ground",
+                "subject": "the page for banned ground markers",
+                "banned": [
+                  "radial-gradient",
+                  "#6366f1",
+                  "#8b5cf6",
+                  "aurora"
+                ]
+              },
+              "matches": 0
+            }
+          ],
+          "detail": "0 match(es) against site/index.html:1-350; constraint {\"banned\": [\"radial-gradient\", \"#6366f1\", \"#8b5cf6\", \"aurora\"], \"check\": \"ground\", \"subject\": \"the page for banned ground markers\"}"
+        },
+        {
+          "id": "S7-no-emoji",
+          "rule": "No emoji stands in for an icon or a word.",
+          "refusal": "landing-emoji-present",
+          "state": "held",
+          "where": [
+            {
+              "file": "site/landing-copy.json",
+              "lines": "1-1185",
+              "constraint": {
+                "check": "emoji",
+                "subject": "unicode emoji ranges in copy and surface text"
+              },
+              "matches": 0
+            },
+            {
+              "file": "site/index.html",
+              "lines": "1-350",
+              "constraint": {
+                "check": "emoji",
+                "subject": "unicode emoji ranges in copy and surface text"
+              },
+              "matches": 0
+            }
+          ],
+          "scan": [
+            {
+              "file": "site/landing-copy.json",
+              "lines": "1-1185",
+              "constraint": {
+                "check": "emoji",
+                "subject": "unicode emoji ranges in copy and surface text"
+              },
+              "matches": 0
+            },
+            {
+              "file": "site/index.html",
+              "lines": "1-350",
+              "constraint": {
+                "check": "emoji",
+                "subject": "unicode emoji ranges in copy and surface text"
+              },
+              "matches": 0
+            }
+          ],
+          "detail": "0 match(es) against site/landing-copy.json:1-1185, site/index.html:1-350; constraint {\"check\": \"emoji\", \"subject\": \"unicode emoji ranges in copy and surface text\"}"
+        },
+        {
+          "id": "S8-every-string-attributed",
+          "rule": "Every visible string comes from a copy key or a pin row.",
+          "refusal": "landing-string-unattributed",
+          "state": "held",
+          "where": [
+            {
+              "file": "site/index.html",
+              "lines": "1-350",
+              "constraint": {
+                "check": "attribution",
+                "subject": "pin checklist, faq and status rows against the page surface"
+              },
+              "matches": 0
+            }
+          ],
+          "scan": [
+            {
+              "file": "site/index.html",
+              "lines": "1-350",
+              "constraint": {
+                "check": "attribution",
+                "subject": "pin checklist, faq and status rows against the page surface"
+              },
+              "matches": 0
+            }
+          ],
+          "detail": "0 match(es) against site/index.html:1-350; constraint {\"check\": \"attribution\", \"subject\": \"pin checklist, faq and status rows against the page surface\"}"
+        },
+        {
+          "id": "S9-sweep-is-a-value",
+          "rule": "The sweep digest rides as data on the claim and never as spoken copy.",
+          "refusal": "landing-sweep-absent",
+          "state": "held",
+          "where": [
+            {
+              "file": "site/index.html",
+              "lines": "1-350",
+              "constraint": {
+                "check": "sweep",
+                "subject": "data-sweep-digest and data-sweep-row on the status surface"
+              },
+              "matches": 0
+            }
+          ],
+          "scan": [
+            {
+              "file": "site/index.html",
+              "lines": "1-350",
+              "constraint": {
+                "check": "sweep",
+                "subject": "data-sweep-digest and data-sweep-row on the status surface"
+              },
+              "matches": 0
+            }
+          ],
+          "detail": "2 token(s) present against site/index.html:1-350; constraint {\"check\": \"sweep\", \"subject\": \"data-sweep-digest and data-sweep-row on the status surface\"}"
+        },
+        {
+          "id": "S10-plain-copy",
+          "rule": "Copy uses plain nouns and verbs, not marketing verbs.",
+          "refusal": "landing-marketing-copy",
+          "state": "held",
+          "where": [
+            {
+              "file": "site/landing-copy.json",
+              "lines": "1-1185",
+              "constraint": {
+                "check": "marketing",
+                "subject": "the copy values and the page surface text",
+                "words": [
+                  "cutting-edge",
+                  "elevate",
+                  "empower",
+                  "intuitive",
+                  "next-generation",
+                  "seamless",
+                  "streamline",
+                  "supercharge",
+                  "transform",
+                  "unleash",
+                  "unlock"
+                ]
+              },
+              "matches": 0
+            },
+            {
+              "file": "site/index.html",
+              "lines": "1-350",
+              "constraint": {
+                "check": "marketing",
+                "subject": "the copy values and the page surface text",
+                "words": [
+                  "cutting-edge",
+                  "elevate",
+                  "empower",
+                  "intuitive",
+                  "next-generation",
+                  "seamless",
+                  "streamline",
+                  "supercharge",
+                  "transform",
+                  "unleash",
+                  "unlock"
+                ]
+              },
+              "matches": 0
+            }
+          ],
+          "scan": [
+            {
+              "file": "site/landing-copy.json",
+              "lines": "1-1185",
+              "constraint": {
+                "check": "marketing",
+                "subject": "the copy values and the page surface text",
+                "words": [
+                  "cutting-edge",
+                  "elevate",
+                  "empower",
+                  "intuitive",
+                  "next-generation",
+                  "seamless",
+                  "streamline",
+                  "supercharge",
+                  "transform",
+                  "unleash",
+                  "unlock"
+                ]
+              },
+              "matches": 0
+            },
+            {
+              "file": "site/index.html",
+              "lines": "1-350",
+              "constraint": {
+                "check": "marketing",
+                "subject": "the copy values and the page surface text",
+                "words": [
+                  "cutting-edge",
+                  "elevate",
+                  "empower",
+                  "intuitive",
+                  "next-generation",
+                  "seamless",
+                  "streamline",
+                  "supercharge",
+                  "transform",
+                  "unleash",
+                  "unlock"
+                ]
+              },
+              "matches": 0
+            }
+          ],
+          "detail": "0 match(es) against site/landing-copy.json:1-1185, site/index.html:1-350; constraint {\"check\": \"marketing\", \"subject\": \"the copy values and the page surface text\", \"words\": [\"cutting-edge\", \"elevate\", \"empower\", \"intuitive\", \"next-generation\", \"seamless\", \"streamline\", \"supercharge\", \"transform\", \"unleash\", \"unlock\"]}"
+        },
+        {
+          "id": "S11-no-card-grid",
+          "rule": "Repeated facts are separated by spacing and rules, not a grid of cards.",
+          "refusal": "landing-card-grid",
+          "state": "held",
+          "where": [
+            {
+              "file": "site/index.html",
+              "lines": "1-350",
+              "constraint": {
+                "check": "cards",
+                "subject": "<div class=\"grid\"> runs",
+                "min": 3
+              },
+              "matches": 0
+            }
+          ],
+          "scan": [
+            {
+              "file": "site/index.html",
+              "lines": "1-350",
+              "constraint": {
+                "check": "cards",
+                "subject": "<div class=\"grid\"> runs",
+                "min": 3
+              },
+              "matches": 0
+            }
+          ],
+          "detail": "0 match(es) against site/index.html:1-350; constraint {\"check\": \"cards\", \"min\": 3, \"subject\": \"<div class=\\\"grid\\\"> runs\"}"
+        }
+      ]
+    }
+  },
+  "sweep": {
+    "digest": "blake3:2f3787be2015",
+    "row": "deadlock-classic",
+    "carried": "data-sweep-digest and data-sweep-row",
+    "missing": [],
     "state": "held"
   },
+  "surface": {
+    "strings": 28,
+    "sha256": "682d23f38e5e0030aacefc80e71836bc4a08e071e163987d33881442b5c903bf"
+  },
+  "standards": {
+    "schema": "deadlock-classic.landing-standards/1",
+    "register": "site/landing-standards.json",
+    "digest": "sha256:10b3d43984dc2940b283bfae4d882f9a7b3067641b8c31054345ac209a9021db",
+    "source": "https://gist.github.com/birep/bb865b2799d3f86d55fde62d7911afbb",
+    "state": "held",
+    "rules": [
+      {
+        "id": "S1-no-eyebrow",
+        "rule": "A heading is not preceded by a decorative label.",
+        "refusal": "landing-eyebrow-present",
+        "state": "held",
+        "where": [
+          {
+            "file": "site/index.html",
+            "lines": "1-350",
+            "constraint": {
+              "check": "eyebrow",
+              "subject": "class=\"eyebrow\"",
+              "max": 0
+            },
+            "matches": 0
+          }
+        ],
+        "scan": [
+          {
+            "file": "site/index.html",
+            "lines": "1-350",
+            "constraint": {
+              "check": "eyebrow",
+              "subject": "class=\"eyebrow\"",
+              "max": 0
+            },
+            "matches": 0
+          }
+        ],
+        "detail": "0 match(es) against site/index.html:1-350; constraint {\"check\": \"eyebrow\", \"max\": 0, \"subject\": \"class=\\\"eyebrow\\\"\"}"
+      },
+      {
+        "id": "S2-no-index-furniture",
+        "rule": "A card does not carry a number declared as part of a series.",
+        "refusal": "landing-index-present",
+        "state": "held",
+        "where": [
+          {
+            "file": "site/index.html",
+            "lines": "1-350",
+            "constraint": {
+              "check": "series",
+              "subject": "class=\"card-index\"",
+              "max": 0
+            },
+            "matches": 0
+          }
+        ],
+        "scan": [
+          {
+            "file": "site/index.html",
+            "lines": "1-350",
+            "constraint": {
+              "check": "series",
+              "subject": "class=\"card-index\"",
+              "max": 0
+            },
+            "matches": 0
+          }
+        ],
+        "detail": "0 match(es) against site/index.html:1-350; constraint {\"check\": \"series\", \"max\": 0, \"subject\": \"class=\\\"card-index\\\"\"}"
+      },
+      {
+        "id": "S3-no-context-leak",
+        "rule": "No visible string names the build, the host, the test count or the evidence stack.",
+        "refusal": "landing-context-leak",
+        "state": "held",
+        "where": [
+          {
+            "file": "site/landing-copy.json",
+            "lines": "1-1185",
+            "constraint": {
+              "check": "words",
+              "subject": "the copy values and the page surface text",
+              "words": [
+                "axis",
+                "blake3",
+                "cua",
+                "devkit",
+                "digest",
+                "family",
+                "heartbeat",
+                "ledger",
+                "pinned",
+                "prose",
+                "receipt",
+                "sweep",
+                "telemetry",
+                "tls",
+                "unit test"
+              ]
+            },
+            "matches": 0
+          },
+          {
+            "file": "site/index.html",
+            "lines": "1-350",
+            "constraint": {
+              "check": "words",
+              "subject": "the copy values and the page surface text",
+              "words": [
+                "axis",
+                "blake3",
+                "cua",
+                "devkit",
+                "digest",
+                "family",
+                "heartbeat",
+                "ledger",
+                "pinned",
+                "prose",
+                "receipt",
+                "sweep",
+                "telemetry",
+                "tls",
+                "unit test"
+              ]
+            },
+            "matches": 0
+          }
+        ],
+        "scan": [
+          {
+            "file": "site/landing-copy.json",
+            "lines": "1-1185",
+            "constraint": {
+              "check": "words",
+              "subject": "the copy values and the page surface text",
+              "words": [
+                "axis",
+                "blake3",
+                "cua",
+                "devkit",
+                "digest",
+                "family",
+                "heartbeat",
+                "ledger",
+                "pinned",
+                "prose",
+                "receipt",
+                "sweep",
+                "telemetry",
+                "tls",
+                "unit test"
+              ]
+            },
+            "matches": 0
+          },
+          {
+            "file": "site/index.html",
+            "lines": "1-350",
+            "constraint": {
+              "check": "words",
+              "subject": "the copy values and the page surface text",
+              "words": [
+                "axis",
+                "blake3",
+                "cua",
+                "devkit",
+                "digest",
+                "family",
+                "heartbeat",
+                "ledger",
+                "pinned",
+                "prose",
+                "receipt",
+                "sweep",
+                "telemetry",
+                "tls",
+                "unit test"
+              ]
+            },
+            "matches": 0
+          }
+        ],
+        "detail": "0 match(es) against site/landing-copy.json:1-1185, site/index.html:1-350; constraint {\"check\": \"words\", \"subject\": \"the copy values and the page surface text\", \"words\": [\"axis\", \"blake3\", \"cua\", \"devkit\", \"digest\", \"family\", \"heartbeat\", \"ledger\", \"pinned\", \"prose\", \"receipt\", \"sweep\", \"telemetry\", \"tls\", \"unit test\"]}"
+      },
+      {
+        "id": "S4-badge-only-for-exception",
+        "rule": "An emphasised state is one the register calls exceptional.",
+        "refusal": "landing-badge-on-normal-state",
+        "state": "held",
+        "where": [
+          {
+            "file": "site/index.html",
+            "lines": "1-350",
+            "constraint": {
+              "check": "badge",
+              "subject": "class markers on visible elements",
+              "markers": [
+                "pill",
+                "badge",
+                "attention",
+                "dot"
+              ]
+            },
+            "matches": 0
+          }
+        ],
+        "scan": [
+          {
+            "file": "site/index.html",
+            "lines": "1-350",
+            "constraint": {
+              "check": "badge",
+              "subject": "class markers on visible elements",
+              "markers": [
+                "pill",
+                "badge",
+                "attention",
+                "dot"
+              ]
+            },
+            "matches": 0
+          }
+        ],
+        "detail": "0 match(es) against site/index.html:1-350; constraint {\"check\": \"badge\", \"markers\": [\"pill\", \"badge\", \"attention\", \"dot\"], \"subject\": \"class markers on visible elements\"}"
+      },
+      {
+        "id": "S5-no-unmotivated-motion",
+        "rule": "Hover and motion attach to a thing a person can act on.",
+        "refusal": "landing-motion-unmotivated",
+        "state": "held",
+        "where": [
+          {
+            "file": "site/index.html",
+            "lines": "1-350",
+            "constraint": {
+              "check": "motion",
+              "subject": "hover, transition, animation and keyframe lines",
+              "interactive": [
+                "a",
+                "button",
+                "summary",
+                "input",
+                "select",
+                "textarea"
+              ]
+            },
+            "matches": 0
+          }
+        ],
+        "scan": [
+          {
+            "file": "site/index.html",
+            "lines": "1-350",
+            "constraint": {
+              "check": "motion",
+              "subject": "hover, transition, animation and keyframe lines",
+              "interactive": [
+                "a",
+                "button",
+                "summary",
+                "input",
+                "select",
+                "textarea"
+              ]
+            },
+            "matches": 0
+          }
+        ],
+        "detail": "0 match(es) against site/index.html:1-350; constraint {\"check\": \"motion\", \"interactive\": [\"a\", \"button\", \"summary\", \"input\", \"select\", \"textarea\"], \"subject\": \"hover, transition, animation and keyframe lines\"}"
+      },
+      {
+        "id": "S6-flat-ground",
+        "rule": "The page ground is one flat colour.",
+        "refusal": "landing-ground-gradient",
+        "state": "held",
+        "where": [
+          {
+            "file": "site/index.html",
+            "lines": "1-350",
+            "constraint": {
+              "check": "ground",
+              "subject": "the page for banned ground markers",
+              "banned": [
+                "radial-gradient",
+                "#6366f1",
+                "#8b5cf6",
+                "aurora"
+              ]
+            },
+            "matches": 0
+          }
+        ],
+        "scan": [
+          {
+            "file": "site/index.html",
+            "lines": "1-350",
+            "constraint": {
+              "check": "ground",
+              "subject": "the page for banned ground markers",
+              "banned": [
+                "radial-gradient",
+                "#6366f1",
+                "#8b5cf6",
+                "aurora"
+              ]
+            },
+            "matches": 0
+          }
+        ],
+        "detail": "0 match(es) against site/index.html:1-350; constraint {\"banned\": [\"radial-gradient\", \"#6366f1\", \"#8b5cf6\", \"aurora\"], \"check\": \"ground\", \"subject\": \"the page for banned ground markers\"}"
+      },
+      {
+        "id": "S7-no-emoji",
+        "rule": "No emoji stands in for an icon or a word.",
+        "refusal": "landing-emoji-present",
+        "state": "held",
+        "where": [
+          {
+            "file": "site/landing-copy.json",
+            "lines": "1-1185",
+            "constraint": {
+              "check": "emoji",
+              "subject": "unicode emoji ranges in copy and surface text"
+            },
+            "matches": 0
+          },
+          {
+            "file": "site/index.html",
+            "lines": "1-350",
+            "constraint": {
+              "check": "emoji",
+              "subject": "unicode emoji ranges in copy and surface text"
+            },
+            "matches": 0
+          }
+        ],
+        "scan": [
+          {
+            "file": "site/landing-copy.json",
+            "lines": "1-1185",
+            "constraint": {
+              "check": "emoji",
+              "subject": "unicode emoji ranges in copy and surface text"
+            },
+            "matches": 0
+          },
+          {
+            "file": "site/index.html",
+            "lines": "1-350",
+            "constraint": {
+              "check": "emoji",
+              "subject": "unicode emoji ranges in copy and surface text"
+            },
+            "matches": 0
+          }
+        ],
+        "detail": "0 match(es) against site/landing-copy.json:1-1185, site/index.html:1-350; constraint {\"check\": \"emoji\", \"subject\": \"unicode emoji ranges in copy and surface text\"}"
+      },
+      {
+        "id": "S8-every-string-attributed",
+        "rule": "Every visible string comes from a copy key or a pin row.",
+        "refusal": "landing-string-unattributed",
+        "state": "held",
+        "where": [
+          {
+            "file": "site/index.html",
+            "lines": "1-350",
+            "constraint": {
+              "check": "attribution",
+              "subject": "pin checklist, faq and status rows against the page surface"
+            },
+            "matches": 0
+          }
+        ],
+        "scan": [
+          {
+            "file": "site/index.html",
+            "lines": "1-350",
+            "constraint": {
+              "check": "attribution",
+              "subject": "pin checklist, faq and status rows against the page surface"
+            },
+            "matches": 0
+          }
+        ],
+        "detail": "0 match(es) against site/index.html:1-350; constraint {\"check\": \"attribution\", \"subject\": \"pin checklist, faq and status rows against the page surface\"}"
+      },
+      {
+        "id": "S9-sweep-is-a-value",
+        "rule": "The sweep digest rides as data on the claim and never as spoken copy.",
+        "refusal": "landing-sweep-absent",
+        "state": "held",
+        "where": [
+          {
+            "file": "site/index.html",
+            "lines": "1-350",
+            "constraint": {
+              "check": "sweep",
+              "subject": "data-sweep-digest and data-sweep-row on the status surface"
+            },
+            "matches": 0
+          }
+        ],
+        "scan": [
+          {
+            "file": "site/index.html",
+            "lines": "1-350",
+            "constraint": {
+              "check": "sweep",
+              "subject": "data-sweep-digest and data-sweep-row on the status surface"
+            },
+            "matches": 0
+          }
+        ],
+        "detail": "2 token(s) present against site/index.html:1-350; constraint {\"check\": \"sweep\", \"subject\": \"data-sweep-digest and data-sweep-row on the status surface\"}"
+      },
+      {
+        "id": "S10-plain-copy",
+        "rule": "Copy uses plain nouns and verbs, not marketing verbs.",
+        "refusal": "landing-marketing-copy",
+        "state": "held",
+        "where": [
+          {
+            "file": "site/landing-copy.json",
+            "lines": "1-1185",
+            "constraint": {
+              "check": "marketing",
+              "subject": "the copy values and the page surface text",
+              "words": [
+                "cutting-edge",
+                "elevate",
+                "empower",
+                "intuitive",
+                "next-generation",
+                "seamless",
+                "streamline",
+                "supercharge",
+                "transform",
+                "unleash",
+                "unlock"
+              ]
+            },
+            "matches": 0
+          },
+          {
+            "file": "site/index.html",
+            "lines": "1-350",
+            "constraint": {
+              "check": "marketing",
+              "subject": "the copy values and the page surface text",
+              "words": [
+                "cutting-edge",
+                "elevate",
+                "empower",
+                "intuitive",
+                "next-generation",
+                "seamless",
+                "streamline",
+                "supercharge",
+                "transform",
+                "unleash",
+                "unlock"
+              ]
+            },
+            "matches": 0
+          }
+        ],
+        "scan": [
+          {
+            "file": "site/landing-copy.json",
+            "lines": "1-1185",
+            "constraint": {
+              "check": "marketing",
+              "subject": "the copy values and the page surface text",
+              "words": [
+                "cutting-edge",
+                "elevate",
+                "empower",
+                "intuitive",
+                "next-generation",
+                "seamless",
+                "streamline",
+                "supercharge",
+                "transform",
+                "unleash",
+                "unlock"
+              ]
+            },
+            "matches": 0
+          },
+          {
+            "file": "site/index.html",
+            "lines": "1-350",
+            "constraint": {
+              "check": "marketing",
+              "subject": "the copy values and the page surface text",
+              "words": [
+                "cutting-edge",
+                "elevate",
+                "empower",
+                "intuitive",
+                "next-generation",
+                "seamless",
+                "streamline",
+                "supercharge",
+                "transform",
+                "unleash",
+                "unlock"
+              ]
+            },
+            "matches": 0
+          }
+        ],
+        "detail": "0 match(es) against site/landing-copy.json:1-1185, site/index.html:1-350; constraint {\"check\": \"marketing\", \"subject\": \"the copy values and the page surface text\", \"words\": [\"cutting-edge\", \"elevate\", \"empower\", \"intuitive\", \"next-generation\", \"seamless\", \"streamline\", \"supercharge\", \"transform\", \"unleash\", \"unlock\"]}"
+      },
+      {
+        "id": "S11-no-card-grid",
+        "rule": "Repeated facts are separated by spacing and rules, not a grid of cards.",
+        "refusal": "landing-card-grid",
+        "state": "held",
+        "where": [
+          {
+            "file": "site/index.html",
+            "lines": "1-350",
+            "constraint": {
+              "check": "cards",
+              "subject": "<div class=\"grid\"> runs",
+              "min": 3
+            },
+            "matches": 0
+          }
+        ],
+        "scan": [
+          {
+            "file": "site/index.html",
+            "lines": "1-350",
+            "constraint": {
+              "check": "cards",
+              "subject": "<div class=\"grid\"> runs",
+              "min": 3
+            },
+            "matches": 0
+          }
+        ],
+        "detail": "0 match(es) against site/index.html:1-350; constraint {\"check\": \"cards\", \"min\": 3, \"subject\": \"<div class=\\\"grid\\\"> runs\"}"
+      }
+    ]
+  },
   "assets": {
-    "contour.js": "3b495f8b5e9ea87d33579c3aacd244179a92c08c692736e998edb5538ce9b833",
+    "contour.js": "a311dde6e2c15df62172bd8a145ffaf676a842912727b5ff9a1b077e8246d14e",
     "contour.json": "57eac3ff2a27638d10c48f2bf6a1399ec71a2256964d415b130812a39ca05b07",
     "controls.css": "36758df71fde7f3b719cffdfb3168a42f8840137ce55400a40ec6b52e7c543d0"
   },
-  "build": "2ef951aa7283600788f709ed56abfa6c48193ecaccdc6b95482c2dd6b1f3745f",
+  "build": "4ac480f102f22f4666515153e518eb0d14a629eb1b9241053a9a6dbab21548f3",
+  "generated": {
+    "manifest.webmanifest": "4369882b7325348ce422db024fdec2207880d9bfbf90562bf2bb977af9b3697e",
+    "sw.js": "60cd1be9ac8ddb181ee1361a6f2be6bf6db25c2b3b082ad7442920f7557deff6",
+    "app.js": "dd6034d1991095a52c2ba6defb28a7c2c465c804b28e8f0bc51148bbf16b0348",
+    "icon.svg": "0ee22f1fbf4f84b0e743f9d35636992cf8915b95d548690880355810c135c207"
+  },
   "copy": {
-    "title": "Deadlock Classic on CSDK13",
-    "description": "A community rebuild of the May 2024 Deadlock sandbox on CSDK13",
-    "eyebrow": "CSDK13, May 2024, four lanes",
+    "title": "Deadlock Classic on Cee Ess Dee Kay thirteen",
+    "short_name": "Deadlock",
+    "description": "A community rebuild of the May 2024 Deadlock sandbox",
     "headline": "Deadlock Classic",
-    "lede": "Four lanes, old heroes, old items and old balance on CSDK13",
+    "headline_a": "Deadlock",
+    "headline_b": "Classic",
+    "lede": "Community rebuild of May's sandbox on four old lanes",
+    "state_line": "Four lanes drawn, tool published",
+    "rail_label": "Sections",
     "cta_tool": "Get the tool",
     "cta_status": "Read the status",
-    "fine": "No game files are bundled and a Steam copy is required",
+    "fine": "No game files are bundled",
+    "lanes_heading": "Four lanes, one old patch",
     "lanes_title": "Four lanes",
-    "lanes_body": "The original lane layout returns as a CSDK13 map addon",
+    "lanes_body": "The original lane layout, rebuilt as a map addon",
+    "lanes_caption": "Four lanes, drawn from the old map",
+    "lane_one": "Upper left lane",
+    "lane_one_body": "A route down from the top of the old map",
+    "lane_two": "Upper right lane",
+    "lane_two_body": "The second route down from the top",
+    "lane_three": "Lower left lane",
+    "lane_three_body": "A route from the lower corner into the centre",
+    "lane_four": "Lower right lane",
+    "lane_four_body": "The fourth route into the centre",
     "roster_title": "May 2024 roster",
-    "roster_body": "Heroes and items from the old build, recorded as catalog facts",
+    "roster_body": "Old heroes and items, recorded as catalog facts",
     "numbers_title": "May 2024 numbers",
-    "numbers_body": "Balance values are data and a diff names every stat that moved",
+    "numbers_body": "Balance values are data, and a diff names each move",
     "client_title": "Thin client",
-    "client_body": "Built for the stripped client that mounts CSDK13 addons",
-    "build_title": "Family tools, no fork",
-    "build_body": "The tool stages content and calls the real resource compiler",
+    "client_body": "Built for the stripped client that mounts addons",
+    "build_title": "The tool and the compiler",
+    "build_body": "It stages content and calls the resource compiler",
     "status_title": "What exists today",
-    "status_body": "The tool is built and the May 2024 data is not",
+    "status_body": "The tool is built and the content is not",
+    "th_part": "Part",
+    "th_state": "State",
+    "th_detail": "Detail",
     "download_title": "Tool first, content when ready",
-    "download_body": "The release carries the tool and the original catalog facts",
-    "download_fine": "No playable four-lane build is offered today",
+    "download_body": "The release carries the tool and the catalog facts",
+    "download_fine": "No playable four-lane build is offered yet",
     "cta_release": "Latest release",
     "cta_source": "Source",
+    "github": "GitHub",
     "faq_title": "Questions",
-    "machine_title": "The machine reading",
-    "machine_body": "cua-driver answered as a physical host and the Axis returned 200",
-    "machine_note": "TLS True and the driver task is in the ledger",
-    "sweep_line": "Sweep blake3:2f3787be2015 · deadlock-classic",
-    "sweep_note": "stages held",
     "footer": "Unofficial fan project with no bundled game files",
     "license": "MIT licence",
     "nav_sandbox": "Sandbox",
     "nav_build": "Build",
     "nav_status": "Status",
-    "nav_faq": "FAQ",
-    "rows_note": "163 unit tests cover the tool suite"
+    "nav_faq": "FAQ"
   }
 }
