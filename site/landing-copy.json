@@ -15,7 +15,7 @@
     "schema": "popit.cua-devkit-prose/1",
     "visible": 282,
     "problems": [],
-    "seal": "404149569403d6dca7fbd8b376ac0756d4427d42bbd62f07f77e1728ceb89b9f",
+    "seal": "86cf36c94e1ad41ff079d9c02200a28ec5c6f9fe9da604f0f85d062749eb75aa",
     "state": "held",
     "sweep": {
       "digest": "blake3:2f3787be2015",
@@ -26,7 +26,7 @@
     },
     "surface": {
       "strings": 217,
-      "sha256": "1160d145b26095943675a7b2f726f46f446bfcd3828a99990ff8194740c6361d"
+      "sha256": "1b6c0ac5f08302a9107442b6b5bb3d4041214681c1d93aca037d32b8b4d72729"
     },
     "standards": {
       "schema": "deadlock-classic.landing-standards/1",
@@ -764,7 +764,7 @@
   },
   "surface": {
     "strings": 217,
-    "sha256": "1160d145b26095943675a7b2f726f46f446bfcd3828a99990ff8194740c6361d"
+    "sha256": "1b6c0ac5f08302a9107442b6b5bb3d4041214681c1d93aca037d32b8b4d72729"
   },
   "standards": {
     "schema": "deadlock-classic.landing-standards/1",
@@ -1319,10 +1319,10 @@
     "contour.json": "57eac3ff2a27638d10c48f2bf6a1399ec71a2256964d415b130812a39ca05b07",
     "controls.css": "36758df71fde7f3b719cffdfb3168a42f8840137ce55400a40ec6b52e7c543d0"
   },
-  "build": "26c60da7bc65fc2865115c94663ed9e923e600120dcf0cc0451c34296b45d17b",
+  "build": "9afae91d38fa3a9ee8b0ec6e4a9e5416603996ae98987d4665c424500650c902",
   "generated": {
     "manifest.webmanifest": "f9854921ee7bcd7e6cea5018b0032df0c1ca6da394993654853e93ea9813b8a7",
-    "sw.js": "8fb77483626ede7831899f627aefc1e772f94e9bb825f6e2c1b374e2090d3fcb",
+    "sw.js": "0ae6381af8af5904505421b401a9c91bfa21618c5c3b131a9afa1c5e76c29021",
     "app.js": "dd6034d1991095a52c2ba6defb28a7c2c465c804b28e8f0bc51148bbf16b0348",
     "icon.svg": "0ee22f1fbf4f84b0e743f9d35636992cf8915b95d548690880355810c135c207"
   },

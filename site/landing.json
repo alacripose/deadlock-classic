@@ -91,7 +91,7 @@
     ["Tunnel matchmaking", "missing", "docs/STATUS.md", "Not run", "TICKET-0002"],
     ["Played civilian match", "missing", "docs/STATUS.md", "Not run", "TICKET-0002"],
     ["Comeback removal", "partial", "DECISIONS.md", "Eleven on Windows, nine on Debian", "DECISIONS.md"],
-    ["Landing page publication", "partial", "docs/tickets/landing-devkit-page.md", "These pages rebuilt, public page old", "Landing page ticket"]
+    ["Landing page publication", "done", "docs/tickets/landing-devkit-page.md", "Public page rendered from these pins", "Landing page ticket"]
   ],
   "faq": [
     ["Which game version does it target?", [

@@ -105,6 +105,12 @@ A deliberate eyebrow appended to the page refused `landing-eyebrow-present` at `
 
 The full check prints the eleven rows and then holds. The register digest is `sha256:10b3d43984dc2940b283bfae4d882f9a7b3067641b8c31054345ac209a9021db`, which is sha256 over the parsed register serialised with sorted keys and compact separators, not the file's byte digest; the file's own sha256 is `4824457759f1a57a4760feba6b219b50354cd7dcc7888176e36b9b5a18015034`. A freebuff auditor pass on the regenerated ledger found the record gap and the stale recorded copy; both are repaired, and its finding is `logs/authority/2026-12-08-landing-evidence-audit-finding.jsonl` (`blake3:7c00148cff27ef5323bf43393841e16554c01dad53ef123acbd8d1a53f04e2d9`) on the office side.
 
+## 2026-12-09 - public page
+
+Commit `218ecd7` and Pages run `48260271470` published the build, status and FAQ panels. The public readback returned title `Deadlock Classic on csdk13`, the 13-row VPK table, the 10-row deadworks table and the status record column. CI run `48260271488` passed on Ubuntu and Windows.
+
+The landing page publication row moves to done with the public page in place.
+
 ## Recorded collisions
 
 | Code | State | Detail |
