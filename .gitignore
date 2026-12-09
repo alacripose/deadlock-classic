@@ -21,3 +21,7 @@ site/landing-standards.txt
 runlogs/driver/
 runlogs/*.json
 logs/records/issue1-read.txt
+
+# The family prose gate is fetched at the pinned revision in ci and never committed, so the
+# rules have one source and no copy that drifts.
+tools/cua_devkit/family_prose_gate.py
