@@ -4,7 +4,7 @@ import subprocess
 import sys
 from pathlib import Path
 
-from . import __version__, botfleet, bots, catalog, civilian, comeback, config, csdk, data, devkit, diff, localization, match, package, panorama, payload, session, signing, steam, vpk
+from . import __version__, botfleet, bots, catalog, civilian, comeback, config, csdk, data, devkit, diff, localization, match, matchstream, package, panorama, payload, session, signing, steam, vpk
 from .errors import Refusal
 
 
@@ -380,6 +380,49 @@ def match_command(args):
     return 1
 
 
+def matchmaker_command(args):
+    if args.matchmaker_command == "build":
+        teams = []
+        for item in args.team or []:
+            name, _, size = item.partition("=")
+            teams.append({"name": name.strip(),
+                          "size": int(size) if size.strip().isdigit() else size.strip()})
+        record = matchstream.build(args.id, args.name, host=args.game_host, port=args.game_port,
+                                   map_name=args.map, mode=args.mode, format_name=args.format,
+                                   teams=teams or None, players=args.players, tags=args.tag,
+                                   addon=args.addon, version=args.version, region=args.region,
+                                   intake=args.intake, connect=args.connect, state=args.state,
+                                   ttl_s=args.ttl)
+        emit({"ok": True, "record": record, "saved": matchstream.save(record, args.out)})
+        return 0
+    if args.matchmaker_command == "sign":
+        record = matchstream.load(args.record)
+        matchstream.sign(record, args.signer, args.key,
+                         Path(args.public).read_text(encoding="utf-8"))
+        record["identity"] = matchstream.identity(record)
+        emit({"ok": True, "saved": matchstream.save(record, args.record),
+              "signers": [row["signer"] for row in record["signatures"]]})
+        return 0
+    if args.matchmaker_command == "verify":
+        emit({"ok": True, "verify": matchstream.verify(matchstream.load(args.record), args.trust)})
+        return 0
+    if args.matchmaker_command == "serve":
+        return matchstream.serve(port=args.port, root=args.root, trust=args.trust,
+                                 host=args.host, cert=args.cert, key=args.key,
+                                 origin=args.origin)
+    if args.matchmaker_command == "register":
+        emit(matchstream.register(args.origin, args.record, args.trust))
+        return 0
+    if args.matchmaker_command == "status":
+        body = matchstream.snapshot(args.origin)
+        emit({"ok": True, "origin": body["origin"], "snapshot": body["snapshot"]})
+        return 0
+    if args.matchmaker_command == "events":
+        emit(matchstream.events(args.origin, since=args.since, limit=args.limit))
+        return 0
+    return 1
+
+
 def devkit_command(args):
     if args.devkit_command == "status":
         emit(devkit.status())
@@ -719,6 +762,61 @@ def build_parser():
     match_trust.add_argument("--out", required=True)
     match_trust.add_argument("--signer", action="append", required=True)
     match_trust.set_defaults(func=match_command)
+
+    matchmaker_parser = sub.add_parser("matchmaker")
+    matchmaker_sub = matchmaker_parser.add_subparsers(dest="matchmaker_command", required=True)
+    matchmaker_build = matchmaker_sub.add_parser("build")
+    matchmaker_build.add_argument("--id", required=True)
+    matchmaker_build.add_argument("--name", required=True)
+    matchmaker_build.add_argument("--game-host", default="127.0.0.1")
+    matchmaker_build.add_argument("--game-port", type=int, default=27115)
+    matchmaker_build.add_argument("--map", default="dl_midtown")
+    matchmaker_build.add_argument("--mode", choices=("custom", "dedicated", "practice"), default="custom")
+    matchmaker_build.add_argument("--format", default="4v4")
+    matchmaker_build.add_argument("--team", action="append")
+    matchmaker_build.add_argument("--players", type=int, default=0)
+    matchmaker_build.add_argument("--tag", action="append")
+    matchmaker_build.add_argument("--addon", default="deadlock_classic")
+    matchmaker_build.add_argument("--version", default=__version__)
+    matchmaker_build.add_argument("--region", default="local")
+    matchmaker_build.add_argument("--intake")
+    matchmaker_build.add_argument("--connect")
+    matchmaker_build.add_argument("--state", choices=("open", "closed"), default="open")
+    matchmaker_build.add_argument("--ttl", type=int, default=600)
+    matchmaker_build.add_argument("--out", required=True)
+    matchmaker_build.set_defaults(func=matchmaker_command)
+    matchmaker_sign = matchmaker_sub.add_parser("sign")
+    matchmaker_sign.add_argument("--record", required=True)
+    matchmaker_sign.add_argument("--signer", required=True)
+    matchmaker_sign.add_argument("--key", required=True)
+    matchmaker_sign.add_argument("--public", required=True)
+    matchmaker_sign.set_defaults(func=matchmaker_command)
+    matchmaker_verify = matchmaker_sub.add_parser("verify")
+    matchmaker_verify.add_argument("--record", required=True)
+    matchmaker_verify.add_argument("--trust", required=True)
+    matchmaker_verify.set_defaults(func=matchmaker_command)
+    matchmaker_serve = matchmaker_sub.add_parser("serve")
+    matchmaker_serve.add_argument("--port", type=int, default=8797)
+    matchmaker_serve.add_argument("--root", default="var/matchmaker")
+    matchmaker_serve.add_argument("--trust", required=True)
+    matchmaker_serve.add_argument("--host", default="127.0.0.1")
+    matchmaker_serve.add_argument("--cert")
+    matchmaker_serve.add_argument("--key")
+    matchmaker_serve.add_argument("--origin")
+    matchmaker_serve.set_defaults(func=matchmaker_command)
+    matchmaker_register = matchmaker_sub.add_parser("register")
+    matchmaker_register.add_argument("--origin", required=True)
+    matchmaker_register.add_argument("--record", required=True)
+    matchmaker_register.add_argument("--trust", required=True)
+    matchmaker_register.set_defaults(func=matchmaker_command)
+    matchmaker_status = matchmaker_sub.add_parser("status")
+    matchmaker_status.add_argument("--origin", required=True)
+    matchmaker_status.set_defaults(func=matchmaker_command)
+    matchmaker_events = matchmaker_sub.add_parser("events")
+    matchmaker_events.add_argument("--origin", required=True)
+    matchmaker_events.add_argument("--since", type=int, default=0)
+    matchmaker_events.add_argument("--limit", type=int, default=200)
+    matchmaker_events.set_defaults(func=matchmaker_command)
 
     devkit_parser = sub.add_parser("devkit")
     devkit_sub = devkit_parser.add_subparsers(dest="devkit_command", required=True)

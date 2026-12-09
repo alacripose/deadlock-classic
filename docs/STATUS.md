@@ -4,7 +4,7 @@ Written 2026-11-28, updated 2026-11-30. This file is the only status list for De
 
 | Area | State | Evidence | Limit |
 |---|---|---|---|
-| Landing page | built | `tools/landing.py`, `site/landing.json` | generated from the family look |
+| Landing page | built | `tools/landing.py`, `site/landing.json` | eleven standards held; `site/landing-evidence.jsonl` carries eleven located rows and `site/landing-standards.txt`, `site/landing-check.txt`, `site/landing-refusal.txt` are the captured transcripts |
 | Family devkit | held | `classic/devkit.py`, `runlogs/cua-devkit/ledger.jsonl` | signed driver probe, no Axis ticket |
 | Tool modules | built | `classic/` | unit tests only |
 | Desktop UI | built | `classic/ui.py` | not opened on a Windows desktop |
@@ -73,9 +73,9 @@ These are local readings and no paths are recorded here.
 | Copied item costs | 0 |
 
 The 66 ability `_include` paths are source organization only.
-The current VPK already holds the merged entries, so the command removes the list and keeps all 850 root entries.
+The current VPK already holds the merged entries. The command removes the list and keeps all 850 root entries.
 The May 2024 VPK has 37 heroes: 33 selectable, 24 available and 12 disabled.
-The merge keeps 24 current heroes enabled and disables 43: 32 absent from 2024 and 11 shared heroes that 2024 disables.
+The merge keeps 24 current heroes enabled. It disables 43: 32 absent from 2024 and 11 that 2024 disables.
 `hero_base` is not a pickable hero and is left unchanged.
 
 ## First load and repair

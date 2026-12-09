@@ -147,7 +147,7 @@ not yet in that process.
 
 The tree the host names as its game root does not start on this host whatever the mod does. The
 engine exits 1 after five lines of Proton output: with `addons/pak03_dir.vpk` renamed out of the
-way, and again with `STEAM_COMPAT_DATA_PATH` pointing at a fresh `/home/alacrity/.proton/classic-a`.
+way, and again with `STEAM_COMPAT_DATA_PATH` pointing at a fresh `$HOME/.proton/classic-a`.
 Its `deadworks.exe`, `server.dll`, `pak01_dir.vpk` and `addons/pak03_dir.vpk` are byte-identical
 to the server tree that boots.
 

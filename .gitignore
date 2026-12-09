@@ -10,3 +10,14 @@ native/**/bin/
 /catalog/catalog.json
 .venv/
 .pytest_cache/
+
+# Run output is not content. The landing writer and the probes produce these, and the authority
+# row is the record of a run, not the text a run printed. They are ignored rather than deleted,
+# so the disk keeps them and the commit does not carry them.
+site/landing-check.txt
+site/landing-evidence.jsonl
+site/landing-refusal.txt
+site/landing-standards.txt
+runlogs/driver/
+runlogs/*.json
+logs/records/issue1-read.txt

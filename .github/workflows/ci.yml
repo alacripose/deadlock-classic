@@ -14,7 +14,9 @@ jobs:
       fail-fast: false
       matrix:
         os: [ubuntu-latest, windows-latest]
-        python: ["3.11", "3.12"]
+        # requirements.txt pins keyvalues3==0.7, which needs python 3.12 or later, so a 3.11
+        # row could never install and the job was red before it ran a single test.
+        python: ["3.12"]
     runs-on: ${{ matrix.os }}
     steps:
       - uses: actions/checkout@v4
@@ -29,3 +31,9 @@ jobs:
         run: python -m compileall -q classic tools
       - name: copy rules
         run: python tools/prose_check.py
+      - name: landing page
+        # The published page is rendered by tools/landing.py from its pins and the recorded
+        # reading, and the same check refuses a hand-edited page or app file by name.
+        run: python tools/landing.py --check
+      - name: secrets
+        run: python tools/secrets_gate.py --selftest && python tools/secrets_gate.py --check

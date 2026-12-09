@@ -21,7 +21,7 @@ The committed example is empty on purpose.
 
 Stats are numbers.
 Ids are lowercase slugs.
-The checker refuses duplicate ids, unknown slots, negative costs, absolute paths in provenance and a lane count other than four.
+The checker refuses duplicate ids, unknown slots, negative costs and absolute paths in provenance. It also refuses a lane count other than four.
 
 ## Provenance
 
@@ -61,7 +61,7 @@ that changes them, and `docs/probes/2026-11-29-zipline-merge.md` carries the dif
 The May 2024 VPK has 37 heroes: 24 available, 9 selectable but disabled, and 4 not selectable.
 The merged current tree keeps 24 enabled and disables 43.
 The 66 ability `_include` paths are source organization only.
-The current VPK already holds the merged entries, so the command removes the list and keeps all 850 root entries.
+The current VPK already holds the merged entries. The command removes the list and keeps all 850 root entries.
 The sampled current item schema has no 2024 cost field.
 Item costs remain at current values.
 

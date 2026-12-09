@@ -8,11 +8,16 @@ the machine reading over the kit's signed driver. The family prose registers run
 
 | Fact | Value |
 |---|---|
-| Build digest | `b7323381701dce781a0029ed974d7bf4c631a505730a5ecfd1491d1d93af539e` |
-| Prose seal | `41f37c4745ad5bdb384c35df0396b9fb378b5c7d0c80e5fe4ae00c3feecb720b` |
-| Devkit prose seal | `41f37c4745ad5bdb384c35df0396b9fb378b5c7d0c80e5fe4ae00c3feecb720b` |
+| Build digest | `d0eab38125e9d80f49a86523a66c7f0b0359ae7c380b52752a9506b442277410` |
+| Prose seal | `d46d495eeee7b5a7d4a2ea872f86d7094ba800beddd24e3891e91af75cca35f9` |
+| Devkit prose seal | `5d9a5d3cd3ee4bb7cfac8fd377e06874af6fa7bf822c7e7d023e522d97cd09db` |
 | Prose findings | 0 |
-| Tests | 163 |
+| Tests | 176 |
+| Standards | 11 held, register `sha256:10b3d43984dc2940b283bfae4d882f9a7b3067641b8c31054345ac209a9021db` |
+| Evidence ledger | `site/landing-evidence.jsonl`, eleven rows, `blake3:554999072f2bd9383d23abc8dc278657159773cf1ba3acded6c1911aa5993da3` |
+| Standards transcript | `site/landing-standards.txt`, `blake3:b9f2303360b85fdd871da0a88dfada24cae607eeec923745ba0b751a43c4ec64` |
+| Check transcript | `site/landing-check.txt`, `blake3:b93cdbef92f9554c2e5c5f0001a29455dcbe6be4b4435f04bcc1a21e64bd706e` |
+| Refusal transcript | `site/landing-refusal.txt`, `blake3:9509471334135b867095e17828a8347f6749d6fed8a2d95011f629d65c8faf07` |
 | Host | `cua-driver` |
 | Virtualisation | `none` |
 | Axis HTTP | `200` |
@@ -68,6 +73,38 @@ python -m unittest discover -q
 python probes/family_project_audit.py check
 ```
 
+## Rule proxies
+
+The gist is taste. Each rule is enforced by a checkable proxy, stated here so the rule is not mistaken for the whole judgment.
+
+| Rule | Proxy | Why it is faithful |
+|---|---|---|
+| S1 | An element whose class contains `eyebrow` | The gist monospace label is that container. |
+| S2 | An element whose class contains `card-index` | The gist numbered card furniture is that container. |
+| S3 | A banned word list for build, host, test and evidence language | The gist leakage is visible implementation language. |
+| S4 | A `pill`, `badge`, `attention` or `dot` class whose text is not exceptional | The gist badge is an emphasised state marker. |
+| S5 | A `:hover`, `transition`, `animation` or `@keyframes` rule outside an interactive selector | The gist unmotivated move is motion with no action. |
+| S6 | Banned radial gradients, indigo, violet and aurora markers | The gist generic palette is those exact signals. |
+| S7 | Unicode emoji ranges in copy and surface text | The gist bans emoji as iconography. |
+| S8 | Every visible string is a copy value or a pin row | The gist leakage is unattributed text. |
+| S9 | The sweep digest and row are hidden data attributes | The gist telemetry is spoken status, not data. |
+| S10 | A banned marketing verb list | The gist names those verbs as the slop. |
+| S11 | A grid container with three or more `article.card` children | The gist card grid is that repeated container. |
+
+## 2026-12-08 - eleven landing rules, one evidence row each
+
+`site/landing-standards.json` carries eleven rules from the owner gist. Each rule has an ID, a refusal and a register line.
+
+`tools/landing.py --standards` prints one row per rule with the file, the line span scanned and the constraint it applied; `--json` prints the same rows. A held row names what was inspected (`site/index.html:1-250, 0 match(es)`) instead of repeating the rule text, and an edited constraint changes that row in the same run because the row echoes the constraint that ran.
+
+**The kit door for this writer is withdrawn, 2026-12-08.** One pass carried a run door that admitted `tools/landing.py` in four read-only modes. The owner ruled that a lowered Python execution environment in the kit is not authorized, the door is removed, and the kit refuses every `.py` program again by `python-execution-surface-refused`. The writer runs through its own documented command, and its real stdout is captured at `site/landing-evidence.jsonl`, `site/landing-standards.txt`, `site/landing-check.txt` and `site/landing-refusal.txt`.
+
+The real page failed S1, S2, S3, S4, S5, S6 and S11 before this pass. The writer regenerated it as the project's own command, and the page now holds all eleven.
+
+A deliberate eyebrow appended to the page refused `landing-eyebrow-present` at `site/index.html:249`; the transcript is `site/landing-refusal.txt`, and restoring the page returned the build byte for byte (`blake3:a016b37e48570d56ee5ce44f3a77323b08d1083db9232409209d1c68aa3b98a9`).
+
+The full check prints the eleven rows and then holds. The register digest is `sha256:10b3d43984dc2940b283bfae4d882f9a7b3067641b8c31054345ac209a9021db`, which is sha256 over the parsed register serialised with sorted keys and compact separators, not the file's byte digest; the file's own sha256 is `4824457759f1a57a4760feba6b219b50354cd7dcc7888176e36b9b5a18015034`. A freebuff auditor pass on the regenerated ledger found the record gap and the stale recorded copy; both are repaired, and its finding is `logs/authority/2026-12-08-landing-evidence-audit-finding.jsonl` (`blake3:7c00148cff27ef5323bf43393841e16554c01dad53ef123acbd8d1a53f04e2d9`) on the office side.
+
 ## Recorded collisions
 
 | Code | State | Detail |
@@ -79,5 +116,4 @@ python probes/family_project_audit.py check
 
 ## Limits
 
-The probe is a non-authoritative devkit act. The Axis ticket was issued and carried, but no
-Debian mutation is claimed. The page's machine reading is the host's own signed-driver answer.
+The probe is a non-authoritative devkit act. The Axis ticket was issued and carried, but no Debian mutation is claimed. The page's machine reading is the host's own signed-driver answer. Four limits are open, 2026-12-08: the sweep value the page carries comes from `site/landing.json` and no `probes/sweep.json` is readable in this checkout, so S9 verifies that the page carries the pinned value as data and not that the pin is current; the family sweep artifact and the Debian-side registers sit outside the kit's declared scope, so neither was read in this pass; the page has no visual render, because the attested CUA driver is unreachable from this session; and the writer's rules are proxies for the gist's taste, so a held row says the proxy found nothing, not that the page is good.

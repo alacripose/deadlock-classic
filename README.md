@@ -2,7 +2,7 @@
 
 A community rebuild of the May 2024 Deadlock sandbox for the CSDK13 thin client.
 
-The target is four lanes, the May 2024 hero roster, the May 2024 item shop and the balance values of that build.
+The target is four lanes and the May 2024 roster, item shop and balance values.
 
 **Status: tooling and a local 2024 hero and ability data VPK with its own English localization. The current build is installed in the local game and its window is responsive. A fresh data-load log has not been captured. The four-lane map, item costs and a gameplay witness are not present.**
 
@@ -142,7 +142,7 @@ The packager refuses Valve paths, VPK files and files marked non-redistributable
 
 ## Release gate
 
-The Debian dual-signed Ed25519 package flow, the Cloudflare tunnel delivery and the tool's one-click launcher must each be verified under the family convention. Until then, no addon VPK is published.
+Three things need a check under the family convention. They are the dual-signed package flow, the tunnel delivery and the one-click launcher. Until then, no addon VPK is published.
 The installed `pak03_dir.vpk` is a local test build, not a release.
 
 ## Independence
