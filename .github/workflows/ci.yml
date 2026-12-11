@@ -56,8 +56,6 @@ jobs:
         run: python -m unittest discover -v
       - name: compile
         run: python -m compileall -q classic tools
-      - name: copy rules
-        run: python tools/prose_check.py
       - name: prose gate pin
         # One source, pinned. The family prose gate lives in one public repository, and this
         # job fetches that revision and proves the digest it recorded. A failed fetch, or a
@@ -69,8 +67,12 @@ jobs:
         shell: bash
         run: |
           mkdir -p tools/cua_devkit
-          curl -fsSL -o tools/cua_devkit/family_prose_gate.py https://raw.githubusercontent.com/alacripose/prose-fundamentals/1d29692c3fff474da799a5f88d4655970e4f8bf4/tools/family_prose_gate.py
-          echo "2247ed9ba8d4f5c20875eaf33319cb940e6d56e6c35d6ac99eaf109434472b1d  tools/cua_devkit/family_prose_gate.py" | sha256sum -c -
+          curl -fsSL -o tools/cua_devkit/family_prose_gate.py https://raw.githubusercontent.com/alacripose/prose-fundamentals/aaa0d0e4fc70378b911df2b638054081850a9a4a/tools/family_prose_gate.py
+          echo "3d8a602a7fac63a588f484b1c87f37b428d1478dfba747d07c283ae73dcf5e88  tools/cua_devkit/family_prose_gate.py" | sha256sum -c -
+      - name: prose gate
+        # The gate runs over every tracked prose surface, docs/** included. A finding is a
+        # failed job: the register refuses rather than skipping the document.
+        run: python tools/cua_devkit/family_prose_gate.py --root . --floor 1
       - name: landing page
         # The published page is rendered by tools/landing.py from its pins and the recorded
         # reading, and the same check refuses a hand-edited page or app file by name.

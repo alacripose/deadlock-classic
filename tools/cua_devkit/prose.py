@@ -9,15 +9,18 @@ import subprocess
 import tempfile
 from pathlib import Path
 
-SHELL = Path(__file__).resolve().parents[2]
-FAMILY = SHELL.parent
-GATE = FAMILY / "prose-fundamentals" / "tools" / "family_prose_gate.py"
-if not GATE.is_file():
-    # **The gate ships with the repository that calls it.** A checkout on a build machine
-    # has no family tree beside it, so the copy in this folder is read instead. It is
-    # byte-identical to F:/Documents/prose-fundamentals/tools/family_prose_gate.py,
-    # sha256 686bc95f07f9bfd61affe9ebd83c13601f22dbb2248be215b3c03b8331d0f7e7.
-    GATE = Path(__file__).resolve().parent / "family_prose_gate.py"
+HERE = Path(__file__).resolve()
+GATE_CANDIDATES = (
+    HERE.parents[3] / "prose-fundamentals" / "tools" / "family_prose_gate.py",
+    HERE.parents[2] / "prose-fundamentals" / "tools" / "family_prose_gate.py",
+    Path("F:/Documents/prose-fundamentals/tools/family_prose_gate.py"),
+)
+GATE = next((path for path in GATE_CANDIDATES if path.is_file()), None)
+if GATE is None:
+    # **The gate ships with the repository that calls it.** CI fetches the pinned revision
+    # into this folder; a checkout with no fetched copy reads it from here. The digest is
+    # the pin's digest, not a remembered one.
+    GATE = HERE.parent / "family_prose_gate.py"
 SCHEMA = "popit.cua-devkit-prose/1"
 
 
