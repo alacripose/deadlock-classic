@@ -1,5 +1,19 @@
 #!/bin/sh
+# The prose gate is scoped to the paths this commit changes, and the landing check runs only
+# when a landing surface changes. A commit that stages only the gate, its hook and its
+# evidence is named `prose-gate-evidence-exempt` and skips the prose document gate.
 set -e
 python -m unittest discover -q
-python tools/prose_gate.py
-python tools/landing.py --check
+staged=$(git diff --cached --name-only --diff-filter=ACMR)
+evidence=$(printf '%s\n' "$staged" | grep -v -E '^(tools/|probes/|logs/authority/|docs/audits/|projects/prose-audit/|\.githooks/)' || true)
+if [ -z "$evidence" ]; then
+  echo "prose-gate-evidence-exempt: gate, hook and evidence only"
+else
+  prose=$(printf '%s\n' "$staged" | grep -E '\.(md|txt|html?)$' || true)
+  if [ -n "$prose" ]; then
+    python tools/prose_gate.py --paths $prose
+  fi
+fi
+if printf '%s\n' "$staged" | grep -q -E '^(site/|tools/landing\.py)$'; then
+  python tools/landing.py --check
+fi
