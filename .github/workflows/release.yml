@@ -23,8 +23,10 @@ jobs:
         shell: bash
         run: |
           mkdir -p tools/cua_devkit
-          curl -fsSL -o tools/cua_devkit/family_prose_gate.py https://raw.githubusercontent.com/alacripose/prose-fundamentals/2894c011b8fe180ca532de55f8ace4b495471651/tools/family_prose_gate.py
-          echo "3ccba83e6bab9e9925fa696782cf90b631ee97bf98bb8a5735880afe4a0b2dd9  tools/cua_devkit/family_prose_gate.py" | sha256sum -c -
+          # No token and no secret: the repository is public. The old ref was a spliced
+          # string and not a commit, so this fetch answered 404.
+          curl -fsSL -o tools/cua_devkit/family_prose_gate.py https://raw.githubusercontent.com/alacripose/prose-fundamentals/725f8c1ba18c7fc797c07eb842c8df91e1efaedc/tools/family_prose_gate.py
+          echo "8bb8eed8415891af859c8e7e8be2db06d66bd20d44674ce7b57d2c8794e05736  tools/cua_devkit/family_prose_gate.py" | sha256sum -c -
           python tools/cua_devkit/family_prose_gate.py --root . --floor 1
       - name: build tool archive
         run: python -m classic.cli package tool --dest dist

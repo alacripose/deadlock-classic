@@ -26,18 +26,17 @@ jobs:
         with:
           python-version: "3.13"
       - name: fetch the gate of record at the pin
-        # The gate repository is private, so an unauthenticated raw URL returns 404. The
-        # checkout action carries the read token; the pin is the commit and the digest is
-        # proved before the gate runs.
+        # The gate repository is public. The old pin was a spliced string and not a commit,
+        # so the fetch answered 404. 725f8c1 is HEAD and main by git ls-remote, and the digest
+        # is proved before the gate runs.
         uses: actions/checkout@v4
         with:
           repository: alacripose/prose-fundamentals
-          ref: 2894c011b8fe180ca532de55f8ace4b495471651
+          ref: 725f8c1ba18c7fc797c07eb842c8df91e1efaedc
           path: .prose-fundamentals
-          token: ${{ secrets.PROSE_READ_TOKEN }}
       - name: the family prose gate
         run: |
-          echo "3ccba83ea946f1b6b6113418d48e58cff0c0b4697f32ce870434736de943a7d0  .prose-fundamentals/tools/family_prose_gate.py" | sha256sum -c -
+          echo "8bb8eed8415891af859c8e7e8be2db06d66bd20d44674ce7b57d2c8794e05736  .prose-fundamentals/tools/family_prose_gate.py" | sha256sum -c -
           python .prose-fundamentals/tools/family_prose_gate.py --root . --floor 1
       - name: landing page
         run: python tools/landing.py --check
