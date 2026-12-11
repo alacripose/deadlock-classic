@@ -35,7 +35,11 @@ jobs:
           path: .prose-fundamentals
       - name: the family prose gate
         run: |
-          echo "626f0459a8a37a561faf71d86aab7f0493ef8d6b51d285422a27b0c285cec9ad  .prose-fundamentals/tools/family_prose_gate.py" | sha256sum -c -
+          f=.prose-fundamentals/tools/family_prose_gate.py
+          got=$(tr -d '\r' < "$f" | sha256sum | cut -d' ' -f1)
+          want=626f0459a8a37a561faf71d86aab7f0493ef8d6b51d285422a27b0c285cec9ad
+          if [ "$got" != "$want" ]; then echo "prose-pin-mismatch: wanted $want, got $got" >&2; exit 1; fi
+          echo "gate $got"
           python .prose-fundamentals/tools/family_prose_gate.py --root . --floor 1
       - name: landing page
         run: python tools/landing.py --check

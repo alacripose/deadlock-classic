@@ -72,9 +72,16 @@ jobs:
         # bash on both systems: a windows runner defaults to pwsh, which has no sha256sum.
         shell: bash
         run: |
-          # The digest is over the LF blob the checkout writes. The older value, 3ccba83e…,
-          # was the owner's CRLF copy of the same file and could never match here.
-          echo "626f0459a8a37a561faf71d86aab7f0493ef8d6b51d285422a27b0c285cec9ad  .prose-fundamentals/tools/family_prose_gate.py" | sha256sum -c -
+          set -euo pipefail
+          # The digest is over the LF bytes. A windows runner checks the gate out with CRLF, so
+          # CR is removed before the hash. The older value, 3ccba83e, matched neither form.
+          want=626f0459a8a37a561faf71d86aab7f0493ef8d6b51d285422a27b0c285cec9ad
+          got=$(tr -d '\r' < .prose-fundamentals/tools/family_prose_gate.py | sha256sum | cut -d' ' -f1)
+          echo "prose-pin-digest $got"
+          if [ "$got" != "$want" ]; then
+            echo "prose-pin-mismatch: wanted $want, got $got" >&2
+            exit 1
+          fi
       - name: prose gate
         # The gate runs over every tracked prose surface, docs/** included. A finding is a
         # failed job: the register refuses rather than skipping the document.
