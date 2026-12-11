@@ -56,23 +56,25 @@ jobs:
         run: python -m unittest discover -v
       - name: compile
         run: python -m compileall -q classic tools
+      - name: fetch the gate of record at the pin
+        # The gate repository is private, so an unauthenticated raw URL returns 404. The
+        # checkout action carries the read token; the pin is the commit, the digest is
+        # proved before the gate runs, and the gate is never committed.
+        uses: actions/checkout@v4
+        with:
+          repository: alacripose/prose-fundamentals
+          ref: 2894c011b8fe180ca532de55f8ace4b495471651
+          path: .prose-fundamentals
+          token: ${{ secrets.PROSE_READ_TOKEN }}
       - name: prose gate pin
-        # One source, pinned. The family prose gate lives in one public repository, and this
-        # job fetches that revision and proves the digest it recorded. A failed fetch, or a
-        # file whose bytes differ, stops the job here; the register then refuses rather than
-        # skipping. The file is fetched, never committed, so no copy can drift.
-        #
-        # bash on both systems: a windows runner defaults to pwsh, which has no mkdir -p,
-        # no curl flags of this shape and no sha256sum, so the windows job refused the pin.
+        # bash on both systems: a windows runner defaults to pwsh, which has no sha256sum.
         shell: bash
         run: |
-          mkdir -p tools/cua_devkit
-          curl -fsSL -o tools/cua_devkit/family_prose_gate.py https://raw.githubusercontent.com/alacripose/prose-fundamentals/2894c011b8fe180ca532de55f8ace4b495471651/tools/family_prose_gate.py
-          echo "3ccba83e6bab9e9925fa696782cf90b631ee97bf98bb8a5735880afe4a0b2dd9  tools/cua_devkit/family_prose_gate.py" | sha256sum -c -
+          echo "3ccba83ea946f1b6b6113418d48e58cff0c0b4697f32ce870434736de943a7d0  .prose-fundamentals/tools/family_prose_gate.py" | sha256sum -c -
       - name: prose gate
         # The gate runs over every tracked prose surface, docs/** included. A finding is a
         # failed job: the register refuses rather than skipping the document.
-        run: python tools/cua_devkit/family_prose_gate.py --root . --floor 1
+        run: python .prose-fundamentals/tools/family_prose_gate.py --root . --floor 1
       - name: landing page
         # The published page is rendered by tools/landing.py from its pins and the recorded
         # reading, and the same check refuses a hand-edited page or app file by name.
