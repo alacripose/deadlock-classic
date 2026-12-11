@@ -2,6 +2,7 @@ from __future__ import annotations
 
 import hashlib
 import importlib.util
+from html import escape
 import json
 import shutil
 import subprocess
@@ -59,8 +60,9 @@ def check(texts: list[str], sweep: dict | None = None) -> dict:
         with tempfile.TemporaryDirectory() as folder:
             folder_ui = Path(folder) / "ui"
             folder_ui.mkdir(exist_ok=True)
-            planted = folder_ui / "landing.py"
-            planted.write_text("".join(f"hint(layout, {text!r})\n" for text in texts),
+            planted = folder_ui / "landing.html"
+            planted.write_text("<!doctype html>\n"
+                               + "".join(f"<p>{escape(text)}</p>\n" for text in texts),
                                encoding="utf-8")
             hits, seen = module.scan([planted])
         if seen == 0:

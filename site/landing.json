@@ -8,20 +8,36 @@
   "sweep": {
     "digest": "blake3:f7d9536b42c4",
     "row": "deadlock-classic",
-    "stages": ["a-engine-tunnel-session", "b-civ01-store", "c-popit-package-and-desk"]
+    "stages": [
+      "a-engine-tunnel-session",
+      "b-civ01-store",
+      "c-popit-package-and-desk"
+    ]
   },
   "nav": [
-    ["#sandbox", "Sandbox"],
-    ["#build", "Build"],
-    ["#status", "Status"],
-    ["#faq", "FAQ"]
+    [
+      "#sandbox",
+      "Sandbox"
+    ],
+    [
+      "#build",
+      "Build"
+    ],
+    [
+      "#status",
+      "Status"
+    ],
+    [
+      "#faq",
+      "FAQ"
+    ]
   ],
   "pages": {
     "build": {
-      "purpose": "How the pack is built, what it holds, where it installs"
+      "purpose": "What the pack holds, how it builds, where it installs"
     },
     "status": {
-      "purpose": "What is done, what is not, and the record for each line"
+      "purpose": "What is done, what is not, and the record for each"
     },
     "faq": {
       "purpose": "Game version, requirements, changes and file locations"
@@ -35,102 +51,330 @@
     "Extract the deadworks zip under `game/` at the client root."
   ],
   "pack": [
-    ["scripts/abilities.vdata_c", 450658],
-    ["scripts/heroes.vdata_c", 98892],
-    ["resource/localization/citadel_heroes/citadel_heroes_english.txt", 509125],
-    ["panorama/styles/classic_badge.vcss_c", 1577],
-    ["panorama/styles/classic_tooltip.vcss_c", 5186],
-    ["panorama/scripts/classic_badge.vjs_c", 942],
-    ["panorama/scripts/classic_diff.vjs_c", 3842181],
-    ["panorama/scripts/classic_tooltip.vjs_c", 31637],
-    ["panorama/layout/ability_upgrades_panel.vxml_c", 2633],
-    ["panorama/layout/citadel_ability_details_panel.vxml_c", 3643],
-    ["panorama/layout/classic_badge.vxml_c", 1335],
-    ["panorama/layout/tooltips/citadel_tooltip_ability_upgrade_button.vxml_c", 2096],
-    ["panorama/layout/tooltips/citadel_tooltip_mod_details.vxml_c", 5550]
+    [
+      "scripts/abilities.vdata_c",
+      450658
+    ],
+    [
+      "scripts/heroes.vdata_c",
+      98892
+    ],
+    [
+      "resource/localization/citadel_heroes/citadel_heroes_english.txt",
+      509125
+    ],
+    [
+      "panorama/styles/classic_badge.vcss_c",
+      1577
+    ],
+    [
+      "panorama/styles/classic_tooltip.vcss_c",
+      5186
+    ],
+    [
+      "panorama/scripts/classic_badge.vjs_c",
+      942
+    ],
+    [
+      "panorama/scripts/classic_diff.vjs_c",
+      3842181
+    ],
+    [
+      "panorama/scripts/classic_tooltip.vjs_c",
+      31637
+    ],
+    [
+      "panorama/layout/ability_upgrades_panel.vxml_c",
+      2633
+    ],
+    [
+      "panorama/layout/citadel_ability_details_panel.vxml_c",
+      3643
+    ],
+    [
+      "panorama/layout/classic_badge.vxml_c",
+      1335
+    ],
+    [
+      "panorama/layout/tooltips/citadel_tooltip_ability_upgrade_button.vxml_c",
+      2096
+    ],
+    [
+      "panorama/layout/tooltips/citadel_tooltip_mod_details.vxml_c",
+      5550
+    ]
   ],
   "pack_total": [
     "13 files. 4,955,455 bytes."
   ],
   "deadworks": [
-    ["game/bin/win64/deadworks.exe", 2793984],
-    ["game/bin/win64/managed/DeadworksManaged.dll", 317440],
-    ["game/bin/win64/managed/DeadworksManaged.Api.dll", 3685376],
-    ["game/bin/win64/managed/DeadworksManaged.Game.dll", 8543744],
-    ["game/bin/win64/managed/Google.Protobuf.dll", 485472],
-    ["game/bin/win64/managed/DeadworksManaged.Api.xml", 1731490],
-    ["game/bin/win64/managed/DeadworksManaged.Game.xml", 8689797],
-    ["game/bin/win64/managed/DeadworksManaged.runtimeconfig.json", 377],
-    ["game/bin/win64/managed/builtin/AdminPlugin.dll", 32256],
-    ["game/citadel/cfg/deadworks_mem.jsonc", 21604]
+    [
+      "game/bin/win64/deadworks.exe",
+      2793984
+    ],
+    [
+      "game/bin/win64/managed/DeadworksManaged.dll",
+      317440
+    ],
+    [
+      "game/bin/win64/managed/DeadworksManaged.Api.dll",
+      3685376
+    ],
+    [
+      "game/bin/win64/managed/DeadworksManaged.Game.dll",
+      8543744
+    ],
+    [
+      "game/bin/win64/managed/Google.Protobuf.dll",
+      485472
+    ],
+    [
+      "game/bin/win64/managed/DeadworksManaged.Api.xml",
+      1731490
+    ],
+    [
+      "game/bin/win64/managed/DeadworksManaged.Game.xml",
+      8689797
+    ],
+    [
+      "game/bin/win64/managed/DeadworksManaged.runtimeconfig.json",
+      377
+    ],
+    [
+      "game/bin/win64/managed/builtin/AdminPlugin.dll",
+      32256
+    ],
+    [
+      "game/citadel/cfg/deadworks_mem.jsonc",
+      21604
+    ]
   ],
   "deadworks_total": [
     "10 files. 26,301,540 bytes unpacked.",
     "The zip is 5,500,136 bytes."
   ],
   "rows": [
-    ["Landing page writer", "done", "tools/landing.py", "Renders these pages from the pins", "Landing page ticket"],
-    ["Tool and command line", "done", "classic", "Command line built", "README.md"],
-    ["Desktop window", "partial", "classic/ui.py", "Built, not opened on Windows", "STATUS.md"],
-    ["Steam lookup", "done", "classic/steam.py", "Reads the installed app manifest", "STATUS.md"],
-    ["Catalog checks", "done", "classic/catalog.py", "No May 2024 catalog present", "STATUS.md"],
-    ["Catalog content", "missing", "docs/STATUS.md", "Owner extraction required", "STATUS.md"],
-    ["Payload checks", "done", "classic/payload.py", "Manifest, byte count and hash", "PAYLOAD.md"],
-    ["Four-lane payload", "missing", "docs/PAYLOAD.md", "No map source or lane data", "PAYLOAD.md"],
-    ["Data migration", "done", "classic/data.py", "36 heroes, 437 abilities, no item costs", "DATA.md"],
-    ["`csdk13` staging and compile", "done", "docs/CSDK13.md", "Build 6836 compiled two VData sources", "`CSDK13.md`"],
-    ["Addon VPK", "done", "docs/STATUS.md", "13 files, 4,956,335 bytes", "STATUS.md"],
-    ["Client install", "done", "docs/CSDK13.md", "`pak03_dir.vpk` in the addons folder", "`CSDK13.md`"],
-    ["Addon runtime", "partial", "docs/STATUS.md", "Window responsive, no fresh data log", "STATUS.md"],
-    ["Gameplay witness", "missing", "docs/STATUS.md", "No match played", "STATUS.md"],
-    ["Public tool release", "done", "README.md", "Tool archive only", "README.md"],
-    ["Public addon VPK release", "missing", "docs/STATUS.md", "Local build, not published", "STATUS.md"],
-    ["Civilian bot contract", "done", "tickets/TICKET-0002-civilian-bot-host.md", "Acceptance items one to five and seven to ten", "TICKET-0002"],
-    ["Bot host intake", "missing", "tickets/TICKET-0002-civilian-bot-host.md", "Assignment path only, no host server", "TICKET-0002"],
-    ["Debian bot host run", "missing", "docs/STATUS.md", "Not run", "TICKET-0002"],
-    ["Tunnel matchmaking", "missing", "docs/STATUS.md", "Not run", "TICKET-0002"],
-    ["Played civilian match", "missing", "docs/STATUS.md", "Not run", "TICKET-0002"],
-    ["Comeback removal", "partial", "DECISIONS.md", "Eleven on Windows, nine on Debian", "DECISIONS.md"],
-    ["Landing page publication", "done", "docs/tickets/landing-devkit-page.md", "Public page rendered from these pins", "Landing page ticket"]
+    [
+      "Landing page writer",
+      "done",
+      "tools/landing.py",
+      "Renders these pages from the pins",
+      "Landing page ticket"
+    ],
+    [
+      "Tool and command line",
+      "done",
+      "classic",
+      "Command line built",
+      "README.md"
+    ],
+    [
+      "Desktop window",
+      "partial",
+      "classic/ui.py",
+      "Built, not opened on Windows",
+      "STATUS.md"
+    ],
+    [
+      "Steam lookup",
+      "done",
+      "classic/steam.py",
+      "Reads the installed app manifest",
+      "STATUS.md"
+    ],
+    [
+      "Catalog checks",
+      "done",
+      "classic/catalog.py",
+      "No May 2024 catalog present",
+      "STATUS.md"
+    ],
+    [
+      "Catalog content",
+      "missing",
+      "docs/STATUS.md",
+      "Owner extraction required",
+      "STATUS.md"
+    ],
+    [
+      "Payload checks",
+      "done",
+      "classic/payload.py",
+      "Manifest, byte count and hash",
+      "PAYLOAD.md"
+    ],
+    [
+      "Four-lane payload",
+      "missing",
+      "docs/PAYLOAD.md",
+      "No map source or lane data",
+      "PAYLOAD.md"
+    ],
+    [
+      "Data migration",
+      "done",
+      "classic/data.py",
+      "36 heroes, 437 abilities, no item costs",
+      "DATA.md"
+    ],
+    [
+      "`csdk13` staging and compile",
+      "done",
+      "docs/CSDK13.md",
+      "Build 6836 compiled two VData sources",
+      "`CSDK13.md`"
+    ],
+    [
+      "Addon VPK",
+      "done",
+      "docs/STATUS.md",
+      "13 files, 4,956,335 bytes",
+      "STATUS.md"
+    ],
+    [
+      "Client install",
+      "done",
+      "docs/CSDK13.md",
+      "`pak03_dir.vpk` in the addons folder",
+      "`CSDK13.md`"
+    ],
+    [
+      "Addon runtime",
+      "partial",
+      "docs/STATUS.md",
+      "Window responsive, no fresh data log",
+      "STATUS.md"
+    ],
+    [
+      "Gameplay witness",
+      "missing",
+      "docs/STATUS.md",
+      "No match played",
+      "STATUS.md"
+    ],
+    [
+      "Public tool release",
+      "done",
+      "README.md",
+      "Tool archive only",
+      "README.md"
+    ],
+    [
+      "Public addon VPK release",
+      "missing",
+      "docs/STATUS.md",
+      "Local build, not published",
+      "STATUS.md"
+    ],
+    [
+      "Civilian bot contract",
+      "done",
+      "tickets/TICKET-0002-civilian-bot-host.md",
+      "Acceptance items one to five and seven to ten",
+      "TICKET-0002"
+    ],
+    [
+      "Bot host intake",
+      "missing",
+      "tickets/TICKET-0002-civilian-bot-host.md",
+      "Assignment path only, no host server",
+      "TICKET-0002"
+    ],
+    [
+      "Debian bot host run",
+      "missing",
+      "docs/STATUS.md",
+      "Not run",
+      "TICKET-0002"
+    ],
+    [
+      "Tunnel matchmaking",
+      "missing",
+      "docs/STATUS.md",
+      "Not run",
+      "TICKET-0002"
+    ],
+    [
+      "Played civilian match",
+      "missing",
+      "docs/STATUS.md",
+      "Not run",
+      "TICKET-0002"
+    ],
+    [
+      "Comeback removal",
+      "partial",
+      "DECISIONS.md",
+      "Eleven on Windows, nine on Debian",
+      "DECISIONS.md"
+    ],
+    [
+      "Landing page publication",
+      "done",
+      "docs/tickets/landing-devkit-page.md",
+      "Public page rendered from these pins",
+      "Landing page ticket"
+    ]
   ],
   "faq": [
-    ["Which game version does it target?", [
-      "The May 2024 sandbox on the current client.",
-      "Steam app 1422450. Compiler tree `csdk13` build 6836."
-    ]],
-    ["What does it need installed?", [
-      "Windows 10 or 11. Steam with a Deadlock licence.",
-      "Python 3.11 or newer. The reduced `csdk13` tree.",
-      "A stripped client and the May 2024 `pak01_dir.vpk` reference.",
-      "The `keyvalues3` package. A four-lane payload is missing."
-    ]],
-    ["What does the addon change?", [
-      "36 heroes and 437 abilities get May 2024 values.",
-      "684 stats and 1,872 level values are copied.",
-      "24 heroes are enabled. 43 are disabled.",
-      "Item costs stay current.",
-      "Three zipline abilities stay current."
-    ]],
-    ["Where do the files go?", [
-      "The VPK goes to `game/citadel/addons/pak03_dir.vpk` in the client.",
-      "The compiled addon goes to `game/citadel_addons/deadlock_classic` in the client.",
-      "The source content goes to `content/citadel_addons/deadlock_classic` in the client.",
-      "Deadworks goes under `game/` at the client root.",
-      "`deadworks.exe` sits in the `game/bin/win64` folder."
-    ]],
-    ["Does the addon carry Valve files?", [
-      "The public release carries the tool only.",
-      "The addon VPK is a local build.",
-      "It carries one 509,125-byte Valve text file.",
-      "It also carries two VData and ten UI files."
-    ]],
-    ["Can the four-lane build be played?", [
-      "No. The map payload and catalog are missing.",
-      "The addon window opens. No match was played."
-    ]],
-    ["Is this affiliated with Valve?", [
-      "No. Deadlock is a Valve trademark.",
-      "This is an unofficial fan project."
-    ]]
+    [
+      "Which game version does it target?",
+      [
+        "The May 2024 sandbox on the current client.",
+        "Steam app 1422450. Compiler tree `csdk13` build 6836."
+      ]
+    ],
+    [
+      "What does it need installed?",
+      [
+        "Windows 10 or 11. Steam with a Deadlock licence.",
+        "Python 3.11 or newer. The reduced `csdk13` tree.",
+        "A stripped client and the May 2024 `pak01_dir.vpk` reference.",
+        "The `keyvalues3` package. A four-lane payload is missing."
+      ]
+    ],
+    [
+      "What does the addon change?",
+      [
+        "36 heroes and 437 abilities get May 2024 values.",
+        "684 stats and 1,872 level values are copied.",
+        "24 heroes are enabled. 43 are disabled.",
+        "Item costs stay current.",
+        "Three zipline abilities stay current."
+      ]
+    ],
+    [
+      "Where do the files go?",
+      [
+        "The VPK goes to `game/citadel/addons/pak03_dir.vpk` in the client.",
+        "The compiled addon goes to `game/citadel_addons/deadlock_classic` in the client.",
+        "The source content goes to `content/citadel_addons/deadlock_classic` in the client.",
+        "Deadworks goes under `game/` at the client root.",
+        "`deadworks.exe` sits in the `game/bin/win64` folder."
+      ]
+    ],
+    [
+      "Does the addon carry Valve files?",
+      [
+        "The public release carries the tool only.",
+        "The addon VPK is a local build.",
+        "It carries one 509,125-byte Valve text file.",
+        "It also carries two VData and ten UI files."
+      ]
+    ],
+    [
+      "Can the four-lane build be played?",
+      [
+        "No. The map payload and catalog are missing.",
+        "The addon window opens. No match was played."
+      ]
+    ],
+    [
+      "Is this affiliated with Valve?",
+      [
+        "No. Deadlock is a Valve trademark.",
+        "This is an unofficial fan project."
+      ]
+    ]
   ]
 }

@@ -8,14 +8,14 @@
     "display": ":0",
     "resolution": "1024x768",
     "tls": "True",
-    "task": "task-1401"
+    "task": "task-1412"
   },
   "prose": "ea645a80b8ba2cab1677aeea2edae4de0a24c85e8e88742e17267176dfe72610",
   "gate": {
     "schema": "popit.cua-devkit-prose/1",
     "visible": 284,
     "problems": [],
-    "seal": "a45d935ecaeb8e35f93fe6bbb9a0a678b62244f4ec7ac745902633cecc608c66",
+    "seal": "dc913ae93b9ddd108040dbb5e8993d6b3dbc622ee53906c622473e975a5c6fe8",
     "state": "held",
     "sweep": {
       "digest": "blake3:f7d9536b42c4",
@@ -26,7 +26,7 @@
     },
     "surface": {
       "strings": 218,
-      "sha256": "bde4cf343778f554c283350954ab76e3c06f15c8cd159040a53694a7745111df"
+      "sha256": "e972948144cae681699941cbf2797695d7e1fbc3f8d9ad13e968e5f1a0362581"
     },
     "standards": {
       "schema": "deadlock-classic.landing-standards/1",
@@ -768,7 +768,7 @@
   },
   "surface": {
     "strings": 218,
-    "sha256": "bde4cf343778f554c283350954ab76e3c06f15c8cd159040a53694a7745111df"
+    "sha256": "e972948144cae681699941cbf2797695d7e1fbc3f8d9ad13e968e5f1a0362581"
   },
   "standards": {
     "schema": "deadlock-classic.landing-standards/1",
@@ -1323,10 +1323,10 @@
     "contour.json": "57eac3ff2a27638d10c48f2bf6a1399ec71a2256964d415b130812a39ca05b07",
     "controls.css": "36758df71fde7f3b719cffdfb3168a42f8840137ce55400a40ec6b52e7c543d0"
   },
-  "build": "7f00c2981ff3763c969e52e1b53261c089334c28cf5ea1f72e88e31df01e5877",
+  "build": "d5de40faf3ab10b437d63b2009f78d2ff1050426f50bf29454abdc38221b62d1",
   "generated": {
     "manifest.webmanifest": "f9854921ee7bcd7e6cea5018b0032df0c1ca6da394993654853e93ea9813b8a7",
-    "sw.js": "22dde92be654d4ef9812e764d023c1d59bd5a9d205f56efbc62428a39a40917d",
+    "sw.js": "9a681bed4c3c2d0432770ac7d0b016ce8490a6d62d804c66719c6c57f70dae52",
     "app.js": "dd6034d1991095a52c2ba6defb28a7c2c465c804b28e8f0bc51148bbf16b0348",
     "icon.svg": "0ee22f1fbf4f84b0e743f9d35636992cf8915b95d548690880355810c135c207"
   },
