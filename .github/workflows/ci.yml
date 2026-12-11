@@ -67,8 +67,8 @@ jobs:
         shell: bash
         run: |
           mkdir -p tools/cua_devkit
-          curl -fsSL -o tools/cua_devkit/family_prose_gate.py https://raw.githubusercontent.com/alacripose/prose-fundamentals/d38f1e81b8fe180ca532de55f8ace4b495471651/tools/family_prose_gate.py
-          echo "3baf13626bab9e9925fa696782cf90b631ee97bf98bb8a5735880afe4a0b2dd9  tools/cua_devkit/family_prose_gate.py" | sha256sum -c -
+          curl -fsSL -o tools/cua_devkit/family_prose_gate.py https://raw.githubusercontent.com/alacripose/prose-fundamentals/2894c011b8fe180ca532de55f8ace4b495471651/tools/family_prose_gate.py
+          echo "3ccba83e6bab9e9925fa696782cf90b631ee97bf98bb8a5735880afe4a0b2dd9  tools/cua_devkit/family_prose_gate.py" | sha256sum -c -
       - name: prose gate
         # The gate runs over every tracked prose surface, docs/** included. A finding is a
         # failed job: the register refuses rather than skipping the document.
