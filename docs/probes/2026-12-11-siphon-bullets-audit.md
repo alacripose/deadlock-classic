@@ -1,24 +1,23 @@
 # 2026-12-11 Siphon bullets server plugin audit
 
-- The owner asked for an audit of how the siphon bullets server side plugin works[E1].
-- The owner then asked that the audit be readable, through the family prose system[E1].
-- The audit has three parts[E1].
-- Part A carries the audit in plain words[E1].
-- Part B carries the evidence rows that Part A points at[E1].
-- Part C carries the technical audit from the first pass[E1].
-- Three host reads extend Part C[E1].
-- The audit drops nothing from the first pass[E1].
+- The owner asked for an audit of how the siphon bullets server side plugin works[E43].
+- The owner then asked that the audit be readable, through the family prose system[E43].
+- The audit has three parts[E43].
+- Part A carries the audit in plain words[E43].
+- Part B carries the evidence rows that Part A points at[E43].
+- Part C carries the technical audit from the first pass[E43].
+- Three host reads extend Part C[E43].
+- The audit drops nothing from the first pass[E43].
 
 ## Part A: the audit in plain words
 
 ### Reading the tags
 
 - Every sentence ends with a row tag such as `[E7]`.
-- The tag names one row in Part B[E1].
-- A row carries its kind, its site and its quote[E1].
-- The kinds are owner decision, legal requirement, technical recommendation, open question,[E1]
-  observed evidence and agent interpretation.
-- A plain sentence with no row would be an opinion without a place to check it[E1].
+- The tag names one row in Part B[E43].
+- A row carries its kind, its site and its quote[E43].
+- The kinds are owner decision, legal requirement, technical recommendation, open question, observed evidence and agent interpretation[E43].
+- A plain sentence with no row would be an opinion without a place to check it[E43].
 
 ### What the plugin is
 
@@ -142,6 +141,8 @@
 | `E40` | owner decision | the owner asked for an audit, then a readable version | this delegation window | the delegation carries the owner's words |
 | `E41` | observed evidence | a proc needs the attacker to hold the item | `SiphonPlugin.cs:66-68` | `if (item == null)` then `return HookResult.Continue` |
 | `E42` | observed evidence | the attacker's current health moves with the maximum | `SiphonPlugin.cs:223` | `schema.m_iHealth = Math.Clamp(schema.m_iHealth + actual, 1, newMax)` |
+
+| `E43` | agent interpretation | the audit carries three parts and cites each sentence | the audit | Part A, Part B and Part C |
 
 ## Part C: the technical audit
 
@@ -415,17 +416,12 @@
 
 ### Open questions
 
-1. Whether a complete copy of this plugin exists anywhere[E35]. The three plugin folders read here[E35]
-   hold no siphon build. A wider file search on both hosts, by digest, would establish it[E35].
-2. Whether the surviving text compiles once the missing tail lands[E35]. The build stops at the[E35]
-   four syntax errors. A complete file and one build would establish it[E35].
+1. Whether a complete copy of this plugin exists anywhere[E35]. The three plugin folders read here hold no siphon build[E35]. A wider file search on both hosts, by digest, would establish it[E35].
+2. Whether the surviving text compiles once the missing tail lands[E35]. The build stops at the four syntax errors[E35]. A complete file and one build would establish it[E35].
 3. What the engine does with `modifier_siphon_bullets_watcher` in this build[E35]. No run exists[E35].
-4. Whether the health movement lands on the client HUD[E35]. The record networks the fields[E35].
-   No client observed the HUD[E35].
-5. What `Timer.Once` does across a disconnect[E35]. The record says only that the callback runs once[E35]
-   after the delay. The host keeps the hero, so the timer has a pawn to write to[E35].
-6. Whether the author intended the kill path leak[E35]. The code returns one stack and leaves the rest held[E35].
-   No author statement exists[E35].
+4. Whether the health movement lands on the client HUD[E35]. The record networks the fields[E35]. No client observed the HUD[E35].
+5. What `Timer.Once` does across a disconnect[E35]. The record says only that the callback runs once after the delay[E35]. The host keeps the hero, so the timer has a pawn to write to[E35].
+6. Whether the author intended the kill path leak[E35]. The code returns one stack and leaves the rest held[E35]. No author statement exists[E35].
 
 ### Measured acts
 
