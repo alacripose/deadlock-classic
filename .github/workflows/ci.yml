@@ -60,13 +60,13 @@ jobs:
         # The gate repository is public. The old pin, 2894c011b8fe180ca532de55f8ace4b495471651,
         # was a spliced string and not a commit, so the fetch answered 404; the comment here
         # then called that visibility and added a token. A 404 on a public repository is a
-        # wrong owner, repository, ref or path. 725f8c1 is HEAD and main by git ls-remote,
-        # the newest commit that holds the gate, and the sha256 below is proved before the
-        # gate runs.
+        # wrong owner, repository, ref or path. 3de8be7 carries BLAKE3 with the family, so
+        # no token and no `blake3` package install are needed, and the sha256 below is
+        # proved before the gate runs.
         uses: actions/checkout@v4
         with:
           repository: alacripose/prose-fundamentals
-          ref: 725f8c1ba18c7fc797c07eb842c8df91e1efaedc
+          ref: 3de8be73c521526792cc28bd4ebb726b8dbbe13e
           path: .prose-fundamentals
       - name: prose gate pin
         # bash on both systems: a windows runner defaults to pwsh, which has no sha256sum.
@@ -74,7 +74,7 @@ jobs:
         run: |
           # The digest is over the LF blob the checkout writes. The older value, 3ccba83e…,
           # was the owner's CRLF copy of the same file and could never match here.
-          echo "8bb8eed8415891af859c8e7e8be2db06d66bd20d44674ce7b57d2c8794e05736  .prose-fundamentals/tools/family_prose_gate.py" | sha256sum -c -
+          echo "626f0459a8a37a561faf71d86aab7f0493ef8d6b51d285422a27b0c285cec9ad  .prose-fundamentals/tools/family_prose_gate.py" | sha256sum -c -
       - name: prose gate
         # The gate runs over every tracked prose surface, docs/** included. A finding is a
         # failed job: the register refuses rather than skipping the document.

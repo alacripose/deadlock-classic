@@ -5,7 +5,7 @@ import shutil
 import subprocess
 from pathlib import Path
 
-from blake3 import blake3
+from .blake3_pure import blake3
 
 from .errors import Refusal
 

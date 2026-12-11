@@ -26,17 +26,16 @@ jobs:
         with:
           python-version: "3.13"
       - name: fetch the gate of record at the pin
-        # The gate repository is public. The old pin was a spliced string and not a commit,
-        # so the fetch answered 404. 725f8c1 is HEAD and main by git ls-remote, and the digest
-        # is proved before the gate runs.
+        # The gate repository is public. 3de8be7 carries BLAKE3 with the family, so the
+        # fetch needs no token, and the digest is proved before the gate runs.
         uses: actions/checkout@v4
         with:
           repository: alacripose/prose-fundamentals
-          ref: 725f8c1ba18c7fc797c07eb842c8df91e1efaedc
+          ref: 3de8be73c521526792cc28bd4ebb726b8dbbe13e
           path: .prose-fundamentals
       - name: the family prose gate
         run: |
-          echo "8bb8eed8415891af859c8e7e8be2db06d66bd20d44674ce7b57d2c8794e05736  .prose-fundamentals/tools/family_prose_gate.py" | sha256sum -c -
+          echo "626f0459a8a37a561faf71d86aab7f0493ef8d6b51d285422a27b0c285cec9ad  .prose-fundamentals/tools/family_prose_gate.py" | sha256sum -c -
           python .prose-fundamentals/tools/family_prose_gate.py --root . --floor 1
       - name: landing page
         run: python tools/landing.py --check
