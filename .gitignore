@@ -35,3 +35,12 @@ tools/cua_devkit/family_prose_gate.py
 
 # Run output, not content: the writer transcript a local run leaves behind.
 runlogs/
+
+# The repository interpreter is a tool, not content: the hook resolves it from `.tools/python`,
+# and a clone installs it with the one line the hook prints when it is missing.
+/.tools/
+
+# Compiled carriers and probes are built from the sources beside them. The sources are content,
+# the objects the compiler writes are not.
+/build/*.exe
+/build/*.obj
