@@ -116,6 +116,88 @@ It stands. The pack is the same file the client carries. The entry set matches t
     header tree_size 644, data_size 4955455, entries 13, archive_indexes [32767], escapes []
     manifest check: problems: []
 
+## Part a measurement, December 30
+
+Status: open. The policy does not admit the bridge port. No bridge listener runs today.
+
+The last proof of the earlier turn is the direct probe from this machine:
+
+    connect=timeout port=8799
+
+This turn measured the same answer through the door. The thread signs rows with its thread id.
+
+    thread id 4d300514-2d70-4383-8562-ef9f3335fa7f
+
+Windows probe, door reach:
+
+    host 192.168.0.15 ping reachable true; port 8799 timed-out
+    error connection timed out, millis 6002, open false
+    control: host 192.168.0.15 ping reachable true; port 8443 open, millis 2
+
+Debian policy, door debian-read `/etc/nftables.conf`, digest
+blake3:25dfec1e14ee1f1fb7fdd792b1cd6772c5b0a10243d67e4af74164882d824948:
+
+    chain input policy drop
+    tcp dport 22 accept
+    tcp dport 8443 accept
+    udp dport 5353 accept
+    tcp dport 5353 accept
+    tcp dport 25565 accept
+    iif lo tcp dport 25575 accept
+    no line names port 8799
+
+Debian live ruleset, door debian-run `/usr/sbin/nft list chain inet filter input`, stdout digest
+blake3:23213b92c9ab1b06931fb677f6fa023496bee1e7a9513ccb80a40cc700314a9b:
+
+    chain input policy drop
+    tcp dport 22 accept
+    tcp dport 8443 accept
+    tcp dport 5353 accept
+    tcp dport 25565 accept
+    iif lo tcp dport 25575 accept
+    no line names port 8799
+
+Debian socket, door debian-run `/usr/bin/ss -ltnp`, stdout digest
+blake3:531e7204cfc797f5fca0af5f115656e7f784930ff712a369bad68b2faac2165c:
+
+    no LISTEN line on 8799 or 8800
+    bridge.pid holds 1947365, ps shows no such process
+    systemctl shows no deadlock bridge unit
+
+Debian handshake, door debian-run openssl client to the loopback bridge port, digest
+blake3:df9c0b7bf9b4e7823c0e0602a8751e17b25a6edfbd60e1369fd2ff03fb6035a6:
+
+    openssl s_client -connect 127.0.0.1:8799
+    BIO_connect: Connection refused
+    connect:errno=111
+
+Certificate file, door debian-run openssl x509 on
+`/home/alacrity/deadlock-classic-host/bridge/cert.pem`, digest
+blake3:7cd3054171380c9565a70dbd588f0074e9482504417d68f7835772a2e7db212c:
+
+    subject=CN=deadlock-classic-bridge, O=Alacrity Family
+    serial=30A7DB8E5FC32A49D8F017D5D379D19BD09B6FB6
+    notBefore=Dec 12 05:36:07 2026 GMT
+    notAfter=Jan 11 05:36:07 2027 GMT
+    sha256 Fingerprint=CB:23:95:38:88:30:42:CD:3E:D1:9C:7E:15:20:4D:1B:68:2A:55:FE:56:37:5C:3F:3F:15:A2:9F:9A:55:90:39
+
+| Item | State | What measured |
+|---|---|---|
+| Policy | measured, not admitted | live nft chain and /etc/nftables.conf lack port 8799 |
+| Socket | measured, absent | ss has no listener on 8799 or 8800 |
+| Certificate | measured, file | subject, serial, dates and fingerprint above |
+| Handshake | still open | refused on loopback while no listener answers |
+| Ask | open | collab post refused roster-row-absent |
+
+The ask to Marlowe and Oriel stays open. The thread has no family name and no roster key yet.
+
+The door collab post refused with roster-row-absent, so no commons row exists yet. The rows sit in
+the authority log for this date.
+
+    logs/authority/2026-12-30-bridge-part-a.jsonl
+
+I made no Debian write. The policy and the listener belong to Marlowe.
+
 ## What Marlowe must run
 
     nft add rule inet filter input tcp dport 8799 accept
