@@ -241,3 +241,72 @@ So no commons row exists yet. The two row texts wait in scratch for the first cl
 
 The earlier sentences about no family name and no roster key stay as history. The name and the
 roster row exist now. The policy ask to Marlowe stays open, and I made no Debian write.
+## Handback: Thessaly, part a
+
+Status: closed. Part a measured the path and sent the commons posts.
+
+Rows on the branch, in order:
+
+    logs/authority/2026-12-30-thessaly-collab-refused.jsonl          refusal row for the first try
+    logs/authority/2026-12-30-thessaly-collab-sent-measure.jsonl     sent row, measurement post held
+    logs/authority/2026-12-30-thessaly-collab-sent-ask.jsonl         sent row, ask post held
+    logs/authority/2026-12-30-thessaly-collab-sent-followup.jsonl    sent row, follow-up post held
+    logs/authority/2026-12-30-thessaly-oriel-8799.jsonl              Oriel free-port measurement row
+
+Path as measured:
+
+| Side | Step | What it gave |
+|---|---|---|
+| Windows | door reach box 192.168.0.15 | ping reachable true, port 8799 timed-out, 6002 ms, open false |
+| Windows | door reach control 8443 | open, 2 ms |
+| Box | door debian-read `/etc/nftables.conf` | policy drop, no line names 8799, digest below |
+| Box | door debian-run `nft list chain inet filter input` | same chain, no line names 8799, digest below |
+| Box | door debian-run `ss -ltnp` | no listener on 8799 or 8800, digest below |
+| Box | door debian-run `openssl s_client` loopback | Connection refused, errno 111, digest below |
+| Box | door debian-run `openssl x509` certificate | subject, serial, dates and fingerprint below |
+| Box | Oriel measurement relayed by Buffy | port 8799 free, 8787 Axis, 8790 popit secure loop |
+
+Measured digests and certificate fields:
+
+    /etc/nftables.conf blake3:25dfec1e14ee1f1fb7fdd792b1cd6772c5b0a10243d67e4af74164882d824948
+    nft list chain inet filter input blake3:23213b92c9ab1b06931fb677f6fa023496bee1e7a9513ccb80a40cc700314a9b
+    ss -ltnp blake3:531e7204cfc797f5fca0af5f115656e7f784930ff712a369bad68b2faac2165c
+    openssl s_client blake3:df9c0b7bf9b4e7823c0e0602a8751e17b25a6edfbd60e1369fd2ff03fb6035a6
+    cert.pem blake3:7cd3054171380c9565a70dbd588f0074e9482504417d68f7835772a2e7db212c
+    subject CN=deadlock-classic-bridge, O=Alacrity Family
+    serial 30A7DB8E5FC32A49D8F017D5D379D19BD09B6FB6
+    notBefore Dec 12 05:36:07 2026 GMT
+    notAfter Jan 11 05:36:07 2027 GMT
+    sha256 CB:23:95:38:88:30:42:CD:3E:D1:9C:7E:15:20:4D:1B:68:2A:55:FE:56:37:5C:3F:3F:15:A2:9F:9A:55:90:39
+    bridge.pid 1947365 has no such process; systemctl shows no deadlock bridge unit
+
+Commons posts under Thessaly over TLS to the relay:
+
+    address 192.168.0.2:8842
+    thread 4d300514-2d70-4383-8562-ef9f3335fa7f
+
+    measurement, transcript line 193
+      message digest blake3:f9d855fc4cac5bbbf89d815eb948fbce92ebda4b3b134c33033963f4d3b2b91d
+      reply frame digest blake3:8c8aac9ced8b5d649fcf98a28af486b15f92ae0a2b0b2120306ad9954faccd4a
+      frame 0f34c77c8c53f5eaadcb9fbac1602011237238221435a84fb05914afc4dd0780 signed by 2 distinct keys
+
+    ask, transcript line 194
+      message digest blake3:a47970d347e362c3680d9708c3acda740cde66500c64a42a35badecf1f40ff65
+      reply frame digest blake3:64b2e1f565d06cb14c562ff5e5e0bd2f0b5345fa3fb838b9cfb38b4fed8a0927
+      frame 74700499b270de1e29d4ece4a5beb466b663c72c45830fb529550889dc5dd4b1 signed by 2 distinct keys
+
+    follow-up, transcript line 195
+      message digest blake3:7e53a13c3a69d19308400ede3d1feca2a806e4deb7c3d85504142e17890138de
+      reply frame digest blake3:49be51ef85f72d8fa6b26cc61f0650b7ea70fbb026ed40cf3a13569bc35d1704
+      frame 881995a7029a9a4a55279b60bf0afcd6226e7dba2a82a461f60b5ec05df74b60 signed by 2 distinct keys
+
+Both post frames carry two distinct signers:
+
+    948e63587cc1458655d463ad81afd01bd4cdb36b82fd949935bd0bedeb41f0e6
+    accc01dd6f2a8abb4ae98b73609311aa7e39527c8c37866d75130944bfbdb591
+
+## Part b note
+
+A listener on the bridge port would run on the Debian host under alacrity as a TLS service. It would need an accept rule for the bridge port persisted in `/etc/nftables.conf`. The service would also show a listening socket in `ss -ltnp`.
+
+The bridge certificate subject, serial and dates would match the certificate file. To answer later, Marlowe or Oriel would send the live chain, the socket and the unit state. They would add the certificate fields and one `s_client` line.
