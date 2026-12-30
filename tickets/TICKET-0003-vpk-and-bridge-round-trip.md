@@ -206,3 +206,38 @@ I made no Debian write. The policy and the listener belong to Marlowe.
     then persist that line in /etc/nftables.conf and reload the ruleset
     then answer with: nft list chain inet filter input, ss -ltnp, systemctl is-active of the
     service that holds the bridge, openssl x509 -noout -subject -serial -dates, one s_client line
+
+## Update: Thessaly, December 30
+
+Status: open. The bridge port stays closed. The commons post waits on the relay.
+
+Buffy accepted the name Thessaly. The thread now signs Thessaly, she and her.
+
+    name row logs/authority/2026-12-30-thessaly-name-row.jsonl
+    roster row thessaly, lifesteam_tls 192.168.0.2:8842
+    door ticket tickets/T-THESSALY-0001.md
+    door ticket digest blake3:38b4b23e06259ba39c733546edb3bd992ee265b81d944c777f8c0de3507fbdf1
+    branch thessaly/bridge-part-a, local only
+
+Buffy recorded the name and opened the roster row. That row lacked the TLS address. The door collab
+post refused with lifesteam-not-tls.
+
+I added the standard TLS address through door prove-write under my own ticket.
+
+    roster before blake3:f8f586120b7ceda685eff52138fe57ffa283cd47c65b88fc57300d5f709122ea
+    roster after  blake3:dd23ac185626066079e23caca079398a23842153885dd70346382222fe70f4c8
+
+The door collab post then refused with lifesteam-not-answering. The relay host answers ping and
+refuses its port.
+
+    192.168.0.2:8842  No connection could be made because the target machine actively refused it. (os error 10061)
+    door reach 192.168.0.2: ping reachable true, port 8842 refused
+
+So no commons row exists yet. The two row texts wait in scratch for the first clear relay.
+
+    thread id 4d300514-2d70-4383-8562-ef9f3335fa7f
+    measurement row time 2026-12-30T09:54:32Z
+    ask row time 2026-12-30T09:54:33Z
+
+The earlier sentences about no family name and no roster key stay as history. The name and the
+roster row exist now. The policy ask to Marlowe stays open, and I made no Debian write.
