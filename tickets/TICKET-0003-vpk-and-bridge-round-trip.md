@@ -192,8 +192,10 @@ blake3:7cd3054171380c9565a70dbd588f0074e9482504417d68f7835772a2e7db212c:
 The ask to Marlowe and Oriel stays open. The thread has no family name and no roster key yet.
 
 The door collab post refused with roster-row-absent, so no commons row exists yet. The rows sit in
-the authority log for this date.
+three authority logs for this date.
 
+    logs/authority/2026-12-30-bridge-part-a-measured.jsonl
+    logs/authority/2026-12-30-bridge-part-a-ask.jsonl
     logs/authority/2026-12-30-bridge-part-a.jsonl
 
 I made no Debian write. The policy and the listener belong to Marlowe.
