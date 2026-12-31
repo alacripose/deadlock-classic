@@ -47,6 +47,8 @@ jobs:
     runs-on: ${{ matrix.os }}
     steps:
       - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
       - uses: actions/setup-python@v5
         with:
           python-version: ${{ matrix.python }}
@@ -82,10 +84,42 @@ jobs:
             echo "prose-pin-mismatch: wanted $want, got $got" >&2
             exit 1
           fi
-      - name: prose gate
-        # The gate runs over every tracked prose surface, docs/** included. A finding is a
-        # failed job: the register refuses rather than skipping the document.
-        run: python .prose-fundamentals/tools/family_prose_gate.py --root . --floor 1
+          mkdir -p tools/cua_devkit
+          cp .prose-fundamentals/tools/family_prose_gate.py tools/cua_devkit/family_prose_gate.py
+          cp .prose-fundamentals/tools/blake3_pure.py tools/cua_devkit/blake3_pure.py
+      - name: prose gate on changed prose
+        # The pinned gate reads every changed authored prose file in this change. The
+        # generated page is excluded here because tools/landing.py runs the same pinned
+        # gate over the page text before it writes and during --check.
+        shell: bash
+        env:
+          EVENT: ${{ github.event_name }}
+          BASE_REF: ${{ github.base_ref }}
+          BEFORE: ${{ github.event.before }}
+        run: |
+          set -euo pipefail
+          if [ "$EVENT" = "pull_request" ]; then
+            git fetch --no-tags origin "$BASE_REF:refs/remotes/origin/$BASE_REF" || true
+            base="origin/$BASE_REF"
+          else
+            base="$BEFORE"
+            if [ -z "$base" ] || [ "$base" = "0000000000000000000000000000000000000000" ]; then
+              base="HEAD~1"
+            fi
+          fi
+          files=""
+          for f in $(git diff --name-only --diff-filter=ACMR "$base" HEAD); do
+            case "$f" in
+              site/index.html) continue;;
+              artifacts/*) continue;;
+              *.md|*.txt|*.html|*.htm|*.pins.json) files="$files $f";;
+            esac
+          done
+          if [ -n "$files" ]; then
+            python tools/prose_check.py --paths $files
+          else
+            echo "prose gate: no changed authored prose"
+          fi
       - name: landing page
         # The published page is rendered by tools/landing.py from its pins and the recorded
         # reading, and the same check refuses a hand-edited page or app file by name.

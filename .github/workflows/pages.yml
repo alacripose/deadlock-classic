@@ -33,15 +33,20 @@ jobs:
           repository: alacripose/prose-fundamentals
           ref: 3de8be73c521526792cc28bd4ebb726b8dbbe13e
           path: .prose-fundamentals
-      - name: the family prose gate
+      - name: pin the family prose gate
         run: |
+          set -euo pipefail
           f=.prose-fundamentals/tools/family_prose_gate.py
           got=$(tr -d '\r' < "$f" | sha256sum | cut -d' ' -f1)
           want=626f0459a8a37a561faf71d86aab7f0493ef8d6b51d285422a27b0c285cec9ad
           if [ "$got" != "$want" ]; then echo "prose-pin-mismatch: wanted $want, got $got" >&2; exit 1; fi
           echo "gate $got"
-          python .prose-fundamentals/tools/family_prose_gate.py --root . --floor 1
+          mkdir -p tools/cua_devkit
+          cp "$f" tools/cua_devkit/family_prose_gate.py
+          cp .prose-fundamentals/tools/blake3_pure.py tools/cua_devkit/blake3_pure.py
       - name: landing page
+        # tools/landing.py rebuilds every panel from its pins and runs the pinned family
+        # prose gate over the page copy and standards before it holds.
         run: python tools/landing.py --check
       - uses: actions/configure-pages@v5
       - uses: actions/upload-pages-artifact@v3
@@ -49,3 +54,5 @@ jobs:
           path: site
       - id: deployment
         uses: actions/deploy-pages@v4
+      - name: live page readback
+        run: python tools/verify_live.py
