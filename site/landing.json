@@ -37,7 +37,7 @@
       "purpose": "What the pack holds, how it builds, where it installs"
     },
     "status": {
-      "purpose": "What is done, what is not, and the record for each"
+      "purpose": "What works, what does not, and the record for each"
     },
     "faq": {
       "purpose": "Game version, requirements, changes and file locations"
@@ -337,8 +337,8 @@
       "What does the addon change?",
       [
         "36 heroes and 437 abilities get May 2024 values.",
-        "684 stats and 1,872 level values are copied.",
-        "24 heroes are enabled. 43 are disabled.",
+        "The migration copies 684 stats and 1,872 level values.",
+        "The addon enables 24 heroes and disables 43.",
         "Item costs stay current.",
         "Three zipline abilities stay current."
       ]
@@ -363,10 +363,10 @@
       ]
     ],
     [
-      "Can the four-lane build be played?",
+      "Can a player start the four-lane build?",
       [
         "No. The map payload and catalog are missing.",
-        "The addon window opens. No match was played."
+        "The addon window opens. No match ran."
       ]
     ],
     [

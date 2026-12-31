@@ -20,7 +20,11 @@ MANIFEST = SITE / "manifest.webmanifest"
 WORKER = SITE / "sw.js"
 SCRIPT = SITE / "app.js"
 ICON = SITE / "icon.svg"
-SHELL = ROOT.parent / "popit-shell"
+SHELL = next((candidate for candidate in (ROOT.parent / "popit-shell",
+                                         ROOT.parents[2] / "popit-shell",
+                                         Path("F:/Documents/popit-shell"))
+              if (candidate / "contour.json").is_file()),
+             ROOT.parent / "popit-shell")
 CONTOUR = SHELL / "contour.json"
 ENGINE = SHELL / "ui" / "contour.js"
 CONTROLS = SHELL / "ui" / "controls.css"
@@ -191,7 +195,7 @@ def compose(pin: dict, reading: dict) -> dict[str, str]:
         "roster_title": "May 2024 roster",
         "roster_body": "36 shared heroes and 437 abilities came from 2024",
         "numbers_title": "May 2024 numbers",
-        "numbers_body": "684 hero values and 1,872 level values were copied",
+        "numbers_body": "The migration copied 684 stats and 1,872 levels",
         "client_title": "Thin client",
         "client_body": "The addon installs into a stripped client",
         "build_title": "Build and pack",
@@ -213,7 +217,7 @@ def compose(pin: dict, reading: dict) -> dict[str, str]:
         "deadworks_note": "Extract at the client root. Run `game/bin/win64/deadworks.exe -dedicated -insecure` from there.",
         "status_title": "Status",
         "status_body": "Each line names its ticket or record.",
-        "status_body_2": "The tool and data build are done.",
+        "status_body_2": "The tool and data build is complete.",
         "status_body_3": "The map and catalog are not.",
         "status_body_4": "The hosted bot run is not done.",
         "th_part": "Item",
@@ -1102,9 +1106,9 @@ def prose(texts: list[str], sweep: dict | None = None, surface: str = "") -> dic
     # no family tree, the copy this repository carries is the register. Measured before
     # this: `--check` on a fresh clone raised `landing-prose-missing` and the ci job that
     # reads the page failed at once, so the page gate could not run where it mattered.
-    path = SHELL / "tools" / "cua_devkit" / "prose.py"
+    path = ROOT / "tools" / "cua_devkit" / "prose.py"
     if not path.is_file():
-        path = ROOT / "tools" / "cua_devkit" / "prose.py"
+        path = SHELL / "tools" / "cua_devkit" / "prose.py"
     if not path.is_file():
         raise SystemExit("landing-prose-missing: the devkit prose register is not on disk")
     spec = importlib.util.spec_from_file_location("cua_devkit_prose", path)
